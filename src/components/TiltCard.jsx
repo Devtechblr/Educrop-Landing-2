@@ -1,4 +1,4 @@
-import React, { useRef, useState, useCallback, useEffect } from 'react';
+import React, { useRef, useState, useCallback } from 'react';
 
 /**
  * TiltCard - 3D interactive tilt effect with dynamic specular glare & parallax depth
@@ -14,11 +14,7 @@ const TiltCard = ({
   const cardRef = useRef(null);
   const [style, setStyle] = useState({});
   const [glareStyle, setGlareStyle] = useState({ opacity: 0 });
-  const [isTouch, setIsTouch] = useState(false);
-
-  useEffect(() => {
-    setIsTouch('ontouchstart' in window || navigator.maxTouchPoints > 0);
-  }, []);
+  const [isTouch] = useState(() => typeof window !== 'undefined' && ('ontouchstart' in window || (navigator?.maxTouchPoints ?? 0) > 0));
 
   const handleMouseMove = useCallback((e) => {
     if (isTouch || !cardRef.current) return;

@@ -18,11 +18,16 @@ const ScrollToTopAndRouteProgress = () => {
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    setNavigating(true);
-    const timer = setTimeout(() => {
+    const startTimer = setTimeout(() => {
+      setNavigating(true);
+    }, 0);
+    const endTimer = setTimeout(() => {
       setNavigating(false);
     }, 550);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(startTimer);
+      clearTimeout(endTimer);
+    };
   }, [pathname]);
 
   return navigating ? <div className="route-progress-bar" key={pathname} /> : null;

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useCallback } from 'react';
 import './ModuleShelf3D.css';
 
 // ── Authentic Higgsfield GPT Image 2.5 Vintage Worn Textures ──
@@ -47,18 +47,6 @@ const CROP = {
   'spine-slot-11': ['spines', 2462, 31, 188, 1089],
   'cover-slot-11': ['covers', 1331, 1579, 344, 677]
 };
-
-function getCropStyle(cropKey) {
-  const crop = CROP[cropKey];
-  if (!crop) return {};
-  const [sheetId, x, y, w, h] = crop;
-  const [url, W, H] = SHEET[sheetId];
-  return {
-    backgroundImage: `url("${url}")`,
-    backgroundSize: `${(W / w) * 100}% ${(H / h) * 100}%`,
-    backgroundPosition: `${(x / (W - w)) * 100}% ${(y / (H - h)) * 100}%`
-  };
-}
 
 // Preload sheets
 if (typeof window !== 'undefined') {
@@ -251,9 +239,6 @@ const NUM_BOOKS = 12;
 const TOTAL_TAPES = 36; // 3 continuous copies for infinite endless shelf loop
 
 const ModuleShelf3D = () => {
-  // Starts on slot 5 (Payroll) in middle copy: s = 5 + 12 = 17
-  const [activeBookIndex, setActiveBookIndex] = useState(5);
-
   const containerRef = useRef(null);
   const stageRef = useRef(null);
   const tapeRefs = useRef([]);
@@ -282,7 +267,7 @@ const ModuleShelf3D = () => {
     d: 200,
     gap: 11,
     wheelTimeout: null,
-    lastFrameTime: performance.now(),
+    lastFrameTime: 0,
     currentBook: 5,
   });
 
@@ -290,8 +275,6 @@ const ModuleShelf3D = () => {
   const updateCaption = useCallback((bookIdx, dir = 1) => {
     const book = BOOKS[bookIdx];
     if (!book) return;
-
-    setActiveBookIndex(bookIdx);
 
     const masks = [
       { ref: captionTitleMaskRef, text: book.title, className: 'lv-cap-title-text' },
@@ -457,7 +440,10 @@ const ModuleShelf3D = () => {
     measureProbe();
     window.addEventListener('resize', measureProbe);
 
-    updateCaption(5, 1);
+    st.lastFrameTime = performance.now();
+    const initCaptionTimer = setTimeout(() => {
+      updateCaption(5, 1);
+    }, 0);
 
     const tick = (now) => {
       const dt = Math.min((now - st.lastFrameTime) / 1000, 0.05);
@@ -586,6 +572,7 @@ const ModuleShelf3D = () => {
 
     animId = requestAnimationFrame(tick);
     return () => {
+      clearTimeout(initCaptionTimer);
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', measureProbe);
     };
@@ -628,8 +615,6 @@ const ModuleShelf3D = () => {
           {Array.from({ length: TOTAL_TAPES }).map((_, v) => {
             const bookIdx = v % NUM_BOOKS;
             const book = BOOKS[bookIdx];
-            const spineCrop = getCropStyle(`spine-slot-${book.slot}`);
-            const coverCrop = getCropStyle(`cover-slot-${book.slot}`);
 
             return (
               <div

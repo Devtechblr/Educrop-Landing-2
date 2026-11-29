@@ -1,12 +1,9 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import { Menu, X, Eye, Ear, Keyboard, ShieldAlert } from 'lucide-react';
 import './Accessibility.css';
 import LandingFooter from '../components/LandingFooter';
-import Header from '../components/Header';
 
-const Accessibility = ({ onLoginClick }) => {
-  const navigate = useNavigate();
+const Accessibility = () => {
 
 
   useEffect(() => {
@@ -25,8 +22,6 @@ const Accessibility = ({ onLoginClick }) => {
 
   return (
     <div className="accessibility-page">
-      <Header onLoginClick={onLoginClick} floating={true} />
-
       {/* Main Content */}
       <main className="access-main">
         <div className="access-container">

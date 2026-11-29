@@ -18,7 +18,6 @@ import mongodbIconImg from '../assets/images/mongodb.png';
 import awsIconImg from '../assets/images/aws.png';
 import figmaIconImg from '../assets/images/figma.png';
 import postgresqlIconImg from '../assets/images/postgresql.png';
-import easebuzzIconImg from '../assets/images/easebuzz.png';
 import nodemailerIconImg from '../assets/images/nodemailer.png';
 import pythonIconImg from '../assets/images/python.png';
 import javascriptIconImg from '../assets/images/javascript.png';

@@ -11,7 +11,6 @@ import unorganizedBusCall from '../assets/images/unorganized-bus-call.png';
 // ── Right Side: 3D Organized Product Suite Assets ──
 // AMS (Academic Management Suite)
 import icon3dAms from '../assets/images/icon-3d-ams.png';
-import floatingGradcap from '../assets/images/floating-gradcap.png';
 import floatingDiploma from '../assets/images/floating-diploma.png';
 import floatingTrophy from '../assets/images/floating-trophy.png';
 import floatingBook from '../assets/images/floating-book.png';

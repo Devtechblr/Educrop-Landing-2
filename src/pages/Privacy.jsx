@@ -1,12 +1,9 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import './Privacy.css';
 import LandingFooter from '../components/LandingFooter';
-import Header from '../components/Header';
 
-const Privacy = ({ onLoginClick }) => {
-  const navigate = useNavigate();
+const Privacy = () => {
 
 
   useEffect(() => {

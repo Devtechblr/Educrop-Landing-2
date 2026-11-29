@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { MapPin, Send, CheckCircle, Phone, Mail, MessageCircle, ChevronDown } from 'lucide-react';
 import './Contact.css';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -52,9 +51,7 @@ const FAQ_DATA = [
   }
 ];
 
-const Contact = ({ onLoginClick }) => {
-  const navigate = useNavigate();
-
+const Contact = () => {
   useScrollReveal();
 
   useEffect(() => {

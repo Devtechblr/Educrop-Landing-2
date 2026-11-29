@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Shield, Workflow, Plug, Users, Sliders, Rocket, Globe, Leaf, Menu, X, CheckCircle, UserCheck, Code, ArrowRight, Layers, Clock } from 'lucide-react';
 import './About.css';
 import educropLogoMark from '../assets/images/educrop-id-transparent.png';
@@ -90,7 +89,6 @@ const AnimatedNumber = ({ end, duration = 1500, delay = 0, suffix = "" }) => {
 };
 
 const About = () => {
-  const navigate = useNavigate();
   const [activeBrand, setActiveBrand] = useState('educrop');
 
   useScrollReveal();

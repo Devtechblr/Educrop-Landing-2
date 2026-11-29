@@ -1,12 +1,9 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import './Terms.css';
 import LandingFooter from '../components/LandingFooter';
-import Header from '../components/Header';
 
-const Terms = ({ onLoginClick }) => {
-  const navigate = useNavigate();
+const Terms = () => {
 
 
   useEffect(() => {
@@ -25,8 +22,6 @@ const Terms = ({ onLoginClick }) => {
 
   return (
     <div className="terms-page">
-      <Header onLoginClick={onLoginClick} floating={true} />
-
       {/* Main Content */}
       <main className="terms-main">
         <div className="terms-container">

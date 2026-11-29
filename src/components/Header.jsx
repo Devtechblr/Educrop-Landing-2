@@ -8,7 +8,7 @@ import iconWhatsapp from '../assets/images/icon-whatsapp.png';
 import ShinyButton from '@/components/ui/shiny-button';
 import './Header.css';
 
-const Header = ({ onLoginClick, floating = true }) => {
+const Header = ({ floating = true }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

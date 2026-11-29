@@ -746,32 +746,31 @@ const Lanyard = ({
   const settingsRef = useRef(null);
   const applyRef = useRef(null);
   const onSideChangeRef = useRef(onSideChange);
-  onSideChangeRef.current = onSideChange;
-
-  settingsRef.current = {
-    frontImage,
-    backImage,
-    imageFit: imageFit === 'contain' ? 'contain' : 'cover',
-    cardColor,
-    orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
-    finish,
-    cornerRadius,
-    size,
-    anchor,
-    strapLength,
-    strapImage,
-    strapColor,
-    strapWidth,
-    metal,
-    gravity,
-    damping,
-    elasticity,
-    breeze,
-    interactive,
-    intro
-  };
 
   useEffect(() => {
+    onSideChangeRef.current = onSideChange;
+    settingsRef.current = {
+      frontImage,
+      backImage,
+      imageFit: imageFit === 'contain' ? 'contain' : 'cover',
+      cardColor,
+      orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
+      finish,
+      cornerRadius,
+      size,
+      anchor,
+      strapLength,
+      strapImage,
+      strapColor,
+      strapWidth,
+      metal,
+      gravity,
+      damping,
+      elasticity,
+      breeze,
+      interactive,
+      intro
+    };
     applyRef.current?.();
   });
 

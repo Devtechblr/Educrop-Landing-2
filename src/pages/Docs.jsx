@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { BookOpen, Shield, Receipt, GraduationCap, ArrowRight, Menu, X, Check, Copy, Terminal, Building, Users, Smartphone, MessageSquare, Download, Apple } from 'lucide-react';
 import LandingFooter from '../components/LandingFooter';
 import Header from '../components/Header';
@@ -21,8 +21,7 @@ const FAQItem = ({ question, answer, children }) => {
   );
 };
 
-const Docs = ({ onLoginClick }) => {
-  const navigate = useNavigate();
+const Docs = () => {
   const location = useLocation();
 
   const [activeTab, setActiveTab] = useState('organization');
@@ -30,7 +29,10 @@ const Docs = ({ onLoginClick }) => {
   useEffect(() => {
     const hash = location.hash.replace('#', '');
     if (hash && ['organization', 'teachers', 'parents', 'developers', 'downloads'].includes(hash)) {
-      setActiveTab(hash);
+      const timer = setTimeout(() => {
+        setActiveTab(hash);
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, [location.hash]);
 
@@ -308,15 +310,6 @@ const Docs = ({ onLoginClick }) => {
         </div>
       )
     }
-  };
-
-  const handleScrollNav = (e, path, hash) => {
-    e.preventDefault();
-    navigate(path);
-    setTimeout(() => {
-      const el = document.getElementById(hash);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
   };
 
   return (

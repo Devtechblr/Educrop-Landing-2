@@ -30,7 +30,7 @@ import './Homepage.css';
 
 const HERO_VIDEOS = [heroVideo1, heroVideo2, heroVideo3];
 
-const Homepage = ({ onLoginClick }) => {
+const Homepage = () => {
   const navigate = useNavigate();
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   const videoRefs = useRef([]);
