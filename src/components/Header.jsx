@@ -1,28 +1,52 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Mail } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import educropLogoMark from '../assets/images/educrop-logo-mark.png';
+import iconGmail from '../assets/images/icon-gmail.png';
+import iconPhone from '../assets/images/icon-phone.png';
+import iconWhatsapp from '../assets/images/icon-whatsapp.png';
+import ShinyButton from '@/components/ui/shiny-button';
 import './Header.css';
 
-const Header = ({ onLoginClick }) => {
+const Header = ({ onLoginClick, floating = true }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const isActive = (path) => location.pathname === path;
 
   const navLinks = [
+    { name: 'Home', path: '/' },
     { name: 'Modules', path: '/product' },
-    { name: 'Benefits', path: '/benefits' },
-    { name: 'Docs', path: '/docs' },
     { name: 'About', path: '/about' },
+    { name: 'Docs', path: '/docs' },
     { name: 'Contact', path: '/contact' }
   ];
 
   const handleNavClick = (e, path) => {
     e.preventDefault();
-    navigate(path);
+    if (path === '/' && location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate(path);
+    }
     setMobileMenuOpen(false);
   };
+
+  useEffect(() => {
+    if (!floating) return;
+    const handleScroll = () => {
+      if (window.scrollY > 40) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [floating]);
 
   // Lock ALL scroll when drawer is open
   useEffect(() => {
@@ -42,20 +66,28 @@ const Header = ({ onLoginClick }) => {
   return (
     <React.Fragment>
 
-      {/* ── Top Contact Bar ── */}
-      <div className="landing-topbar">
-        <a href="mailto:contact@educrop.com" className="topbar-item">
-          <Mail size={14} /> contact@educrop.com
-        </a>
-        <a href="tel:+917337840612" className="topbar-item">
-          <Phone size={14} /> +91 73378 40612
-        </a>
-      </div>
+      {/* ── Top Contact Bar (Only when not floating) ── */}
+      {!floating && (
+        <div className="landing-topbar">
+          <a href="mailto:contact@educrop.com" className="topbar-item">
+            <img src={iconGmail} alt="Email" className="header-contact-img" /> contact@educrop.com
+          </a>
+          <a href="tel:+917337840612" className="topbar-item">
+            <img src={iconPhone} alt="Phone" className="header-contact-img" /> +91 73378 40612
+          </a>
+        </div>
+      )}
 
-      {/* ── Sticky Header Bar ── */}
-      <header className="landing-header">
+      {/* ── Header Bar (Normal Sticky OR Floating Capsule) ── */}
+      <header className={`landing-header ${floating ? 'landing-header--floating' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="landing-logo" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-          <img src="/assets/images/educroplogo.png" alt="EduCrop" className="landing-logo-img" />
+          <div className="floating-brand-group">
+            <img src={educropLogoMark} alt="EduCrop" className="landing-logo-mark" />
+            <span className="landing-logo-text">
+              <span className="brand-edu">edu</span>
+              <span className="brand-crop">crop</span>
+            </span>
+          </div>
         </div>
 
         <nav className="landing-nav">
@@ -72,12 +104,19 @@ const Header = ({ onLoginClick }) => {
         </nav>
 
         <div className="landing-auth">
-          <button className="btn-login" onClick={onLoginClick}>Login</button>
-          <button className="btn-schedule-demo" onClick={() => navigate('/contact')}>Schedule Demo</button>
+          <ShinyButton
+            label="Schedule Demo"
+            onClick={() => navigate('/contact')}
+            className="btn-schedule-demo-shiny"
+            fillColor="#00226b"
+            accentColor="#3b82f6"
+            accentSoftColor="#60a5fa"
+            cornerRadius={9999}
+          />
         </div>
 
-        <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(true)}>
-          <Menu size={24} />
+        <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(true)} aria-label="Open navigation menu">
+          <Menu size={22} />
         </button>
       </header>
 
@@ -92,7 +131,13 @@ const Header = ({ onLoginClick }) => {
 
         <div className="drawer-header">
           <div className="drawer-logo" onClick={() => { navigate('/'); setMobileMenuOpen(false); }}>
-            <img src="/assets/images/educroplogo.png" alt="EduCrop" className="drawer-logo-img" />
+            <div className="floating-brand-group">
+              <img src={educropLogoMark} alt="EduCrop" className="landing-logo-mark" />
+              <span className="landing-logo-text">
+                <span className="brand-edu">edu</span>
+                <span className="brand-crop">crop</span>
+              </span>
+            </div>
           </div>
           <button className="drawer-close-btn" onClick={() => setMobileMenuOpen(false)}>
             <X size={22} />
@@ -114,30 +159,30 @@ const Header = ({ onLoginClick }) => {
         </nav>
 
         <div className="drawer-login-wrap">
-          <button
-            className="drawer-login-btn"
-            onClick={() => { onLoginClick(); setMobileMenuOpen(false); }}
-          >
-            Login
-          </button>
-          <button
-            className="drawer-demo-btn"
+          <ShinyButton
+            label="Schedule Demo"
             onClick={() => { navigate('/contact'); setMobileMenuOpen(false); }}
-          >
-            Schedule Demo
-          </button>
+            className="drawer-demo-btn-shiny"
+            fillColor="#00226b"
+            accentColor="#3b82f6"
+            accentSoftColor="#60a5fa"
+            cornerRadius={9999}
+          />
         </div>
 
         <div className="drawer-contact">
           <p className="drawer-contact-label">CONTACT</p>
           <a href="mailto:contact@educrop.com" className="drawer-contact-item">
-            <Mail size={14} /> contact@educrop.com
+            <img src={iconGmail} alt="Email" className="header-contact-img" /> contact@educrop.com
           </a>
           <a href="mailto:info@devcreationsblr.com" className="drawer-contact-item">
-            <Mail size={14} /> info@devcreationsblr.com
+            <img src={iconGmail} alt="Email" className="header-contact-img" /> info@devcreationsblr.com
           </a>
           <a href="tel:+917337840612" className="drawer-contact-item">
-            <Phone size={14} /> +91 73378 40612
+            <img src={iconPhone} alt="Phone" className="header-contact-img" /> +91 73378 40612
+          </a>
+          <a href="https://wa.me/917337840612" target="_blank" rel="noopener noreferrer" className="drawer-contact-item">
+            <img src={iconWhatsapp} alt="WhatsApp" className="header-contact-img" /> WhatsApp Support
           </a>
         </div>
 

@@ -1,0 +1,254 @@
+/* ==========================================================================
+   NETWORK ECOSYSTEM SECTION STYLES
+   Exact precision recreation of Hyperpure (Zomato)'s connected network ecosystem
+   Concept: Unorganized Manual Inputs (Left) -> EduCrop Central Platform -> Organized AMS, VMS, RMS, TMS (Right)
+   ========================================================================== */
+
+.network-ecosystem-section {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 14% 48%, rgba(37, 99, 235, 0.07) 0%, transparent 38%),
+    radial-gradient(ellipse at 88% 54%, rgba(0, 97, 236, 0.06) 0%, transparent 36%),
+    linear-gradient(115deg, #f7faff 0%, #ffffff 48%, #f2f7ff 100%);
+  padding: 70px 0 65px 0;
+  overflow: hidden;
+  border-top: none;
+  border-bottom: 1px solid rgba(0, 97, 236, 0.12);
+}
+
+.network-ecosystem-wrapper {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+/* ── Section Header (Exact Hyperpure Styling) ── */
+.network-header-wrap {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.network-eyebrow-text {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0061ec;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.network-main-title {
+  display: block;
+}
+
+.network-title-text {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #64748b;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+/* ── SVG Pipeline Canvas Container ── */
+.network-canvas-container {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.network-canvas-container::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 650px;
+  height: 420px;
+  background: radial-gradient(ellipse at center, rgba(0, 97, 236, 0.08) 0%, rgba(59, 130, 246, 0.035) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.network-svg-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* ── Animated Dashed Conveyor Belt Streams ── */
+.track-dash-flow-left {
+  animation: conveyorFlowLeft 1.25s linear infinite;
+}
+
+.track-dash-flow-right {
+  animation: conveyorFlowRight 1.25s linear infinite;
+}
+
+@keyframes conveyorFlowLeft {
+  0% {
+    stroke-dashoffset: 30;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes conveyorFlowRight {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -30;
+  }
+}
+
+/* ── Concentric Pulse Rings (Breathing Radiance) ── */
+.hub-ripple-ring {
+  transform-origin: 0px 0px;
+  animation: hubRingPulse 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.hub-ripple-ring.ring-1 {
+  animation-delay: 0s;
+}
+
+.hub-ripple-ring.ring-2 {
+  animation-delay: 1.1s;
+}
+
+.hub-ripple-ring.ring-3 {
+  animation-delay: 2.2s;
+}
+
+@keyframes hubRingPulse {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.025);
+  }
+  100% {
+    opacity: 0.35;
+    transform: scale(0.97);
+  }
+}
+
+/* ── Center Hub Card Content ── */
+.hub-card-group {
+  cursor: default;
+}
+
+.hub-card-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  text-align: center;
+  user-select: none;
+}
+
+.hub-full-logo {
+  display: block;
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ── Pill Badges ── */
+.network-track-badge {
+  cursor: pointer;
+}
+
+.network-track-badge:hover rect {
+  stroke-width: 1.8px;
+}
+
+.unorganized-badge text {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.system-badge text {
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+/* ── Gliding Circular Bubble Logos ── */
+.moving-bubble-group {
+  cursor: pointer;
+}
+
+.moving-bubble-group g {
+  transform-box: view-box;
+  transform-origin: 0px 0px;
+}
+
+.svg-bubble-circle-content {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+  background: transparent;
+}
+
+.bubble-3d-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.moving-bubble-group:hover .bubble-3d-img {
+  transform: scale(1.12);
+}
+
+/* ── Responsive Adaptations ── */
+@media (max-width: 1024px) {
+  .network-eyebrow-text {
+    font-size: 32px;
+  }
+  .network-title-text {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 860px) {
+  .network-ecosystem-section {
+    padding: 50px 0 50px 0;
+  }
+  .network-eyebrow-text {
+    font-size: 26px;
+  }
+  .network-title-text {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .network-eyebrow-text {
+    font-size: 22px;
+  }
+  .network-title-text {
+    font-size: 16px;
+  }
+}

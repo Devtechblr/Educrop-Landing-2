@@ -1,69 +1,97 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shield, Workflow, Plug, Users, Sliders, Rocket, Globe, Leaf, Menu, X, CheckCircle, ShieldCheck, Lock, UserCheck, Cloud, Monitor, Code, ArrowRight } from 'lucide-react';
+import { Shield, Workflow, Plug, Users, Sliders, Rocket, Globe, Leaf, Menu, X, CheckCircle, UserCheck, Code, ArrowRight, Layers, Clock } from 'lucide-react';
 import './About.css';
-import whoWeAre from '../assets/images/who we are.png';
-import visionImage from '../assets/images/vision_image.png';
-import missionImage from '../assets/images/mission_image.png';
+import educropLogoMark from '../assets/images/educrop-id-transparent.png';
+import devCreationsLogo from '../assets/images/dev-creations-id-transparent.png';
 import visionCampus from '../assets/images/vision_campus.png';
-import heroSchoolImg from '../assets/images/about_hero_school.png';
-import whyCreativeInnovation from '../assets/images/why_creative_innovation.png';
-import whyBusinessFocused from '../assets/images/why_business_focused.png';
-import whyPremiumExecution from '../assets/images/why_premium_execution.png';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import LandingFooter from '../components/LandingFooter';
 import Header from '../components/Header';
+import AboutHeroPhones from '../components/AboutHeroPhones';
+import Lanyard from '../components/Lanyard';
+import TechStackSection from '../components/TechStackSection';
+import aboutCtaScreen from '../assets/images/phones/app-screen-teacher.png';
+import iconApple from '../assets/images/icon-apple.png';
 
-const AnimatedNumber = ({ end, duration = 2000, suffix = "" }) => {
+const AnimatedNumber = ({ end, duration = 1500, delay = 0, suffix = "" }) => {
   const [count, setCount] = useState(0);
   const nodeRef = useRef(null);
 
   useEffect(() => {
-    let observer;
-    let startTime;
     let animationFrame;
+    let delayTimeout;
+    let startTime = null;
 
-    const updateCount = (timestamp) => {
+    // Premium cubic ease-out curve for fast start and smooth deceleration
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+    const animate = (timestamp) => {
       if (!startTime) startTime = timestamp;
-      const progress = timestamp - startTime;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const currentVal = Math.round(easeOutCubic(progress) * end);
 
-      if (progress < duration) {
-        setCount(Math.floor(end * (progress / duration)));
-        animationFrame = requestAnimationFrame(updateCount);
+      setCount(currentVal);
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
       } else {
         setCount(end);
       }
     };
 
-    const handleIntersect = (entries) => {
-      if (entries[0].isIntersecting) {
-        startTime = null;
-        animationFrame = requestAnimationFrame(updateCount);
-        observer.unobserve(nodeRef.current);
+    const targetElement = nodeRef.current?.closest('.about-stat-card') || nodeRef.current;
+    if (!targetElement) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting) {
+          if (animationFrame) cancelAnimationFrame(animationFrame);
+          if (delayTimeout) clearTimeout(delayTimeout);
+          startTime = null;
+          setCount(0);
+
+          if (delay > 0) {
+            delayTimeout = setTimeout(() => {
+              animationFrame = requestAnimationFrame(animate);
+            }, delay);
+          } else {
+            animationFrame = requestAnimationFrame(animate);
+          }
+        } else {
+          // Reset count to 0 when section scrolls out of view so it restarts from 0 when re-entering view
+          if (animationFrame) cancelAnimationFrame(animationFrame);
+          if (delayTimeout) clearTimeout(delayTimeout);
+          setCount(0);
+        }
+      },
+      {
+        threshold: 0.2,
       }
-    };
+    );
 
-    observer = new IntersectionObserver(handleIntersect, { threshold: 0.1 });
-
-    if (nodeRef.current) {
-      observer.observe(nodeRef.current);
-    }
+    observer.observe(targetElement);
 
     return () => {
-      if (observer) observer.disconnect();
+      observer.disconnect();
       if (animationFrame) cancelAnimationFrame(animationFrame);
+      if (delayTimeout) clearTimeout(delayTimeout);
     };
-  }, [end, duration]);
+  }, [end, duration, delay]);
 
   return (
-    <span ref={nodeRef}>
-      {count}{suffix}
+    <span ref={nodeRef} className="animated-num-wrap">
+      <span className="num-digits" style={{ fontVariantNumeric: 'tabular-nums' }}>{count}</span>
+      {suffix && <span className="num-suffix">{suffix}</span>}
     </span>
   );
 };
 
-const About = ({ onLoginClick }) => {
+const About = () => {
   const navigate = useNavigate();
+  const [activeBrand, setActiveBrand] = useState('educrop');
 
   useScrollReveal();
 
@@ -76,34 +104,20 @@ const About = ({ onLoginClick }) => {
     };
   }, []);
 
-
-
   return (
     <div className="about-page">
-      <Header onLoginClick={onLoginClick} />
-
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-container">
           <div className="hero-card reveal-on-scroll">
-            <img
-              src={heroSchoolImg}
-              alt="School Campus"
-              className="hero-bg-image"
-            />
             <div className="hero-glass-panel">
-              <div className="mission-badge stagger-1">
-                <span className="mission-dot"></span>
-                OUR MISSION
-              </div>
-
-              <h1 className="hero-heading stagger-2">
-                Empowering Institutions <br className="hero-br" />
-                Through <span className="hero-highlight">Digital Precision</span>
+              <h1 className="hero-heading stagger-1">
+                <span className="hero-heading-prefix">All-in-One</span> <span className="hero-highlight">Education</span><br />
+                <span className="hero-heading-main">Management Platform</span>
               </h1>
 
-              <p className="hero-description stagger-3">
-                Educrop provides the rigorous infrastructure needed for modern academic management, balancing administrative complexity with intuitive design.
+              <p className="hero-description stagger-2">
+                Bring academics, fee automation, visitor security, and transport tracking together into one seamless operating system designed to elevate institutional excellence.
               </p>
 
               <div className="hero-button-group stagger-3">
@@ -116,151 +130,92 @@ const About = ({ onLoginClick }) => {
                     }
                   }}
                 >
-                  Learn More About Us <ArrowRight size={18} />
+                  Who we are <ArrowRight size={18} />
                 </button>
               </div>
+            </div>
 
-              {/* Decorative dots inside the glass panel */}
-              <div className="glass-dots">
-                {[...Array(24)].map((_, i) => (
-                  <span key={i} className="glass-dot"></span>
-                ))}
-              </div>
+            <div className="hero-phone-showcase">
+              <AboutHeroPhones />
             </div>
           </div>
         </div>
       </section>
 
       {/* Who We Are Section */}
-      <section className="who-we-are-section">
-        <div className="who-we-are-container">
-          <div className="who-we-are-text">
-            <h2 className="reveal-on-scroll">Who <span className="highlight-text">We Are</span></h2>
-            <p className="reveal-on-scroll stagger-1" style={{ textAlign: 'justify' }}>
-              <strong>Dev Creations & Solutions</strong> is a technology company that builds websites, business software, and digital brands. We focus on creating simple and effective solutions for modern businesses.
-            </p>
-            <p className="reveal-on-scroll stagger-2" style={{ textAlign: 'justify' }}>
-              We are the proud parent company behind <strong>EduCrop</strong>, which is our flagship product. EduCrop is a powerful educational software designed specifically to help schools and colleges manage everything digitally.
+      <section className={`who-we-are-section ${activeBrand === 'dev-creations' ? 'theme-dev-creations' : 'theme-educrop'}`} style={{ padding: '6.5rem 0 6rem' }}>
+        {/* Hardware-accelerated dual gradient background crossfade layers */}
+        <div className="who-we-are-bg-layer bg-blue" aria-hidden="true">
+          <div className="who-we-are-orb orb-blue-1" />
+          <div className="who-we-are-orb orb-blue-2" />
+        </div>
+        <div className="who-we-are-bg-layer bg-orange" aria-hidden="true">
+          <div className="who-we-are-orb orb-orange-1" />
+          <div className="who-we-are-orb orb-orange-2" />
+        </div>
+
+        <div className="who-we-are-container" style={{ gap: '5.5rem', maxWidth: '1360px' }}>
+          <div className="who-we-are-text" style={{ maxWidth: '680px' }}>
+            {/* Heading: Who We Are */}
+            <h2 className="who-we-are-heading reveal-on-scroll" style={{ marginBottom: '2.2rem', lineHeight: 1.25 }}>
+              Who <span className="who-we-are-blue">We Are</span>
+            </h2>
+
+            {/* Description Paragraph 1 */}
+            <p className="who-we-are-desc reveal-on-scroll stagger-1" style={{ fontSize: '1.1rem', lineHeight: 1.85, marginBottom: '2rem' }}>
+              <strong className="brand-dev-creations">Dev Creations & Solutions</strong> is a technology company that builds websites, business software, and digital brands. We focus on creating simple and effective solutions for modern businesses.
             </p>
 
-            <div className="stats-row reveal-on-scroll stagger-3">
+            {/* Description Paragraph 2 */}
+            <p className="who-we-are-desc reveal-on-scroll stagger-2" style={{ fontSize: '1.1rem', lineHeight: 1.85, marginBottom: '2rem' }}>
+              We are the proud parent company behind <strong className="brand-educrop">EduCrop</strong>, which is our flagship product. EduCrop is a powerful educational software designed specifically to help schools and colleges manage everything digitally.
+            </p>
+
+            {/* Single Line Minimalist Stats Row */}
+            <div className="stats-row reveal-on-scroll stagger-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.1rem', marginTop: '3rem', width: '100%' }}>
               <div className="about-stat-card">
-                <h3><AnimatedNumber end={45} suffix="+" /></h3>
-                <span className="stat-label">PROJECTS DELIVERED</span>
+                <h3 className="stat-number"><AnimatedNumber end={45} suffix="+" delay={0} /></h3>
+                <span className="stat-label">Projects</span>
               </div>
+
               <div className="about-stat-card">
-                <h3><AnimatedNumber end={50} suffix="+" /></h3>
-                <span className="stat-label">TRUSTED CLIENTS</span>
+                <h3 className="stat-number"><AnimatedNumber end={50} suffix="+" delay={90} /></h3>
+                <span className="stat-label">Trusted Clients</span>
               </div>
+
               <div className="about-stat-card">
-                <h3><AnimatedNumber end={10} suffix="+" /></h3>
-                <span className="stat-label">CREATIVE DOMAINS</span>
+                <h3 className="stat-number"><AnimatedNumber end={10} suffix="+" delay={180} /></h3>
+                <span className="stat-label">Creative Domains</span>
               </div>
+
               <div className="about-stat-card">
-                <h3><AnimatedNumber end={24} suffix="/7" /></h3>
-                <span className="stat-label">SUPPORT SYSTEM</span>
+                <h3 className="stat-number"><AnimatedNumber end={24} suffix="/7" delay={270} /></h3>
+                <span className="stat-label">Support System</span>
               </div>
             </div>
           </div>
 
           <div className="who-we-are-image-wrapper reveal-on-scroll stagger-2">
-            <img src={whoWeAre} alt="Who We Are" className="who-we-are-main-img" />
+            <Lanyard
+              className="who-we-are-lanyard"
+              frontImage={educropLogoMark}
+              backImage={devCreationsLogo}
+              imageFit="contain"
+              cardColor="#ffffff"
+              orientation="portrait"
+              finish="glossy"
+              strapColor="#1363df"
+              strapLength={0.36}
+              size={0.62}
+              breeze={0.1}
+              onSideChange={(side) => setActiveBrand(side === 'back' ? 'dev-creations' : 'educrop')}
+            />
           </div>
         </div>
       </section>
 
-      {/* Security Section */}
-      <section className="security-section">
-        <div className="security-container-modern">
-          <div className="security-content-wrapper">
-            <div className="security-text-content reveal-on-scroll">
-              <h2>HOW IS YOUR DATA SECURE WITH <span className="highlight-text">EDUCROP?</span></h2>
-              <p>At Educrop, the security and privacy of school data is our top priority. We follow industry best practices, legal agreements and use world-class cloud infrastructure to ensure your data is safe, secure and always protected.</p>
-              <div className="security-trust-badge">
-                <ShieldCheck size={36} className="trust-icon" />
-                <div>
-                  <strong>100% Secure & Compliant</strong>
-                  <span>Your data is handled strictly as per agreement.</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="security-features-stack">
-              <div className="security-feature-row reveal-on-scroll stagger-1">
-                <div className="feature-icon-box"><ShieldCheck size={20} /></div>
-                <div className="feature-text-box">
-                  <h4>Legal & Compliance</h4>
-                  <p>Strict MOUs and comprehensive privacy policies ensure total legal protection.</p>
-                </div>
-              </div>
-
-              <div className="security-feature-row reveal-on-scroll stagger-2">
-                <div className="feature-icon-box"><Cloud size={20} /></div>
-                <div className="feature-text-box">
-                  <h4>Cloud Infrastructure</h4>
-                  <p>Powered by enterprise-grade AWS, Google Cloud, and MongoDB servers.</p>
-                </div>
-              </div>
-
-              <div className="security-feature-row reveal-on-scroll stagger-3">
-                <div className="feature-icon-box"><Lock size={20} /></div>
-                <div className="feature-text-box">
-                  <h4>Data Encryption</h4>
-                  <p>Bank-grade encryption safeguards your information in transit and at rest.</p>
-                </div>
-              </div>
-
-              <div className="security-feature-row reveal-on-scroll stagger-4">
-                <div className="feature-icon-box"><Monitor size={20} /></div>
-                <div className="feature-text-box">
-                  <h4>24/7 Monitoring</h4>
-                  <p>Continuous threat detection and automated disaster recovery backups.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why We Are Section */}
-      <section className="why-we-are-section">
-        <div className="why-header reveal-on-scroll">
-          <h2>Why <span className="highlight-text">We Are</span></h2>
-          <p>A multidisciplinary creative technology studio helping businesses grow through immersive branding, modern ERP systems, and premium digital experiences.</p>
-        </div>
-
-        <div className="features-grid">
-          <div className="reveal-on-scroll">
-            <div className="feature-card">
-              <img src={whyCreativeInnovation} alt="Creative Innovation" className="feature-img" />
-              <div className="feature-content">
-                <h3>Creative Innovation</h3>
-                <p>We blend storytelling, UI/UX, branding, and enterprise systems into powerful business ecosystems.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="reveal-on-scroll stagger-1">
-            <div className="feature-card">
-              <img src={whyBusinessFocused} alt="Business Focused" className="feature-img" />
-              <div className="feature-content">
-                <h3>Business Focused</h3>
-                <p>Every solution is designed to improve growth, operations, customer experience, and scalability.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="reveal-on-scroll stagger-2">
-            <div className="feature-card">
-              <img src={whyPremiumExecution} alt="Premium Execution" className="feature-img" />
-              <div className="feature-content">
-                <h3>Premium Execution</h3>
-                <p>From printing to ERP systems, we maintain premium quality across every project we deliver.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Tools & Technologies Section */}
+      <TechStackSection />
 
       {/* Our Vision Section */}
       <section className="vs-section">
@@ -272,12 +227,6 @@ const About = ({ onLoginClick }) => {
 
           {/* ───── LEFT COLUMN ───── */}
           <div className="vs-left">
-
-            {/* Badge */}
-            <div className="vs-badge">
-              <span className="vs-badge-star">✦</span>
-              OUR VISION
-            </div>
 
             {/* Heading + underline */}
             <h2 className="vs-heading">Our Vision</h2>
@@ -321,42 +270,14 @@ const About = ({ onLoginClick }) => {
 
           {/* ───── RIGHT COLUMN ───── */}
           <div className="vs-right reveal-on-scroll stagger-2">
-            <div className="vs-img-wrap">
+            <div className="vs-img-wrap" style={{ background: 'transparent', boxShadow: 'none', border: 'none', overflow: 'visible' }}>
 
-              {/* Campus photo */}
+              {/* Students & Phone Mockup */}
               <img
                 src={visionCampus}
-                alt="Modern school campus with students and teacher"
+                alt="Students using EduCrop educational platform"
                 className="vs-img"
               />
-
-              {/* Blue gradient overlay — matches reference color grade */}
-              <div className="vs-img-tint" aria-hidden="true" />
-
-              {/* Floating glass stat cards — stacked on right edge */}
-              <div className="vs-stat vs-stat--1">
-                <div className="vs-stat-icon">📊</div>
-                <div className="vs-stat-body">
-                  <strong>98%</strong>
-                  <span>Administrative<br />Automation</span>
-                </div>
-              </div>
-
-              <div className="vs-stat vs-stat--2">
-                <div className="vs-stat-icon">🤖</div>
-                <div className="vs-stat-body">
-                  <strong>AI Driven</strong>
-                  <span>Campus</span>
-                </div>
-              </div>
-
-              <div className="vs-stat vs-stat--3">
-                <div className="vs-stat-icon">🌍</div>
-                <div className="vs-stat-body">
-                  <strong>Global Education</strong>
-                  <span>Network</span>
-                </div>
-              </div>
 
             </div>
           </div>
@@ -365,17 +286,79 @@ const About = ({ onLoginClick }) => {
       </section>
 
 
-      {/* Call to Action Section */}
-      <section className="cta-section reveal-on-scroll">
-        <div className="cta-container">
-          <h2>Ready to modernize your infrastructure?</h2>
-          <p className="cta-subtitle">
-            Join hundreds of institutions worldwide in redefining academic management<br />
-            with precision and security.
-          </p>
-          <div className="cta-buttons">
-            <button className="btn-primary" onClick={() => navigate('/contact')}>Schedule a Demo</button>
-            <button className="btn-secondary" onClick={() => navigate('/product')}>View Product Guide</button>
+      {/* ── Visual Reference Exact CTA Section ── */}
+      <section id="app-cta" className="about-exact-cta-section reveal-on-scroll">
+        <div className="about-exact-cta-container">
+          <div className="about-exact-cta-card">
+            {/* Ambient Circular Aura Behind Phone */}
+            <div className="about-exact-cta-halo" aria-hidden="true" />
+
+            {/* Left Column: Heading, Subtitle & Store Badges */}
+            <div className="about-exact-cta-content">
+              <h2 className="about-exact-cta-title">
+                EduCrop, <span className="about-exact-cta-italic">your partner</span><br />
+                in campus management.
+              </h2>
+
+              <p className="about-exact-cta-desc">
+                Empower teachers, connect parents, and manage complete school operations seamlessly from anywhere with our all-in-one mobile app.
+              </p>
+
+              <div className="about-exact-cta-stores">
+                {/* Google Play Button */}
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.Educrop.printerwrapper"
+                  className="store-badge-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download EduCrop on Google Play"
+                >
+                  <div className="store-badge-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M3.6 1.8L13.8 12 3.6 22.2C3.2 21.8 3 21.2 3 20.4V3.6C3 2.8 3.2 2.2 3.6 1.8Z" fill="#2196F3" />
+                      <path d="M17.2 8.6L13.8 12 3.6 1.8C4.1 1.4 4.8 1.4 5.5 1.8L17.2 8.6Z" fill="#4CAF50" />
+                      <path d="M17.2 15.4L5.5 22.2C4.8 22.6 4.1 22.6 3.6 22.2L13.8 12 17.2 15.4Z" fill="#F44336" />
+                      <path d="M20.6 10.6L17.2 8.6 13.8 12 17.2 15.4 20.6 13.4C21.7 12.8 21.7 11.2 20.6 10.6Z" fill="#FFEB3B" />
+                    </svg>
+                  </div>
+                  <div className="store-badge-labels">
+                    <span className="store-badge-sub">GET IT ON</span>
+                    <span className="store-badge-main">Google Play</span>
+                  </div>
+                </a>
+
+                {/* Web App Button */}
+                <a
+                  href="https://org.educrop.com"
+                  className="store-badge-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download on the Web App"
+                >
+                  <div className="store-badge-icon">
+                    <img src={iconApple} alt="Apple App Store" className="store-apple-logo-img" />
+                  </div>
+                  <div className="store-badge-labels">
+                    <span className="store-badge-sub">Download on the</span>
+                    <span className="store-badge-main">Web App</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            {/* Right Column: Realistic iPhone Mockup */}
+            <div className="about-exact-cta-phone-wrap">
+              <div className="about-exact-phone-chassis">
+                <div className="about-exact-phone-screen">
+                  <img
+                    src={aboutCtaScreen}
+                    alt="EduCrop Mobile Application"
+                    className="about-phone-screenshot-img"
+                  />
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>

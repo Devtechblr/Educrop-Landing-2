@@ -321,8 +321,6 @@ const Docs = ({ onLoginClick }) => {
 
   return (
     <div className="docs-page">
-      <Header onLoginClick={onLoginClick} />
-
       {/* Docs Body */}
       <section className="docs-hero">
         <div className="docs-hero-container">

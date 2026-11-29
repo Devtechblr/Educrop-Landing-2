@@ -1,0 +1,746 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import educropCenterLogo from '../assets/images/educrop-center-logo.png';
+
+// ── Left Side: 3D Unorganized / Manual Chaos Assets ──
+import unorganizedRegister from '../assets/images/unorganized-register.png';
+import unorganizedCash from '../assets/images/unorganized-cash.png';
+import unorganizedLogbook from '../assets/images/unorganized-logbook.png';
+import unorganizedBusCall from '../assets/images/unorganized-bus-call.png';
+
+// ── Right Side: 3D Organized Product Suite Assets ──
+// AMS (Academic Management Suite)
+import icon3dAms from '../assets/images/icon-3d-ams.png';
+import floatingGradcap from '../assets/images/floating-gradcap.png';
+import floatingDiploma from '../assets/images/floating-diploma.png';
+import floatingTrophy from '../assets/images/floating-trophy.png';
+import floatingBook from '../assets/images/floating-book.png';
+
+// VMS (Visitor Management Suite)
+import icon3dVms from '../assets/images/icon-3d-vms.png';
+import vms3dBadge from '../assets/images/vms-3d-badge.png';
+import vms3dGate from '../assets/images/vms-3d-gate.png';
+import tileTag from '../assets/images/tile-tag.png';
+
+// RMS (Resource, Inventory & Fee Management Suite)
+import icon3dRms from '../assets/images/icon-3d-rms.png';
+import tileCards from '../assets/images/tile-cards.png';
+import tileCalendar from '../assets/images/tile-calendar.png';
+import floatingBackpack from '../assets/images/floating-backpack.png';
+
+// TMS (Transport Management Suite)
+import icon3dTms from '../assets/images/icon-3d-tms.png';
+import tms3dPin from '../assets/images/tms-3d-pin.png';
+import floatingGlobe from '../assets/images/floating-globe.png';
+import tileTrain from '../assets/images/tile-train.png';
+
+import './NetworkEcosystem.css';
+
+/**
+ * NetworkEcosystem - Precision Hyperpure (Zomato) Network Architecture
+ *
+ * CONCEPT:
+ * - LEFT SIDE (Unorganized): Traditional manual chaos (Paper Registers, Cash Queues, Logbooks, Bus Call Delays)
+ *   flows horizontally toward badges, shrinking in scale (1.18 -> 0.14) and sliding INSIDE the tube opening.
+ * - CENTER HUB: EduCrop Enterprise Platform unifies, digitizes, and organizes campus operations.
+ * - RIGHT SIDE (Organized): The 4 flagship digital systems (AMS, VMS, RMS, TMS)
+ *   emerge from inside the tube badges as tiny dots (0.14) and expand (0.14 -> 1.18) with rich 3D product renders!
+ */
+const NetworkEcosystem = () => {
+  const navigate = useNavigate();
+
+  // Scroll to a system section smoothly
+  const scrollToSystem = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate(`/product#${id}`);
+    }
+  };
+
+  // 1729 x 700 Canvas Dimensions
+  // Center Card: x = 864.5, y = 350. Card Width: 270 (x: 729.5 to 999.5), Height: 124
+
+  // ── 1. Full Conveyor Paths (Rails + Dashed conveyor streams) ──
+  // Left 3 Unorganized Inputs
+  const fullLeftTop = "M 0 203 L 520 203 C 625 203 665 335 729.5 335";
+  const fullLeftMid = "M 0 350 L 520 350 C 590 350 620 332 650 332 C 690 332 705 350 729.5 350";
+  const fullLeftBot = "M 0 497 L 520 497 C 625 497 665 365 729.5 365";
+
+  // Right 4 Organized Outputs (AMS, RMS, VMS, TMS)
+  const fullRightAms = "M 999.5 330 C 1065 330 1105 150 1205 150 L 1729 150";
+  const fullRightRms = "M 999.5 342 C 1065 342 1105 285 1205 285 L 1729 285";
+  const fullRightVms = "M 999.5 358 C 1065 358 1105 415 1205 415 L 1729 415";
+  const fullRightTms = "M 999.5 370 C 1065 370 1105 550 1205 550 L 1729 550";
+
+  // ── 2. Bubble Runways (Strictly horizontal outside the badges) ──
+  // Left: Starts offscreen (-70), moves into badge (450) where it shrinks and vanishes inside the tube
+  const runwayLeftTop = "M -70 203 L 450 203";
+  const runwayLeftMid = "M -70 350 L 435 350";
+  const runwayLeftBot = "M -70 497 L 450 497";
+
+  // Right: Emerges from badge (1260), expands and glides to offscreen right (1790)
+  const runwayRightAms = "M 1260 150 L 1790 150";
+  const runwayRightRms = "M 1260 285 L 1790 285";
+  const runwayRightVms = "M 1260 415 L 1790 415";
+  const runwayRightTms = "M 1260 550 L 1790 550";
+
+  const dur = "8s";
+
+  return (
+    <section className="network-ecosystem-section" id="network-ecosystem">
+      <div className="network-ecosystem-wrapper">
+
+        {/* ── Section Header ── */}
+        <div className="network-header-wrap">
+          <h2 className="network-eyebrow-text">One Platform for Your School’s Daily Operations</h2>
+          <div className="network-main-title">
+            <span className="network-title-text">Academics, fees, visitors, and transport in one connected platform.</span>
+          </div>
+        </div>
+
+        {/* ── SVG Pipeline Canvas (1729 x 700 viewBox) ── */}
+        <div className="network-canvas-container">
+          <svg
+            viewBox="0 0 1729 700"
+            className="network-svg-canvas"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <defs>
+              {/* Center Hub Card Glow Filter */}
+              <filter id="hubCardGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="16" stdDeviation="24" floodColor="#0f172a" floodOpacity="0.08" />
+                <feDropShadow dx="0" dy="4" stdDeviation="8" floodColor="#0f172a" floodOpacity="0.04" />
+              </filter>
+
+              {/* Bubble Drop Shadow Filter */}
+              <filter id="bubbleShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="6" stdDeviation="10" floodColor="#0f172a" floodOpacity="0.09" />
+                <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#0f172a" floodOpacity="0.05" />
+              </filter>
+
+              {/* Badge Elevation Shadow Filter */}
+              <filter id="badgeShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#0f172a" floodOpacity="0.08" />
+                <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#0f172a" floodOpacity="0.04" />
+              </filter>
+
+              {/* Left Unorganized Track Gradients (Slate/Rose warning tones) */}
+              <linearGradient id="gradTrackLeftTop" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#f1f5f9" stopOpacity="0.3" />
+                <stop offset="60%" stopColor="#fecdd3" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#fda4af" stopOpacity="0.85" />
+              </linearGradient>
+
+              <linearGradient id="gradTrackLeftMid" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#f1f5f9" stopOpacity="0.3" />
+                <stop offset="60%" stopColor="#fecdd3" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#fda4af" stopOpacity="0.85" />
+              </linearGradient>
+
+              <linearGradient id="gradTrackLeftBot" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#f1f5f9" stopOpacity="0.3" />
+                <stop offset="60%" stopColor="#fecdd3" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#fda4af" stopOpacity="0.85" />
+              </linearGradient>
+
+              {/* Right Organized Track Gradients (Clean pastel themes) */}
+              {/* AMS (Royal Sky) */}
+              <linearGradient id="gradTrackAms" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#dbeafe" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#eff6ff" stopOpacity="0.25" />
+              </linearGradient>
+
+              {/* VMS (Emerald Green) */}
+              <linearGradient id="gradTrackVms" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#d1fae5" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#ecfdf5" stopOpacity="0.25" />
+              </linearGradient>
+
+              {/* RMS (Pastel Peach/Coral) */}
+              <linearGradient id="gradTrackRms" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#fed7aa" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#ffedd5" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#fff7ed" stopOpacity="0.25" />
+              </linearGradient>
+
+              {/* TMS (Warm Amber) */}
+              <linearGradient id="gradTrackTms" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#fde68a" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#fef3c7" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#fffbeb" stopOpacity="0.25" />
+              </linearGradient>
+            </defs>
+
+            {/* ══════════════════════════════════════════════════════
+                1. CONVEYOR TRACKS (Wide Translucent Rails)
+               ══════════════════════════════════════════════════════ */}
+            {/* Left 3 Unorganized Tracks */}
+            <path d={fullLeftTop} fill="none" stroke="url(#gradTrackLeftTop)" strokeWidth="24" strokeLinecap="round" />
+            <path d={fullLeftMid} fill="none" stroke="url(#gradTrackLeftMid)" strokeWidth="24" strokeLinecap="round" />
+            <path d={fullLeftBot} fill="none" stroke="url(#gradTrackLeftBot)" strokeWidth="24" strokeLinecap="round" />
+
+            {/* Right 4 Organized Tracks: AMS, RMS, VMS, TMS */}
+            <path d={fullRightAms} fill="none" stroke="url(#gradTrackAms)" strokeWidth="22" strokeLinecap="round" />
+            <path d={fullRightRms} fill="none" stroke="url(#gradTrackRms)" strokeWidth="22" strokeLinecap="round" />
+            <path d={fullRightVms} fill="none" stroke="url(#gradTrackVms)" strokeWidth="22" strokeLinecap="round" />
+            <path d={fullRightTms} fill="none" stroke="url(#gradTrackTms)" strokeWidth="22" strokeLinecap="round" />
+
+            {/* ══════════════════════════════════════════════════════
+                2. ANIMATED DASHED CONVEYOR BELT STREAMS
+               ══════════════════════════════════════════════════════ */}
+            {/* Left 3 Tracks (Dashes flow INWARD towards center hub) */}
+            <path d={fullLeftTop} fill="none" stroke="#e11d48" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
+            <path d={fullLeftMid} fill="none" stroke="#e11d48" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
+            <path d={fullLeftBot} fill="none" stroke="#e11d48" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
+
+            {/* Right 4 Tracks (Dashes flow OUTWARD away from center hub) */}
+            <path d={fullRightAms} fill="none" stroke="#0061ec" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
+            <path d={fullRightRms} fill="none" stroke="#ea580c" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
+            <path d={fullRightVms} fill="none" stroke="#059669" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
+            <path d={fullRightTms} fill="none" stroke="#d97706" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
+
+            {/* ══════════════════════════════════════════════════════
+                3. GLIDING BUBBLES (Rendered BEFORE badges so they enter/exit behind)
+               ══════════════════════════════════════════════════════ */}
+
+            {/* ── LEFT TRACK 1: UNORGANIZED (Paper Attendance & Manual Registers) ── */}
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftTop} dur={dur} repeatCount="indefinite" begin="0s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="0s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="0s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedRegister} alt="Manual Register" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftTop} dur={dur} repeatCount="indefinite" begin="-2s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-2s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-2s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedLogbook} alt="Paper Logbook" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftTop} dur={dur} repeatCount="indefinite" begin="-4s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-4s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-4s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedRegister} alt="Manual Register" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftTop} dur={dur} repeatCount="indefinite" begin="-6s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-6s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-6s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedCash} alt="Paper Vouchers" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+
+            {/* ── LEFT TRACK 2: FRAGMENTED (Cash Queues & Disconnected Fee Receipts) ── */}
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftMid} dur={dur} repeatCount="indefinite" begin="-0.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-0.5s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-0.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedCash} alt="Cash Receipts" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftMid} dur={dur} repeatCount="indefinite" begin="-2.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-2.5s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-2.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedRegister} alt="Manual Grading" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftMid} dur={dur} repeatCount="indefinite" begin="-4.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-4.5s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-4.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedCash} alt="Paper Fees" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftMid} dur={dur} repeatCount="indefinite" begin="-6.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-6.5s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-6.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedLogbook} alt="Spreadsheet Delays" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+
+            {/* ── LEFT TRACK 3: MANUAL OPS (Visitor Sign-in Books & Bus Delay Calls) ── */}
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftBot} dur={dur} repeatCount="indefinite" begin="-1.0s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-1.0s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-1.0s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedLogbook} alt="Visitor Paper Register" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftBot} dur={dur} repeatCount="indefinite" begin="-3.0s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-3.0s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-3.0s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedBusCall} alt="Lost Bus Calls" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftBot} dur={dur} repeatCount="indefinite" begin="-5.0s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-5.0s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-5.0s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedRegister} alt="Manual Gate Ledger" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayLeftBot} dur={dur} repeatCount="indefinite" begin="-7.0s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-7.0s" />
+                <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-7.0s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={unorganizedBusCall} alt="Transit Confusion" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+
+            {/* ── RIGHT TRACK 1: AMS (Academic Management Suite - 100% 3D Assets) ── */}
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightAms} dur={dur} repeatCount="indefinite" begin="0s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="0s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="0s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#bfdbfe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={icon3dAms} alt="AMS 3D Suite" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightAms} dur={dur} repeatCount="indefinite" begin="-2s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-2s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-2s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#bfdbfe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={floatingDiploma} alt="Digital Certificates" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightAms} dur={dur} repeatCount="indefinite" begin="-4s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-4s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-4s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#bfdbfe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={floatingTrophy} alt="Student Awards" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightAms} dur={dur} repeatCount="indefinite" begin="-6s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-6s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-6s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#bfdbfe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={floatingBook} alt="Academic Curriculum" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+
+            {/* ── RIGHT TRACK 2: RMS (Receipt & Resource Management - 100% 3D Assets) ── */}
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightRms} dur={dur} repeatCount="indefinite" begin="-0.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-0.5s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-0.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fed7aa" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={icon3dRms} alt="RMS 3D Suite" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightRms} dur={dur} repeatCount="indefinite" begin="-2.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-2.5s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-2.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fed7aa" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={tileCards} alt="Fee Management" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightRms} dur={dur} repeatCount="indefinite" begin="-4.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-4.5s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-4.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fed7aa" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={tileCalendar} alt="Payroll & Due Dates" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightRms} dur={dur} repeatCount="indefinite" begin="-6.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-6.5s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-6.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fed7aa" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={floatingBackpack} alt="Financial Reporting" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+
+            {/* ── RIGHT TRACK 3: VMS (Visitor Management Suite - 100% 3D Assets) ── */}
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightVms} dur={dur} repeatCount="indefinite" begin="-1.0s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-1.0s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-1.0s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a7f3d0" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={icon3dVms} alt="VMS 3D Shield" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightVms} dur={dur} repeatCount="indefinite" begin="-3.0s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-3.0s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-3.0s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a7f3d0" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={vms3dBadge} alt="Instant ID Scanning" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightVms} dur={dur} repeatCount="indefinite" begin="-5.0s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-5.0s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-5.0s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a7f3d0" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={vms3dGate} alt="QR Code Speed Gate" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightVms} dur={dur} repeatCount="indefinite" begin="-7.0s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-7.0s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-7.0s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a7f3d0" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={tileTag} alt="Digital Watchlist Tag" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+
+            {/* ── RIGHT TRACK 4: TMS (Transport Management Suite - 100% 3D Assets) ── */}
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightTms} dur={dur} repeatCount="indefinite" begin="-1.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-1.5s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-1.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fde68a" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={icon3dTms} alt="TMS 3D Bus" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightTms} dur={dur} repeatCount="indefinite" begin="-3.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-3.5s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-3.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fde68a" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={tms3dPin} alt="Live GPS Pin" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightTms} dur={dur} repeatCount="indefinite" begin="-5.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-5.5s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-5.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fde68a" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={floatingGlobe} alt="Campus GPS Network" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightTms} dur={dur} repeatCount="indefinite" begin="-7.5s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-7.5s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-7.5s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fde68a" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={tileTrain} alt="Transit Fleet Routes" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+
+            {/* ══════════════════════════════════════════════════════
+                4. TRACK PILL BADGES
+                Rendered AFTER bubbles so bubbles slide INSIDE behind them
+                Left: UNORGANIZED, FRAGMENTED, MANUAL OPS
+                Right: AMS, VMS, RMS, TMS
+               ══════════════════════════════════════════════════════ */}
+            {/* Top Left: Paper records */}
+            <g transform="translate(355, 181)" filter="url(#badgeShadow)" className="network-track-badge unorganized-badge">
+              <rect width="210" height="44" rx="22" fill="#fff1f2" stroke="#fda4af" strokeWidth="1.5" />
+              <text x="105" y="27" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="13" fontWeight="800" fill="#9f1239" letterSpacing="0.08em">
+                PAPER RECORDS
+              </text>
+            </g>
+
+            {/* Mid Left: Separate apps */}
+            <g transform="translate(355, 328)" filter="url(#badgeShadow)" className="network-track-badge unorganized-badge">
+              <rect width="210" height="44" rx="22" fill="#fff1f2" stroke="#fda4af" strokeWidth="1.5" />
+              <text x="105" y="27" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="13" fontWeight="800" fill="#9f1239" letterSpacing="0.08em">
+                SEPARATE APPS
+              </text>
+            </g>
+
+            {/* Bot Left: Manual follow-ups */}
+            <g transform="translate(355, 475)" filter="url(#badgeShadow)" className="network-track-badge unorganized-badge">
+              <rect width="210" height="44" rx="22" fill="#fff1f2" stroke="#fda4af" strokeWidth="1.5" />
+              <text x="105" y="27" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="13" fontWeight="800" fill="#9f1239" letterSpacing="0.08em">
+                MANUAL FOLLOW-UPS
+              </text>
+            </g>
+
+            {/* Right Badge 1: AMS */}
+            <g
+              transform="translate(1210, 128)"
+              filter="url(#badgeShadow)"
+              className="network-track-badge system-badge badge-ams"
+              onClick={() => scrollToSystem('ams')}
+            >
+              <rect width="144" height="44" rx="22" fill="#eff6ff" stroke="#bfdbfe" strokeWidth="1.5" />
+              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#1e40af" letterSpacing="0.1em">
+                AMS
+              </text>
+            </g>
+
+            {/* Right Badge 2: RMS */}
+            <g
+              transform="translate(1210, 263)"
+              filter="url(#badgeShadow)"
+              className="network-track-badge system-badge badge-rms"
+              onClick={() => scrollToSystem('rms')}
+            >
+              <rect width="144" height="44" rx="22" fill="#fff7ed" stroke="#fed7aa" strokeWidth="1.5" />
+              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#9a3412" letterSpacing="0.1em">
+                RMS
+              </text>
+            </g>
+
+            {/* Right Badge 3: VMS */}
+            <g
+              transform="translate(1210, 393)"
+              filter="url(#badgeShadow)"
+              className="network-track-badge system-badge badge-vms"
+              onClick={() => scrollToSystem('vms')}
+            >
+              <rect width="144" height="44" rx="22" fill="#ecfdf5" stroke="#a7f3d0" strokeWidth="1.5" />
+              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#065f46" letterSpacing="0.1em">
+                VMS
+              </text>
+            </g>
+
+            {/* Right Badge 4: TMS */}
+            <g
+              transform="translate(1210, 528)"
+              filter="url(#badgeShadow)"
+              className="network-track-badge system-badge badge-tms"
+              onClick={() => scrollToSystem('tms')}
+            >
+              <rect width="144" height="44" rx="22" fill="#fffbeb" stroke="#fde68a" strokeWidth="1.5" />
+              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#92400e" letterSpacing="0.1em">
+                TMS
+              </text>
+            </g>
+
+            {/* ══════════════════════════════════════════════════════
+                5. CONCENTRIC PULSE RINGS (Hyperpure Breathing Radiance)
+               ══════════════════════════════════════════════════════ */}
+            <g transform="translate(864.5, 350)">
+              {/* Outer Ring 3 */}
+              <rect
+                x="-195"
+                y="-105"
+                width="390"
+                height="210"
+                rx="48"
+                fill="none"
+                stroke="rgba(0, 97, 236, 0.16)"
+                strokeWidth="1.5"
+                className="hub-ripple-ring ring-3"
+              />
+              {/* Mid Ring 2 */}
+              <rect
+                x="-168"
+                y="-88"
+                width="336"
+                height="176"
+                rx="40"
+                fill="none"
+                stroke="rgba(0, 97, 236, 0.28)"
+                strokeWidth="1.5"
+                className="hub-ripple-ring ring-2"
+              />
+              {/* Inner Ring 1 */}
+              <rect
+                x="-146"
+                y="-73"
+                width="292"
+                height="146"
+                rx="32"
+                fill="none"
+                stroke="rgba(0, 97, 236, 0.45)"
+                strokeWidth="1.5"
+                className="hub-ripple-ring ring-1"
+              />
+            </g>
+
+            {/* ══════════════════════════════════════════════════════
+                6. CENTER HUB CARD (Clean White Floating Brand Card)
+               ══════════════════════════════════════════════════════ */}
+            <g transform="translate(864.5, 350)" filter="url(#hubCardGlow)" className="hub-card-group">
+              <rect
+                x="-135"
+                y="-62"
+                width="270"
+                height="124"
+                rx="26"
+                fill="#ffffff"
+                stroke="rgba(0, 97, 236, 0.35)"
+                strokeWidth="1.5"
+              />
+
+              <foreignObject x="-135" y="-62" width="270" height="124">
+                <div className="hub-card-content">
+                  <img
+                    src={educropCenterLogo}
+                    alt="EduCrop Education Management Software"
+                    className="hub-full-logo"
+                  />
+                </div>
+              </foreignObject>
+            </g>
+
+          </svg>
+        </div>
+
+      </div>
+    </section>
+  );
+};
+
+export default NetworkEcosystem;

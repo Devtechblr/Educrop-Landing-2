@@ -1,0 +1,793 @@
+/* ── Vintage Shelf Hero (Leon Vasari Physics Engine & Authentic Higgsfield Textures) ── */
+:root {
+  --paper: #f4f8fe;
+  --sheet: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --cobalt: #0061ec;
+  --rule: rgba(20, 20, 20, 0.9);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --H: min(46vh, 31vw);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --H: min(60vw, 40svh);
+  }
+}
+
+/* ── Typography & Label System ── */
+.lv-root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  background-color: #f4f8fe;
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(0, 97, 236, 0.14) 0%, rgba(56, 189, 248, 0.07) 42%, transparent 70%),
+    radial-gradient(circle at 82% 80%, rgba(99, 102, 241, 0.09) 0%, transparent 55%),
+    radial-gradient(circle at 18% 75%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #f8faff 0%, #eef5fe 45%, #f4f8fe 100%);
+  color: var(--ink);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: "Inter Tight", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+  scroll-margin-top: 40px;
+}
+
+@media (pointer: fine) {
+
+  .lv-root,
+  .lv-root button,
+  .lv-root a {
+    cursor: none !important;
+  }
+}
+
+.lv-lbl {
+  font-family: "Inter Tight", "Noto Sans JP", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.lv-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 21px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  text-decoration: none;
+  box-sizing: border-box;
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ── Vintage Paper Grain Layer ── */
+.lv-grain {
+  display: none;
+}
+
+/* ── Custom Cursor Ring / Cobalt OPEN Disc ── */
+.lv-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  pointer-events: none;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+@media (pointer: coarse) {
+  .lv-cursor {
+    display: none !important;
+  }
+}
+
+.lv-cur-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  transition: transform 0.5s var(--ease),
+    background-color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.lv-cur-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--ink);
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+
+/* Cursor Hover States */
+.lv-cursor.lv-cur-spine .lv-cur-ring {
+  transform: scale(0.72);
+}
+
+.lv-cursor.lv-cur-btn .lv-cur-ring {
+  transform: scale(0.55);
+}
+
+.lv-cursor.lv-cur-btn .lv-cur-dot {
+  transform: scale(0);
+}
+
+/* ── 1. Top Bar ── */
+.lv-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 84px;
+  padding: 0 32px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  z-index: 30;
+}
+
+.lv-top-left {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.lv-top-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--ink);
+}
+
+.lv-logo-kanji {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.lv-logo-romaji {
+  font-family: "Inter Tight", sans-serif;
+  font-weight: 600;
+  font-size: 9px;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  line-height: 1;
+}
+
+.lv-top-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lv-career-lbl {
+  font-weight: 600;
+}
+
+/* ── 2. Category Tabs (Above Shelf) ── */
+.lv-tabs-nav {
+  position: absolute;
+  top: calc(50% - var(--H) / 2 - 86px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lv-tabs-group {
+  display: inline-flex;
+  position: relative;
+}
+
+.lv-tab-btn {
+  height: 23px;
+  padding: 0 11px;
+  margin-left: -1px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  font-family: inherit;
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: color 0.45s var(--ease), background-color 0.45s var(--ease);
+}
+
+.lv-tab-btn:first-child {
+  margin-left: 0;
+}
+
+.lv-tab-btn.is-active {
+  background-color: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #ffffff;
+  z-index: 3;
+}
+
+/* ── 3. The 3D Shelf Stage (Continuous Seamless Loop) ── */
+.lv-shelf-title {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  z-index: 25;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+
+.lv-shelf-title-brand {
+  color: var(--cobalt);
+}
+
+.lv-shelf-section {
+  position: absolute;
+  top: calc(50% - var(--H) / 2 - 40px);
+  left: 0;
+  width: 100%;
+  height: calc(var(--H) + 80px);
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  overflow: visible;
+  cursor: grab;
+}
+
+.lv-shelf-section:active {
+  cursor: grabbing;
+}
+
+.lv-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.lv-tape {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: grab;
+  user-select: none;
+}
+
+.lv-tape:active {
+  cursor: grabbing;
+}
+
+/* Vintage Box Faces */
+.lv-face {
+  position: absolute;
+  height: var(--H);
+  top: calc(-1 * var(--H) / 2);
+  backface-visibility: hidden;
+  border-radius: 2px;
+  background-repeat: no-repeat;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Spine Face: Front of cuboid */
+.lv-face-sp {
+  width: var(--ws, 64px);
+  left: calc(-1 * var(--ws, 64px) / 2);
+  transform: translateZ(calc(var(--d, 200px) / 2));
+  background-color: var(--sp-bg, #0B192E);
+  box-shadow: inset 1.5px 0 0 rgba(255, 255, 255, 0.22), inset -1.5px 0 0 rgba(0, 0, 0, 0.4);
+  border-radius: 3px 0 0 3px;
+  overflow: hidden;
+}
+
+/* Cover Face: Right side of cuboid */
+.lv-face-cv {
+  width: var(--d, 200px);
+  left: calc(-1 * var(--d, 200px) / 2);
+  transform: rotateY(90deg) translateZ(calc(var(--ws, 64px) / 2));
+  background-color: var(--cv-bg, #F3EFE6);
+  box-shadow: 0 30px 60px -28px rgba(20, 16, 10, 0.55), inset 0 0 0 1px rgba(0, 0, 0, 0.08), inset 0 1px 3px rgba(255, 255, 255, 0.7);
+  border-radius: 0 3px 3px 0;
+  overflow: hidden;
+}
+
+/* Physical Shading Overlay */
+.lv-shade {
+  position: absolute;
+  inset: 0;
+  background-color: #000000;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+}
+
+/* ── Authentic Editorial Spine Styling ── */
+.lv-sp-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px 12px 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+}
+
+.lv-sp-thumb-wrap {
+  width: calc(100% - 8px);
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  background-color: #111;
+}
+
+.lv-sp-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.06) saturate(0.95);
+}
+
+.lv-sp-vol-badge {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  background-color: rgba(12, 12, 14, 0.88);
+  color: #F5F2EB;
+  font-family: 'Inter Tight', -apple-system, sans-serif;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  padding: 2px 0;
+  text-transform: uppercase;
+}
+
+.lv-sp-title-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  padding: 8px 0;
+}
+
+.lv-sp-printed-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Newsreader', 'Times New Roman', Georgia, serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--sp-color, #EDE7D8);
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: center;
+  line-height: 1;
+  text-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.3);
+}
+
+.lv-sp-bottom-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  flex-shrink: 0;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lv-sp-code-badge {
+  font-family: 'Inter Tight', -apple-system, sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--sp-color, #EDE7D8);
+  opacity: 0.9;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding: 1px 4px;
+}
+
+.lv-sp-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lexend', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: none;
+  background-color: #FFFFFF;
+  padding: 2.5px 5.5px;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  margin-top: 2px;
+}
+
+.lv-brand-edu {
+  color: #002060;
+  font-weight: 700;
+}
+
+.lv-brand-crop {
+  color: #0070f3;
+  font-weight: 700;
+}
+
+.lv-brand-inline {
+  font-family: 'Lexend', 'Inter', -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: inline-block;
+}
+
+/* ── Authentic Editorial Front Cover Styling ── */
+.lv-cv-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px 10px 14px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(0, 0, 0, 0.02) 100%);
+  user-select: none;
+}
+
+.lv-cv-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.lv-cv-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-family: 'Inter Tight', -apple-system, sans-serif;
+  font-size: 6.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(20, 20, 20, 0.6);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.lv-cv-title {
+  font-family: 'Newsreader', 'Times New Roman', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: #141414;
+  text-transform: uppercase;
+  margin: 2px 0 2px 0;
+  text-align: center;
+}
+
+.lv-cv-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.lv-cv-sub {
+  font-family: 'Inter Tight', -apple-system, sans-serif;
+  font-size: 6.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(20, 20, 20, 0.55);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lv-cv-photo-frame {
+  width: 100%;
+  flex: 1;
+  margin: 6px 0;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(20, 20, 20, 0.18);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  min-height: 120px;
+  background-color: #111;
+}
+
+.lv-cv-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.05) saturate(0.92);
+}
+
+.lv-cv-photo-border {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+.lv-cv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 5px;
+  border-top: 1px solid rgba(20, 20, 20, 0.1);
+  font-family: 'Inter Tight', -apple-system, sans-serif;
+  font-size: 6px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(20, 20, 20, 0.55);
+  text-transform: uppercase;
+}
+
+.lv-cv-serial {
+  letter-spacing: 0.22em;
+  opacity: 0.7;
+  font-feature-settings: "tnum";
+}
+
+@media (max-width: 767px) {
+  .lv-sp-printed-title {
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .lv-cv-title {
+    font-size: 12.5px;
+  }
+
+  .lv-cv-meta-row,
+  .lv-cv-sub,
+  .lv-cv-footer {
+    font-size: 5.5px;
+  }
+}
+
+/* ── 5. Masked Caption Below Shelf ── */
+.lv-caption {
+  position: absolute;
+  top: calc(50% + var(--H) / 2 + 30px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  pointer-events: none;
+  z-index: 30;
+  text-align: center;
+  width: min(92vw, 760px);
+}
+
+.lv-cap-mask {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lv-cap-title-mask {
+  height: 38px;
+}
+
+.lv-cap-sub-mask {
+  height: 18px;
+}
+
+.lv-cap-year-mask {
+  height: 16px;
+}
+
+.lv-cap-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  will-change: transform;
+}
+
+.lv-cap-title-text {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  font-size: 31px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.lv-cap-sub-text {
+  font-family: "Inter Tight", "Noto Sans JP", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+.lv-cap-year-text {
+  font-family: "Inter Tight", sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+/* ── 6. Navigation Left & Right Arrows ── */
+.lv-nav-arrow {
+  position: absolute;
+  top: calc(50% + var(--H) / 2 + 40px);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  cursor: pointer;
+  z-index: 35;
+  padding: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.lv-nav-arrow:hover {
+  transform: scale(1.15);
+}
+
+.lv-nav-prev {
+  left: 20px;
+}
+
+.lv-nav-next {
+  right: 20px;
+}
+
+/* ── 7. Footer ── */
+.lv-footer {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 30;
+}
+
+.lv-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lv-footer-links a {
+  text-decoration: none;
+}
+
+/* ── 8. Paper Sheet & Ink Bleed Detail Modal ── */
+/* ── Responsive Adaptations (<= 767px) ── */
+@media (max-width: 767px) {
+  .lv-top-bar {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .lv-logo-kanji {
+    font-size: 17px;
+  }
+
+  .lv-logo-romaji {
+    font-size: 7.5px;
+  }
+
+  .lv-career-lbl {
+    display: none;
+  }
+
+  .lv-lbl {
+    font-size: 9px;
+  }
+
+  .lv-tabs-nav {
+    top: calc(50% - var(--H) / 2 - 70px);
+  }
+
+  .lv-tab-btn {
+    padding: 0 7px;
+    font-size: 9px;
+  }
+
+  .lv-cap-title-text {
+    font-size: 24px;
+  }
+
+  .lv-nav-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .lv-nav-prev {
+    left: 6px;
+  }
+
+  .lv-nav-next {
+    right: 6px;
+  }
+
+  .lv-footer {
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+  }
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .lv-root * {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}

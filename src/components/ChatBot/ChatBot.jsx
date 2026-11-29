@@ -296,7 +296,7 @@ const FAB_SIZES = {
 const DEFAULT_FAB_SIZE = 'small';
 const EDGE_MARGIN = 12;
 const DRAG_THRESHOLD = 6;
-const STORAGE_POS_KEY = 'educrop_chatbot_fab_position';
+const STORAGE_POS_KEY = 'educrop_chatbot_fab_position_v2';
 const STORAGE_SIZE_KEY = 'educrop_chatbot_fab_size';
 
 function clampPosition(x, y, diameter) {
@@ -313,7 +313,7 @@ function clampPosition(x, y, diameter) {
 
 function getDefaultPosition(diameter) {
   if (typeof window === 'undefined') return { x: 0, y: 0 };
-  const margin = window.innerWidth <= 480 ? 16 : 28;
+  const margin = window.innerWidth <= 480 ? 16 : 24;
   return clampPosition(
     window.innerWidth - diameter - margin,
     window.innerHeight - diameter - margin,
@@ -322,7 +322,7 @@ function getDefaultPosition(diameter) {
 }
 
 function loadSavedPosition(diameter) {
-  if (typeof window === 'undefined') return { x: 0, y: 0 };
+  if (typeof window === 'undefined') return null;
   try {
     const raw = localStorage.getItem(STORAGE_POS_KEY);
     if (raw) {
@@ -334,7 +334,7 @@ function loadSavedPosition(diameter) {
   } catch (err) {
     console.warn('Error reading FAB position from localStorage:', err);
   }
-  return getDefaultPosition(diameter);
+  return null;
 }
 
 function loadSavedSize() {
@@ -802,11 +802,9 @@ export default function ChatBot({ fullPage = false }) {
   }, []);
 
   const handleResetPosition = useCallback(() => {
-    const diameter = FAB_SIZES[fabSizeRef.current]?.size || 48;
-    const defaultPos = getDefaultPosition(diameter);
-    setPosition(defaultPos);
+    setPosition(null);
     try {
-      localStorage.setItem(STORAGE_POS_KEY, JSON.stringify(defaultPos));
+      localStorage.removeItem(STORAGE_POS_KEY);
     } catch {}
   }, []);
 

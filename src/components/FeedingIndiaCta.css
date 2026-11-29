@@ -1,0 +1,419 @@
+/* ── Feeding India 1:1 Matching Impact CTA Section ── */
+
+.fi-cta-section {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 60px 24px 80px 24px;
+  box-sizing: border-box;
+  position: relative;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (min-width: 768px) {
+  .fi-cta-section {
+    padding: 70px 40px 100px 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fi-cta-section {
+    padding: 80px 48px 120px 48px;
+  }
+}
+
+/* ── Container Card with Inset Border & Soft Aurora Background ── */
+.fi-cta-card {
+  position: relative;
+  border-radius: 28px;
+  border-top: 5px solid #dbeafe;
+  border-left: 1px solid rgba(0, 0, 0, 0.05);
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  background-color: #f8fbff;
+  box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.05);
+  overflow: visible;
+  padding: 40px 28px 0px 28px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .fi-cta-card {
+    border-radius: 40px;
+    padding: 56px 48px 0px 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fi-cta-card {
+    padding: 64px 64px 0px 64px;
+  }
+}
+
+/* ── SVG Aurora Gradient Background ── */
+.fi-aurora-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (min-width: 640px) {
+  .fi-aurora-bg {
+    border-radius: 40px;
+  }
+}
+
+/* ── 2-Column Responsive Layout ── */
+.fi-cta-grid {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .fi-cta-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+  }
+}
+
+/* ── Left Column: Typography & CTAs ── */
+.fi-cta-left {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+}
+
+@media (min-width: 1024px) {
+  .fi-cta-left {
+    padding-bottom: 60px;
+  }
+}
+
+.fi-cta-heading {
+  margin: 0;
+  font-family: inherit;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #293142;
+}
+
+@media (min-width: 640px) {
+  .fi-cta-heading {
+    font-size: 42px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fi-cta-heading {
+    font-size: 52px;
+  }
+}
+
+.fi-text-main {
+  color: #293142;
+  font-weight: 300;
+}
+
+.fi-text-highlight {
+  color: #0061ec;
+  font-weight: 500;
+  display: inline;
+}
+
+.fi-cta-subtitle {
+  margin: 16px 0 32px 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #767c8f;
+}
+
+@media (min-width: 640px) {
+  .fi-cta-subtitle {
+    font-size: 20px;
+    margin: 20px 0 36px 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fi-cta-subtitle {
+    font-size: 23px;
+    margin: 22px 0 42px 0;
+  }
+}
+
+/* ── Pill Buttons ── */
+.fi-buttons-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.fi-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #0061ec;
+  color: #ffffff;
+  border: none;
+  border-radius: 9999px;
+  padding: 12px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 97, 236, 0.2);
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .fi-pill-btn {
+    padding: 14px 32px;
+    font-size: 17px;
+  }
+}
+
+.fi-pill-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 97, 236, 0.28);
+}
+
+.fi-pill-btn:active {
+  transform: translateY(0);
+  background-color: #1e40af;
+}
+
+.fi-btn-label-zomato {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 16.5px;
+}
+
+.fi-btn-label-blinkit {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 16.5px;
+}
+
+.fi-btn-caret {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.85);
+  margin-left: 2px;
+  transition: transform 0.2s ease;
+}
+
+.fi-pill-btn:hover .fi-btn-caret {
+  transform: translateX(3px);
+}
+
+/* ── Right Column: 3D Journey Mockup ── */
+.fi-cta-right {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: visible;
+}
+
+@media (min-width: 1024px) {
+  .fi-cta-right {
+    justify-content: flex-end;
+    margin-top: -30px;
+  }
+}
+
+.fi-journey-img-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .fi-journey-img-wrap {
+    max-width: 530px;
+  }
+}
+
+.fi-journey-img {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 16px 30px rgba(15, 23, 42, 0.08));
+  transition: transform 0.35s ease;
+}
+
+.fi-cta-card:hover .fi-journey-img {
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* ── Modal Dialog for QR Code Popup ── */
+.fi-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fiFadeIn 0.2s ease-out;
+}
+
+.fi-modal-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 32px 32px 32px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fiPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.fi-modal-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #475569;
+  transition: all 0.2s ease;
+}
+
+.fi-modal-close-btn:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+  transform: scale(1.08);
+}
+
+.fi-modal-brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.fi-modal-logo {
+  height: 34px;
+  width: 34px;
+  object-fit: contain;
+}
+
+.fi-modal-brand-title {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+}
+
+.fi-modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.02em;
+}
+
+.fi-modal-desc {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+}
+
+.fi-modal-qr-box {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.04);
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fi-modal-qr-img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.fi-modal-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 14px;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.fi-modal-open-btn:hover {
+  background-color: #18181b;
+}
+
+@keyframes fiFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fiPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

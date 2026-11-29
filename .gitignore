@@ -61,4 +61,10 @@ ENV/
 **/tts_cache/
 audio_samples/
 
+# Local scratches and temporary inspection files
+scratch_*
+hyperpure*
+chunks/
+public/leon-vasari.html
+
 

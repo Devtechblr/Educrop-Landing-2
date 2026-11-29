@@ -83,7 +83,7 @@
 /* Main Content */
 .privacy-main {
   flex: 1;
-  padding: 80px 8%;
+  padding: 115px 8% 80px;
   display: flex;
   justify-content: center;
 }

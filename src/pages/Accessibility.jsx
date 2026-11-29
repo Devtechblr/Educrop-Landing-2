@@ -25,7 +25,7 @@ const Accessibility = ({ onLoginClick }) => {
 
   return (
     <div className="accessibility-page">
-      <Header onLoginClick={onLoginClick} />
+      <Header onLoginClick={onLoginClick} floating={true} />
 
       {/* Main Content */}
       <main className="access-main">

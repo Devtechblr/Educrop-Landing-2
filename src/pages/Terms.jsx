@@ -25,7 +25,7 @@ const Terms = ({ onLoginClick }) => {
 
   return (
     <div className="terms-page">
-      <Header onLoginClick={onLoginClick} />
+      <Header onLoginClick={onLoginClick} floating={true} />
 
       {/* Main Content */}
       <main className="terms-main">

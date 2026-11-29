@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import Header from './components/Header';
 import Homepage from './pages/Homepage';
 import Product from './pages/Product';
 import About from './pages/About';
@@ -8,23 +9,64 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Accessibility from './pages/Accessibility';
 import Docs from './pages/Docs';
-import Benefits from './pages/Benefits';
 import ChatBot from './components/ChatBot/ChatBot';
 import './styles/global.css';
 
-const ScrollToTop = () => {
+const ScrollToTopAndRouteProgress = () => {
   const { pathname } = useLocation();
+  const [navigating, setNavigating] = useState(false);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    setNavigating(true);
+    const timer = setTimeout(() => {
+      setNavigating(false);
+    }, 550);
+    return () => clearTimeout(timer);
   }, [pathname]);
 
-  return null;
+  return navigating ? <div className="route-progress-bar" key={pathname} /> : null;
 };
+
 // Renders the floating widget on all pages
 const FloatingChatWidget = () => {
   return <ChatBot />;
 };
+
+function AppContent() {
+  const location = useLocation();
+
+  const handleLoginClick = () => {
+    window.location.href = 'https://org.educrop.com';
+  };
+
+  return (
+    <>
+      <ScrollToTopAndRouteProgress />
+
+      {/* Permanent, rock-solid floating navbar that stays continuous across all pages */}
+      <Header onLoginClick={handleLoginClick} floating={true} />
+
+      {/* Silky smooth animated page transition wrapper */}
+      <div key={location.pathname} className="page-transition-wrapper">
+        <Routes location={location}>
+          <Route path="/" element={<Homepage onLoginClick={handleLoginClick} />} />
+          <Route path="/product" element={<Product onLoginClick={handleLoginClick} />} />
+          <Route path="/about" element={<About onLoginClick={handleLoginClick} />} />
+          <Route path="/contact" element={<Contact onLoginClick={handleLoginClick} />} />
+          <Route path="/privacy" element={<Privacy onLoginClick={handleLoginClick} />} />
+          <Route path="/terms" element={<Terms onLoginClick={handleLoginClick} />} />
+          <Route path="/accessibility" element={<Accessibility onLoginClick={handleLoginClick} />} />
+          <Route path="/docs" element={<Docs onLoginClick={handleLoginClick} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+
+      {/* Floating EduBot widget */}
+      <FloatingChatWidget />
+    </>
+  );
+}
 
 function App() {
   useEffect(() => {
@@ -47,27 +89,9 @@ function App() {
     }
   }, []);
 
-  const handleLoginClick = () => {
-    window.location.href = 'https://org.educrop.com';
-  };
-
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Homepage onLoginClick={handleLoginClick} />} />
-        <Route path="/product" element={<Product onLoginClick={handleLoginClick} />} />
-        <Route path="/about" element={<About onLoginClick={handleLoginClick} />} />
-        <Route path="/contact" element={<Contact onLoginClick={handleLoginClick} />} />
-        <Route path="/benefits" element={<Benefits onLoginClick={handleLoginClick} />} />
-        <Route path="/privacy" element={<Privacy onLoginClick={handleLoginClick} />} />
-        <Route path="/terms" element={<Terms onLoginClick={handleLoginClick} />} />
-        <Route path="/accessibility" element={<Accessibility onLoginClick={handleLoginClick} />} />
-        <Route path="/docs" element={<Docs onLoginClick={handleLoginClick} />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-      {/* Floating EduBot widget */}
-      <FloatingChatWidget />
+      <AppContent />
     </BrowserRouter>
   );
 }

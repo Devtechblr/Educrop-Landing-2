@@ -25,8 +25,6 @@ const Privacy = ({ onLoginClick }) => {
 
   return (
     <div className="privacy-page">
-      <Header onLoginClick={onLoginClick} />
-
       {/* Main Content */}
       <main className="privacy-main">
         <div className="privacy-container">

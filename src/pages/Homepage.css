@@ -68,14 +68,7 @@
 }
 
 .nav-link.active::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background-color: #1d4ed8;
-  border-radius: var(--radius-full, 99px);
+  display: none;
 }
 
 .landing-auth {
@@ -114,15 +107,22 @@
 .landing-hero {
   position: relative;
   height: 100vh;
-  min-height: 650px;
+  min-height: 600px;
   display: flex;
-  align-items: flex-start;
-  padding-top: max(115px, 11.5vh);
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 110px;
+  padding-bottom: 20px;
   overflow: hidden;
   background-color: #0f172a;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+  scroll-margin-top: 110px;
 }
 
-.hero-bg-video {
+.hero-bg-fallback {
   position: absolute;
   top: 0;
   left: 0;
@@ -133,24 +133,941 @@
   pointer-events: none;
 }
 
-/* Educrop Brand Overlay - Dark Blue Gradient Overlay (Slightly refined opacity ~51–82% to reveal more classroom detail while preserving high text contrast) */
-.hero-brand-overlay {
+.hero-bg-video {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg,
-      rgba(15, 23, 42, 0.82) 0%,
-      rgba(10, 37, 92, 0.65) 50%,
-      rgba(15, 23, 42, 0.51) 100%);
+  object-fit: cover;
   z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.hero-bg-video.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* Educrop Brand Overlay - Disabled (blue tint removed) */
+.hero-brand-overlay {
+  display: none;
+}
+
+/* Bottom Half Dark Scrim - Smooth dark gradient across bottom half for text legibility */
+.hero-bottom-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(0, 0, 0, 0.08) 14%,
+      rgba(0, 0, 0, 0) 24%,
+      rgba(0, 0, 0, 0.38) 46%,
+      rgba(0, 0, 0, 0.78) 72%,
+      rgba(0, 0, 0, 0.95) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ==========================================
+   Zomato-Style Centered Hero Layout
+   ========================================== */
+.zomato-hero-content {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 620px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Tier 1: Brand Name — Dominant, iconic, unmistakable */
+.zomato-hero-logo {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(54px, 7vw, 78px);
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin-bottom: 14px;
+  color: #ffffff;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85);
+  user-select: none;
+}
+
+/* Tier 2: App Definition — Refined, medium weight, distinct from brand */
+.zomato-hero-title {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(22px, 2.7vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0 0 14px 0;
+  padding: 0;
+  display: block;
+  text-align: center;
+  letter-spacing: -0.015em;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+}
+
+.zomato-hero-highlight {
+  color: #3b82f6;
+}
+
+/* Tier 3: Supporting Description — Smaller, quiet, soft contrast */
+.zomato-hero-subtitle {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(14.5px, 1.5vw, 17px);
+  font-weight: 400;
+  color: #f5f7fa;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  max-width: 540px;
+}
+
+.zomato-hero-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.zomato-store-badge {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  padding: 7px 16px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  min-width: 165px;
+  height: 48px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.zomato-store-badge:hover {
+  transform: translateY(-2px);
+  border-color: #ffffff;
+  background: #111111;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+.zomato-explore-btn {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  padding: 7px 18px;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  min-width: 165px;
+  height: 48px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.zomato-explore-btn:hover {
+  transform: translateY(-2px);
+  border-color: #ffffff;
+  background: #111111;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+.zomato-explore-icon {
+  color: #60a5fa;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.zomato-explore-btn:hover .zomato-explore-icon {
+  transform: rotate(30deg);
+}
+
+.zomato-explore-arrow {
+  color: rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.zomato-explore-btn:hover .zomato-explore-arrow {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.zomato-badge-icon {
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
+.zomato-badge-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.zomato-badge-sub {
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.zomato-badge-main {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.zomato-scroll-down {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  position: static;
+  transform: none;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 12px;
+  margin: 0;
+  transition: opacity 0.2s ease, color 0.2s ease;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.zomato-scroll-down:hover {
+  color: #ffffff;
+  opacity: 1;
+}
+
+@keyframes zomatoBounce {
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(4px);
+  }
+
+  60% {
+    transform: translateY(2px);
+  }
+}
+
+.zomato-chevron-bounce {
+  animation: zomatoBounce 2s infinite ease-in-out;
+}
+
+/* ==========================================
+   Zomato-Style Mission & Impact Section (Buttery Smooth Animation)
+   ========================================== */
+.zomato-impact-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  margin-top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 130px 24px 90px 24px;
+  overflow: hidden;
+  box-sizing: border-box;
+  scroll-margin-top: 110px;
+}
+
+/* Ethereal Atmospheric Background Light Auras */
+.zomato-aura-mesh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.aura-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.65;
+  animation: auraPulse 9s ease-in-out infinite alternate;
+}
+
+.aura-blob.aura-center {
+  width: 520px;
+  height: 520px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(147, 197, 253, 0.05) 50%, transparent 75%);
+}
+
+.aura-blob.aura-left {
+  width: 380px;
+  height: 380px;
+  top: 25%;
+  left: 5%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+  animation-duration: 11s;
+}
+
+.aura-blob.aura-right {
+  width: 400px;
+  height: 400px;
+  bottom: 20%;
+  right: 5%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
+  animation-duration: 10s;
+}
+
+@keyframes auraPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+/* Background Organic Looping Curve Line Art */
+.zomato-impact-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+  transition: opacity 1.5s ease-out;
+}
+
+/* ==========================================
+   Zomato-Replicated Scroll Fly-In Transition (1500ms, cubic-bezier(0.25, 1, 0.5, 1))
+   ========================================== */
+
+/* Outer floating item: Handles positioning and the buttery fly-in translation */
+.zomato-float-item {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 32px rgba(15, 23, 42, 0.12)) drop-shadow(0 4px 10px rgba(37, 99, 235, 0.08));
+  will-change: transform, opacity;
+  transition: transform 1400ms cubic-bezier(0.25, 1, 0.5, 1), opacity 1400ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Fast reset when scrolling back up so it re-triggers instantly on next scroll */
+.zomato-impact-section:not(.is-visible) .zomato-float-item {
+  transition-duration: 250ms !important;
+  transition-delay: 0ms !important;
+}
+
+/* Positioning coordinates (Desktop) */
+.zomato-float-item.item-top-left {
+  top: 15%;
+  left: 8%;
+  width: 135px;
+  max-width: 15vw;
+}
+
+.zomato-float-item.item-mid-left {
+  top: 48%;
+  left: 5%;
+  width: 145px;
+  max-width: 16vw;
+}
+
+.zomato-float-item.item-bottom-left {
+  bottom: 8%;
+  left: 8%;
+  width: 125px;
+  max-width: 14vw;
+}
+
+.zomato-float-item.item-top-right {
+  top: 15%;
+  right: 9%;
+  width: 130px;
+  max-width: 14vw;
+}
+
+.zomato-float-item.item-mid-right {
+  top: 43%;
+  right: 4%;
+  width: 130px;
+  max-width: 15vw;
+}
+
+.zomato-float-item.item-bottom-right {
+  bottom: 8%;
+  right: 9%;
+  width: 135px;
+  max-width: 15vw;
+}
+
+/* 1. Initial State (Section Not In View): Lateral Offsets identical to Zomato */
+.zomato-impact-section:not(.is-visible) .zomato-float-item.item-top-left {
+  transform: translate3d(-520px, -90px, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zomato-impact-section:not(.is-visible) .zomato-float-item.item-mid-left {
+  transform: translate3d(-580px, 0px, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zomato-impact-section:not(.is-visible) .zomato-float-item.item-bottom-left {
+  transform: translate3d(-520px, 90px, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zomato-impact-section:not(.is-visible) .zomato-float-item.item-top-right {
+  transform: translate3d(520px, -90px, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zomato-impact-section:not(.is-visible) .zomato-float-item.item-mid-right {
+  transform: translate3d(580px, 0px, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zomato-impact-section:not(.is-visible) .zomato-float-item.item-bottom-right {
+  transform: translate3d(520px, 90px, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 2. Visible State: Glides seamlessly into place with zero hitch */
+.zomato-impact-section.is-visible .zomato-float-item {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* ========================================================
+   ONE-BY-ONE SEQUENTIAL ORDER (Choreographed Staggered Arrival)
+   Each of the 6 components arrives one after another smoothly
+   ======================================================== */
+
+/* #1: Top-Left Graduation Cap */
+.zomato-impact-section.is-visible .item-top-left {
+  transition-delay: 0ms;
+}
+
+/* #2: Top-Right Golden Trophy */
+.zomato-impact-section.is-visible .item-top-right {
+  transition-delay: 180ms;
+}
+
+/* #3: Mid-Left Digital Open Book */
+.zomato-impact-section.is-visible .item-mid-left {
+  transition-delay: 360ms;
+}
+
+/* #4: Mid-Right World Globe */
+.zomato-impact-section.is-visible .item-mid-right {
+  transition-delay: 540ms;
+}
+
+/* #5: Bottom-Left Academic Diploma */
+.zomato-impact-section.is-visible .item-bottom-left {
+  transition-delay: 720ms;
+}
+
+/* #6: Bottom-Right Campus Backpack */
+.zomato-impact-section.is-visible .item-bottom-right {
+  transition-delay: 900ms;
+}
+
+/* Inner Float Animation: Continuous subtle breathing in resting position */
+.zomato-float-inner {
+  width: 100%;
+  height: 100%;
+  animation: zomatoGentleFloat 6s ease-in-out infinite;
+}
+
+.item-top-left .zomato-float-inner {
+  animation-duration: 7s;
+  animation-delay: -1.5s;
+}
+
+.item-mid-left .zomato-float-inner {
+  animation-duration: 8s;
+  animation-delay: 0s;
+}
+
+.item-bottom-left .zomato-float-inner {
+  animation-duration: 6.5s;
+  animation-delay: -3s;
+}
+
+.item-top-right .zomato-float-inner {
+  animation-duration: 7.5s;
+  animation-delay: -2s;
+}
+
+.item-mid-right .zomato-float-inner {
+  animation-duration: 8.5s;
+  animation-delay: -4s;
+}
+
+.item-bottom-right .zomato-float-inner {
+  animation-duration: 6.8s;
+  animation-delay: -5s;
+}
+
+.zomato-float-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes zomatoGentleFloat {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: translateY(-11px) rotate(1.2deg) scale(1.012);
+  }
+}
+
+/* Floating Stardust Sparkles */
+.art-sparkle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  animation: sparkleTwinkle 4s ease-in-out infinite alternate;
+  transition: opacity 1200ms ease-out 250ms, transform 1200ms cubic-bezier(0.25, 1, 0.5, 1) 250ms;
+}
+
+.zomato-impact-section:not(.is-visible) .art-sparkle {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.zomato-impact-section.is-visible .art-sparkle {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sparkle-1 {
+  top: 25%;
+  left: 23%;
+  font-size: 19px;
+  color: #38bdf8;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+  animation-delay: -0.5s;
+}
+
+.sparkle-2 {
+  top: 28%;
+  right: 22%;
+  font-size: 16px;
+  color: #fbbf24;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+  animation-delay: -1.8s;
+}
+
+.sparkle-3 {
+  bottom: 30%;
+  left: 22%;
+  font-size: 18px;
+  color: #60a5fa;
+  text-shadow: 0 0 10px rgba(96, 165, 250, 0.8);
+  animation-delay: -2.5s;
+}
+
+.sparkle-4 {
+  bottom: 26%;
+  right: 24%;
+  font-size: 15px;
+  color: #34d399;
+  text-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+  animation-delay: -3.2s;
+}
+
+@keyframes sparkleTwinkle {
+  0% {
+    transform: scale(0.7) translateY(0);
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15) translateY(-4px);
+  }
+
+  100% {
+    transform: scale(0.85) translateY(2px);
+    opacity: 0.5;
+  }
+}
+
+/* Small Scattered Decorative Accents */
+.zomato-accent {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  animation: zomatoGentleFloat 5s ease-in-out infinite;
+  transition: opacity 1200ms ease-out 250ms, transform 1200ms cubic-bezier(0.25, 1, 0.5, 1) 250ms;
+}
+
+.zomato-impact-section:not(.is-visible) .zomato-accent {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.zomato-impact-section.is-visible .zomato-accent {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.accent-leaf-top {
+  top: 18%;
+  left: 28%;
+  animation-delay: -1s;
+}
+
+.accent-berry-left {
+  bottom: 25%;
+  left: 6%;
+  animation-delay: -3s;
+}
+
+.accent-berry-right {
+  top: 26%;
+  right: 8%;
+  animation-delay: -2.5s;
+}
+
+.accent-dot-blue {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #93c5fd 0%, #2563eb 65%, #1d4ed8 100%);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+}
+
+/* Central Artwork Statement Container */
+.zomato-impact-body {
+  position: relative;
+  z-index: 3;
+  max-width: 620px;
+  text-align: center;
+  margin: 0 auto;
+  will-change: transform, opacity;
+  transition: transform 1200ms cubic-bezier(0.25, 1, 0.5, 1) 100ms, opacity 1200ms cubic-bezier(0.25, 1, 0.5, 1) 100ms;
+}
+
+.zomato-impact-section:not(.is-visible) .zomato-impact-body {
+  transform: translateY(20px);
+  opacity: 0.85;
+}
+
+.zomato-impact-section.is-visible .zomato-impact-body {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Headline Art Direction */
+.zomato-impact-headline {
+  margin: 0 0 18px 0;
+  text-align: center;
+}
+
+.headline-main-serif {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(38px, 4.8vw, 58px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #091e42 0%, #1e3a8a 40%, #1d4ed8 75%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(9, 30, 66, 0.08));
+}
+
+.headline-script-flourish {
+  display: inline-block;
+  font-family: 'Alex Brush', 'Dancing Script', cursive;
+  font-size: clamp(48px, 6.2vw, 76px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-top: 4px;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 35%, #0284c7 70%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(37, 99, 235, 0.28));
+  padding: 0 10px;
+}
+
+.zomato-impact-subtext {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: #475569;
+  margin: 0 auto;
+  font-weight: 400;
+  max-width: 530px;
+}
+
+/* Explore Now Button Wrap inside Central Content */
+.zomato-impact-btn-wrap {
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  will-change: transform, opacity;
+  transition: transform 1200ms cubic-bezier(0.25, 1, 0.5, 1) 450ms, opacity 1200ms ease-out 450ms;
+}
+
+.zomato-impact-section:not(.is-visible) .zomato-impact-btn-wrap {
+  transform: translateY(12px) scale(0.98);
+  opacity: 0.85;
+}
+
+.zomato-impact-section.is-visible .zomato-impact-btn-wrap {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Explore Now Button in Impact Section (Luminous Pill) */
+.zomato-impact-explore-btn {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #38bdf8 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 99px;
+  padding: 15px 44px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 28px -4px rgba(37, 99, 235, 0.45), 0 0 0 1px rgba(37, 99, 235, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.zomato-impact-explore-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 55%, #0284c7 100%);
+  box-shadow: 0 18px 36px -4px rgba(37, 99, 235, 0.6), 0 0 0 1px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.zomato-impact-explore-btn:active {
+  transform: translateY(-1px) scale(0.99);
+  box-shadow: 0 8px 18px -2px rgba(37, 99, 235, 0.45);
+}
+
+.impact-explore-arrow {
+  transition: transform 0.25s ease;
+}
+
+.zomato-impact-explore-btn:hover .impact-explore-arrow {
+  transform: translateX(4px);
+}
+
+/* Responsive adjustments for 6 Floating Characters */
+@media (max-width: 1200px) {
+  .zomato-float-item.item-top-left {
+    left: 5%;
+    width: 110px;
+  }
+
+  .zomato-float-item.item-mid-left {
+    left: 2%;
+    width: 120px;
+  }
+
+  .zomato-float-item.item-bottom-left {
+    left: 5%;
+    width: 100px;
+  }
+
+  .zomato-float-item.item-top-right {
+    right: 6%;
+    width: 110px;
+  }
+
+  .zomato-float-item.item-mid-right {
+    right: 2%;
+    width: 115px;
+  }
+
+  .zomato-float-item.item-bottom-right {
+    right: 6%;
+    width: 115px;
+  }
+}
+
+@media (max-width: 900px) {
+  .zomato-float-item.item-top-left {
+    top: 6%;
+    left: 3%;
+    width: 90px;
+  }
+
+  .zomato-float-item.item-mid-left {
+    top: 44%;
+    left: 1%;
+    width: 95px;
+  }
+
+  .zomato-float-item.item-bottom-left {
+    bottom: 6%;
+    left: 3%;
+    width: 85px;
+  }
+
+  .zomato-float-item.item-top-right {
+    top: 6%;
+    right: 4%;
+    width: 90px;
+  }
+
+  .zomato-float-item.item-mid-right {
+    top: 44%;
+    right: 1%;
+    width: 95px;
+  }
+
+  .zomato-float-item.item-bottom-right {
+    bottom: 6%;
+    right: 4%;
+    width: 95px;
+  }
+
+  .zomato-impact-headline {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .zomato-impact-section {
+    padding: 105px 16px 50px 16px;
+    min-height: 100vh;
+  }
+
+  .zomato-impact-section.is-visible .zomato-float-item {
+    opacity: 0.45;
+  }
+
+  .zomato-float-item.item-top-left {
+    top: 4%;
+    left: -10px;
+    width: 65px;
+  }
+
+  .zomato-float-item.item-mid-left {
+    top: 38%;
+    left: -15px;
+    width: 75px;
+  }
+
+  .zomato-float-item.item-bottom-left {
+    bottom: 16%;
+    left: -10px;
+    width: 65px;
+  }
+
+  .zomato-float-item.item-top-right {
+    top: 4%;
+    right: -10px;
+    width: 65px;
+  }
+
+  .zomato-float-item.item-mid-right {
+    top: 38%;
+    right: -15px;
+    width: 70px;
+  }
+
+  .zomato-float-item.item-bottom-right {
+    bottom: 16%;
+    right: -10px;
+    width: 70px;
+  }
+
+  .zomato-impact-headline {
+    font-size: 28px;
+  }
+
+  .zomato-impact-subtext {
+    font-size: 13.5px;
+  }
+
 }
 
 /* Content Container */
 .hero-content-wrapper {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
@@ -162,7 +1079,7 @@
 .hero-left {
   max-width: 780px;
   position: relative;
-  z-index: 2;
+  z-index: 4;
   color: #ffffff;
 }
 
@@ -197,10 +1114,10 @@
 
 .hero-badge {
   display: inline-flex;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
   padding: 8px 16px;
   border-radius: 99px;
   font-size: 14px;
@@ -212,6 +1129,7 @@
   opacity: 0;
   animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
   will-change: opacity, transform;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .hero-title {
@@ -220,6 +1138,7 @@
   line-height: 1.1;
   margin-bottom: 24px;
   letter-spacing: -0.03em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
 }
 
 .hero-title-line {
@@ -242,9 +1161,10 @@
 
 .hero-desc {
   font-size: 20px;
-  color: #cbd5e1;
+  color: #ffffff;
   margin-bottom: 40px;
   line-height: 1.6;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
   /* Starts after heading sequence completes: 0ms + 200ms + 900ms ≈ 1100ms */
   opacity: 0;
   animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1100ms both;
@@ -1574,293 +2494,634 @@
   animation-delay: 2s;
 }
 
-/* ==========================================
-   Section 4: Call to Action Banner
-   ========================================== */
-.cta-banner-section {
-  padding: 90px 8%;
-  background-color: #0f172a;
-  background-image: radial-gradient(circle at 10% 20%, rgba(29, 78, 216, 0.18) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.14) 0%, transparent 50%);
+/* ========================================================
+   Section 3: What's Waiting For You On The App (Zomato Exact Spec)
+   ======================================================== */
+.zomato-app-showcase-section {
   position: relative;
-  overflow: hidden;
+  width: 100%;
+  background: linear-gradient(0deg, #ffffff 0%, #eff6ff 100%);
+  padding: 125px 24px 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  overflow-y: visible;
+  box-sizing: border-box;
+  scroll-margin-top: 110px;
+}
+
+.app-showcase-header {
   text-align: center;
+  margin-bottom: 40px;
+  max-width: 680px;
 }
 
-.cta-ambient-glow {
-  position: absolute;
-  top: -50%;
-  left: -20%;
-  width: 140%;
-  height: 200%;
-  background: radial-gradient(circle at 50% 50%, rgba(29, 78, 216, 0.18) 0%, rgba(79, 70, 229, 0.1) 40%, transparent 70%);
-  animation: cta-glow-pulse 10s ease-in-out infinite alternate;
-  pointer-events: none;
-  z-index: 1;
+.app-showcase-title {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(30px, 3.8vw, 54px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 45%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 16px 0;
 }
 
-@keyframes cta-glow-pulse {
-  0% {
-    transform: scale(0.95) translateY(0);
-    opacity: 0.7;
-  }
-
-  100% {
-    transform: scale(1.1) translateY(-20px);
-    opacity: 1;
-  }
-}
-
-.cta-world-network {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.cta-nodes-group {
-  animation: cta-node-pulse 5s ease-in-out infinite alternate;
-}
-
-@keyframes cta-node-pulse {
-  0% {
-    opacity: 0.28;
-    filter: drop-shadow(0 0 2px rgba(96, 165, 250, 0.3));
-  }
-
-  100% {
-    opacity: 0.45;
-    filter: drop-shadow(0 0 7px rgba(96, 165, 250, 0.7));
-  }
-}
-
-.cta-particles {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.cta-particle {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(96, 165, 250, 0.35);
-  box-shadow: 0 0 12px rgba(96, 165, 250, 0.5);
-  animation: cta-float-particle 8s ease-in-out infinite alternate;
-}
-
-.cta-particle.particle-1 {
-  width: 6px;
-  height: 6px;
-  top: 20%;
-  left: 15%;
-  animation-delay: 0s;
-}
-
-.cta-particle.particle-2 {
-  width: 8px;
-  height: 8px;
-  top: 70%;
-  left: 80%;
-  animation-delay: 2s;
-}
-
-.cta-particle.particle-3 {
-  width: 5px;
-  height: 5px;
-  top: 35%;
-  left: 85%;
-  animation-delay: 4s;
-}
-
-.cta-particle.particle-4 {
-  width: 7px;
-  height: 7px;
-  top: 75%;
-  left: 20%;
-  animation-delay: 1s;
-}
-
-.cta-particle.particle-5 {
-  width: 5px;
-  height: 5px;
-  top: 25%;
-  left: 3%;
-  animation-delay: 3s;
-  opacity: 0.5;
-}
-
-.cta-particle.particle-6 {
-  width: 6px;
-  height: 6px;
-  bottom: 25%;
-  right: 3%;
-  animation-delay: 5s;
-  opacity: 0.5;
-}
-
-@keyframes cta-float-particle {
-  0% {
-    transform: translateY(0) scale(1);
-    opacity: 0.3;
-  }
-
-  100% {
-    transform: translateY(-25px) scale(1.3);
-    opacity: 0.8;
-  }
-}
-
-.cta-floating-icon {
-  position: absolute;
-  color: rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-  z-index: 2;
-  animation: cta-icon-float 7s ease-in-out infinite alternate;
-}
-
-.cta-floating-icon.icon-grad {
-  top: 18%;
-  left: 8%;
-  animation-delay: 0s;
-}
-
-.cta-floating-icon.icon-book {
-  bottom: 20%;
-  left: 12%;
-  animation-delay: 1.5s;
-}
-
-.cta-floating-icon.icon-globe {
-  top: 15%;
-  right: 10%;
-  animation-delay: 3s;
-}
-
-.cta-floating-icon.icon-school {
-  bottom: 18%;
-  right: 12%;
-  animation-delay: 4.5s;
-}
-
-.cta-floating-icon.icon-award {
-  top: 50%;
-  left: 4%;
-  animation-delay: 2s;
-}
-
-@keyframes cta-icon-float {
-  0% {
-    transform: translateY(0) rotate(0deg);
-  }
-
-  100% {
-    transform: translateY(-16px) rotate(4deg);
-  }
-}
-
-.cta-banner-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.15;
-  pointer-events: none;
-}
-
-.cta-content {
-  max-width: 800px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 10;
-}
-
-.cta-heading-glow {
-  position: absolute;
-  top: -30px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 500px;
-  height: 140px;
-  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.10) 0%, rgba(29, 78, 216, 0.05) 50%, transparent 75%);
-  filter: blur(40px);
-  pointer-events: none;
-  z-index: -1;
-}
-
-.cta-title {
-  font-size: 38px;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  position: relative;
-  z-index: 2;
-}
-
-.cta-desc {
-  font-size: 16px;
-  color: rgba(255, 255, 255, 0.8);
-  margin: 20px auto 40px auto;
+.app-showcase-subtitle {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(14px, 1.25vw, 16px);
+  font-weight: 400;
   line-height: 1.6;
-  max-width: 600px;
+  color: #64748b;
+  margin: 0 auto;
+  max-width: 540px;
 }
 
-.cta-buttons {
+/* Stage Container & Grid (Zomato exact: grid-cols-6 grid-rows-2 aspect-[3/1] max-w-[1024px]) */
+.zomato-stage-container {
+  width: 100%;
+  height: fit-content;
+  overflow: hidden;
   display: flex;
   justify-content: center;
+}
+
+.zomato-stage-grid {
+  position: relative;
+  margin: 0 auto;
+  display: grid;
+  aspect-ratio: 3 / 1;
+  width: 100%;
+  max-width: 1024px;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 1280px) {
+  .zomato-stage-grid {
+    gap: 24px;
+  }
+}
+
+/* Card General Specs (Zomato: aspect-[26/29] rounded-2xl xl:rounded-3xl border border-lavenderMist pb-2 shadow-lg bg-white) */
+.zomato-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  background: #ffffff;
+  aspect-ratio: 26 / 29;
+  width: 100%;
+  box-sizing: border-box;
+  user-select: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.zomato-card:hover {
+  box-shadow: 0 16px 32px -4px rgba(37, 99, 235, 0.18);
+}
+
+.zomato-card-img-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zomato-3d-asset {
+  margin: 0 auto;
+  height: auto;
+  width: 78%;
+  max-height: 64px;
+  object-fit: contain;
+  display: block;
+}
+
+.zomato-card-label {
+  padding: 0 8px;
+  text-align: center;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.25;
+  font-weight: 500;
+  color: #334155;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+/* Left Cluster (Zomato: col-span-2 col-start-1 row-span-2 grid h-full grid-cols-2 grid-rows-2 gap-4 xl:gap-6) */
+.zomato-cluster-left {
+  position: relative;
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 1280px) {
+  .zomato-cluster-left {
+    gap: 24px;
+  }
+}
+
+/* Exact Zomato Transforms on Left Cluster Cards */
+.zomato-cluster-left .card-healthy {
+  transform-origin: bottom right;
+  transform: scale(0.75);
+}
+
+.zomato-cluster-left .card-veg {
+  transform-origin: bottom left;
+  transform: scale(0.75) translateY(-24px);
+}
+
+.zomato-cluster-left .card-party {
+  transform-origin: top right;
+  transform: scale(0.75) translateX(24px);
+  padding-top: 0;
+}
+
+.zomato-cluster-left .card-gift {
+  transform-origin: top left;
+  transform: scale(0.75) translate(24px, -24px);
+}
+
+/* Center Phone Column (Zomato: col-span-2 col-start-3 row-span-2 flex h-full overflow-hidden) */
+.zomato-phone-column {
+  position: relative;
+  grid-column: 3 / span 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  align-items: flex-end;
+  justify-content: center;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 96%);
+}
+
+.zomato-phone-column::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 60%, #ffffff 100%);
+  pointer-events: none;
+  z-index: 60;
+}
+
+/* Zomato: h-full w-full flex flex-col items-center justify-end transition-transform duration-700 ease-out */
+.zomato-phone-assembly {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  transition: transform 700ms cubic-bezier(0, 0, 0.2, 1);
+  transform: translateY(75%);
+  /* EXACT Zomato translate-y-3/4 on start! */
+  will-change: transform;
+}
+
+.zomato-phone-assembly.is-risen {
+  transform: translateY(0%);
+  /* EXACT Zomato translate-y-0 when in view! */
+}
+
+/* Phone Frame (Zomato: absolute -bottom-5 left-0 h-full w-full / img: mx-auto h-auto w-[92%]) */
+.zomato-phone-frame-wrap {
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.zomato-phone-frame {
+  margin: 0 auto;
+  height: auto;
+  width: 92%;
+  display: block;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 95%);
+}
+
+/* Inside Phone Card Box (Zomato: z-50 mb-6 xl:mb-8 aspect-[8/9] w-1/2 scale-90) */
+.zomato-phone-inner-card-box {
+  position: relative;
+  z-index: 50;
+  margin-bottom: 24px;
+  aspect-ratio: 8 / 9;
+  width: 50%;
+  transform: scale(0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 1280px) {
+  .zomato-phone-inner-card-box {
+    margin-bottom: 32px;
+  }
+}
+
+.card-schedule,
+.card-educrop {
+  margin: 0 auto;
+  aspect-ratio: 26 / 29;
+  padding-top: 16px;
+}
+
+.educrop-center-asset {
+  max-height: 60px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(30, 58, 138, 0.16));
+}
+
+.educrop-center-label {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e3a8a;
+  letter-spacing: -0.015em;
+  margin-top: 8px;
+  margin-bottom: auto;
+}
+
+/* Right Cluster (Zomato: col-span-2 col-start-5 row-span-2 grid h-full -translate-x-6 grid-cols-2 grid-rows-2 gap-4 xl:gap-6) */
+.zomato-cluster-right {
+  position: relative;
+  grid-column: 5 / span 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  height: 100%;
+  transform: translateX(-24px);
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 1280px) {
+  .zomato-cluster-right {
+    gap: 24px;
+  }
+}
+
+/* Exact Zomato Transforms on Right Cluster Cards */
+.zomato-cluster-right .card-gourmet {
+  transform-origin: bottom right;
+  transform: scale(0.75) translateX(-24px);
+}
+
+.zomato-cluster-right .card-offers {
+  transform-origin: bottom left;
+  transform: scale(0.75) translate(-24px, -24px);
+}
+
+.zomato-cluster-right .card-train {
+  transform-origin: top right;
+  transform: scale(0.75);
+  padding-top: 0;
+}
+
+.zomato-cluster-right .card-collections {
+  transform-origin: top left;
+  transform: scale(0.75) translateY(-24px);
+}
+
+/* Responsive (Mobile & Small Tablets: Zomato stacks or adjusts) */
+@media (max-width: 900px) {
+  .zomato-stage-grid {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .zomato-phone-column {
+    order: -1;
+    width: 280px;
+    height: 480px;
+  }
+
+  .zomato-cluster-left,
+  .zomato-cluster-right {
+    transform: none !important;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .zomato-card {
+    transform: none !important;
+  }
+}
+
+/* ==========================================
+   Section 4: Download The App Banner (Zomato Exact Spec)
+   ========================================== */
+.app-download-section {
+  position: relative;
+  width: 100%;
+  padding: 115px 24px 55px 24px;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  scroll-margin-top: 110px;
+}
+
+/* EduCrop Theme: Outer container */
+.app-download-outer-card {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  border-radius: 28px;
+  padding: 4px;
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  box-shadow: 0px 8px 25px 0px rgba(37, 99, 235, 0.08);
+  box-sizing: border-box;
+}
+
+/* EduCrop Theme: Inner container */
+.app-download-inner-card {
+  position: relative;
+  width: 100%;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+  padding: 24px 36px 0 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
-.btn-cta-primary {
-  background-color: #1a5cff;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-  padding: 14px 32px;
+/* Zomato Concentric Rings: absolute right-[-30%] top-[30%] aspect-square w-[90%] */
+.app-download-rings-container {
+  position: absolute;
+  right: -30%;
+  top: 30%;
+  aspect-ratio: 1 / 1;
+  width: 90%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.zomato-ring-1 {
+  display: flex;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid #dbeafe;
+}
+
+.zomato-ring-2 {
+  display: flex;
+  aspect-ratio: 1 / 1;
+  width: 80%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid #dbeafe;
+}
+
+.zomato-ring-3 {
+  display: flex;
+  aspect-ratio: 1 / 1;
+  width: 75%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid #dbeafe;
+}
+
+/* Left Column */
+.app-download-text-col {
+  position: relative;
+  z-index: 20;
+  padding-bottom: 24px;
+  max-width: 440px;
+}
+
+.app-download-title {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #1c1c1c;
+  letter-spacing: -0.025em;
+  margin: 0 0 8px 0;
+}
+
+.app-download-desc {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #556987;
+  margin: 0 0 18px 0;
+}
+
+.app-download-stores {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.store-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #000000;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  padding: 6px 14px;
   border-radius: 8px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 14px rgba(26, 92, 255, 0.3);
+  border: 1px solid #000000;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
-.btn-cta-primary:hover {
-  background-color: #1d4ed8;
+.store-badge-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(26, 92, 255, 0.45);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
 }
 
-.btn-cta-secondary {
-  background-color: transparent;
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-  padding: 14px 32px;
-  border-radius: 8px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.store-badge-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.btn-cta-secondary:hover {
-  border-color: rgba(255, 255, 255, 0.7);
-  background-color: rgba(255, 255, 255, 0.08);
-  transform: translateY(-2px);
+.store-apple-logo-img {
+  width: 18px;
+  height: 22px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  display: block;
 }
 
-.btn-cta-secondary:hover {
-  border-color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.06);
-  transform: translateY(-1px);
+.store-badge-labels {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.store-badge-sub {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.store-badge-main {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Right Column Phone Assembly (Zomato: relative z-50 w-1/2 lg:max-w-[348px] xl:max-w-[454px] transition-transform duration-700 ease-out) */
+.app-download-phone-assembly {
+  position: relative;
+  z-index: 50;
+  width: 38%;
+  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: flex-end;
+  margin-bottom: -10px;
+  transition: transform 700ms cubic-bezier(0, 0, 0.2, 1);
+  transform: translateY(75%);
+  /* Exact Zomato start state */
+  will-change: transform;
+}
+
+@media (min-width: 1280px) {
+  .app-download-phone-assembly {
+    max-width: 240px;
+  }
+}
+
+.app-download-phone-assembly.is-risen {
+  transform: translateY(0%);
+  /* Exact Zomato active state */
+}
+
+.app-download-phone-img-wrap {
+  width: 100%;
+  height: auto;
+}
+
+.app-download-phone-frame {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Zomato Screen Overlay: absolute left-0 top-0 flex size-full flex-col items-center justify-end gap-5 */
+.app-download-screen-content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  z-index: 10;
+  padding-bottom: 20px;
+}
+
+@media (min-width: 1280px) {
+  .app-download-screen-content {
+    padding-bottom: 24px;
+    gap: 12px;
+  }
+}
+
+.app-download-qr-text {
+  width: 75%;
+  text-align: center;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #475569;
+}
+
+.app-download-qr-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52%;
+  aspect-ratio: 1 / 1;
+}
+
+.app-download-qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 900px) {
+  .app-download-inner-card {
+    flex-direction: column;
+    padding: 24px 20px 0 20px;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .app-download-text-col {
+    padding-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app-download-stores {
+    justify-content: center;
+  }
+
+  .app-download-phone-assembly {
+    width: 75%;
+    max-width: 200px;
+    margin-bottom: -10px;
+  }
+
 }
 
 /* ==========================================
@@ -2591,6 +3852,7 @@
     font-size: 15px;
   }
 }
+
 /* ==========================================
    Design refresh (content & style spec sheet)
    Kept last so it wins over the earlier layered overrides.
@@ -2599,11 +3861,12 @@
   background-color: #f8fafc;
 }
 
-/* Let the hero grow with its content instead of clipping at 100vh */
+/* Hero section layout */
 .landing-hero {
-  height: auto;
-  min-height: max(650px, 100vh);
-  padding-bottom: 64px;
+  height: 100vh;
+  min-height: 100vh;
+  justify-content: flex-end;
+  padding-bottom: 14px;
 }
 
 /* Badge / pill */
@@ -2749,4 +4012,352 @@
 .support-section .support-card-text p {
   font-size: 15px;
   line-height: 1.5;
+}
+
+/* ========================================================
+   Zomato-Style Ecosystem Grid Section ("Eternal" Spec)
+   ======================================================== */
+.zomato-ecosystem-section {
+  position: relative;
+  background: #f8fafc;
+  padding: 125px 24px 65px;
+  width: 100%;
+  scroll-margin-top: 110px;
+}
+
+.zomato-ecosystem-container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+/* Header */
+.zomato-ecosystem-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.zomato-ecosystem-title {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #1d4ed8;
+  margin: 0 0 10px 0;
+  line-height: 1;
+}
+
+.zomato-ecosystem-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+/* 4-Card Equal Grid */
+.zomato-ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  perspective: 1200px;
+  align-items: stretch;
+}
+
+/* Individual Card - Symmetrical Monolith */
+.ecosystem-card {
+  border-radius: 26px;
+  padding: 30px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  cursor: pointer;
+  min-height: 480px;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 
+    0 2px 4px rgba(15, 23, 42, 0.02),
+    0 12px 30px -6px rgba(15, 23, 42, 0.05);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateY(32px) scale(0.98);
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+  will-change: transform, opacity;
+}
+
+/* Staggered Scroll Reveal */
+.zomato-ecosystem-grid.is-visible .ecosystem-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.zomato-ecosystem-grid.is-visible .ecosystem-card:nth-child(1) { transition-delay: 0.05s; }
+.zomato-ecosystem-grid.is-visible .ecosystem-card:nth-child(2) { transition-delay: 0.14s; }
+.zomato-ecosystem-grid.is-visible .ecosystem-card:nth-child(3) { transition-delay: 0.23s; }
+.zomato-ecosystem-grid.is-visible .ecosystem-card:nth-child(4) { transition-delay: 0.32s; }
+
+/* Dedicated 3D Asset Canvas (Absolute height symmetry) */
+.ecosystem-visual-canvas {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  transform: translateZ(28px);
+  transform-style: preserve-3d;
+}
+
+/* 3D Images - Optically Normalized Mass */
+.ecosystem-3d-img {
+  display: block;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  z-index: 2;
+  position: relative;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.12));
+}
+
+/* Shield */
+.img-vms {
+  height: 140px;
+  max-width: 145px;
+}
+
+/* Books */
+.img-rms {
+  height: 135px;
+  max-width: 150px;
+}
+
+/* Graduation Cap & Scroll - Optically Scaled to Match Shield Volume */
+.img-ams {
+  height: 125px;
+  max-width: 175px;
+  transform: scale(1.16);
+  transform-origin: bottom center;
+}
+
+/* Bus */
+.img-tms {
+  height: 140px;
+  max-width: 150px;
+}
+
+/* Card Hover Micro-Lift on 3D Assets */
+.ecosystem-card:hover .img-vms {
+  transform: translateY(-6px) scale(1.06);
+  filter: drop-shadow(0 14px 22px rgba(5, 150, 105, 0.25));
+}
+
+.ecosystem-card:hover .img-rms {
+  transform: translateY(-6px) scale(1.06);
+  filter: drop-shadow(0 14px 22px rgba(124, 58, 237, 0.25));
+}
+
+.ecosystem-card:hover .img-ams {
+  transform: translateY(-6px) scale(1.22);
+  filter: drop-shadow(0 14px 22px rgba(37, 99, 235, 0.25));
+}
+
+.ecosystem-card:hover .img-tms {
+  transform: translateY(-6px) scale(1.06);
+  filter: drop-shadow(0 14px 22px rgba(234, 88, 12, 0.25));
+}
+
+/* Ground Shadow Pedestal (Identical horizontal ground contact across all 4 cards) */
+.ecosystem-ground-shadow {
+  width: 110px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.16) 0%, rgba(15, 23, 42, 0.04) 50%, transparent 75%);
+  filter: blur(3px);
+  margin-top: -6px;
+  z-index: 1;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.ecosystem-card:hover .ecosystem-ground-shadow {
+  transform: scale(0.85);
+  opacity: 0.6;
+}
+
+/* Text Container - Absolute Baseline Symmetry */
+.ecosystem-card-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+  transform: translateZ(22px);
+}
+
+.ecosystem-card-code {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.code-vms { color: #059669; }
+.code-rms { color: #7c3aed; }
+.code-ams { color: #2563eb; }
+.code-tms { color: #ea580c; }
+
+.ecosystem-card-title {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ecosystem-card-desc {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4f5263;
+  margin: 0;
+  min-height: 48px;
+}
+
+/* Bottom CTA Link - Strict Pinned Alignment */
+.ecosystem-card-link {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #f1f5f9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  transition: color 0.25s ease;
+  transform: translateZ(24px);
+}
+
+.ecosystem-arrow {
+  color: #2563eb;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ecosystem-card:hover .ecosystem-arrow {
+  transform: translateX(5px);
+}
+
+/* Distinct Card Accent Glow on Hover */
+.card-vms:hover {
+  border-color: rgba(5, 150, 105, 0.35);
+  box-shadow: 
+    0 20px 42px -10px rgba(5, 150, 105, 0.16),
+    0 4px 12px -2px rgba(15, 23, 42, 0.04);
+}
+
+.card-vms:hover .ecosystem-arrow {
+  color: #059669;
+}
+
+.card-rms:hover {
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: 
+    0 20px 42px -10px rgba(124, 58, 237, 0.16),
+    0 4px 12px -2px rgba(15, 23, 42, 0.04);
+}
+
+.card-rms:hover .ecosystem-arrow {
+  color: #7c3aed;
+}
+
+.card-ams:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 
+    0 20px 42px -10px rgba(37, 99, 235, 0.16),
+    0 4px 12px -2px rgba(15, 23, 42, 0.04);
+}
+
+.card-ams:hover .ecosystem-arrow {
+  color: #2563eb;
+}
+
+.card-tms:hover {
+  border-color: rgba(234, 88, 12, 0.35);
+  box-shadow: 
+    0 20px 42px -10px rgba(234, 88, 12, 0.16),
+    0 4px 12px -2px rgba(15, 23, 42, 0.04);
+}
+
+.card-tms:hover .ecosystem-arrow {
+  color: #ea580c;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .zomato-ecosystem-section {
+    padding: 105px 20px 50px;
+  }
+
+  .zomato-app-showcase-section {
+    padding: 105px 20px 50px;
+  }
+
+  .app-download-section {
+    padding: 95px 20px 40px;
+  }
+
+  .zomato-ecosystem-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .zomato-ecosystem-section {
+    padding: 90px 16px 40px;
+  }
+
+  .zomato-app-showcase-section {
+    padding: 90px 16px 40px;
+  }
+
+  .app-download-section {
+    padding: 85px 16px 30px;
+  }
+
+  .zomato-ecosystem-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .zomato-ecosystem-title {
+    font-size: 36px;
+  }
+
+  .zomato-ecosystem-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+
+  .zomato-ecosystem-line {
+    width: 25px;
+  }
 }
