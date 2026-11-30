@@ -1,0 +1,600 @@
+/* Price request popup — EduCrop blues */
+.pq-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 12, 40, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: pq-fade 0.2s ease-out;
+  overflow-y: auto;
+}
+
+.pq-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 30px 70px -20px rgba(0, 31, 92, 0.5);
+  font-family: 'Lexend', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #0f1b3d;
+  animation: pq-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pq-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pq-pop { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+.pq-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #334155;
+  cursor: pointer;
+}
+
+.pq-close:hover { background: #e2e8f0; }
+
+.pq-head {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-right: 32px;
+}
+
+.pq-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0061ec 0%, #1d4ed8 100%);
+  box-shadow: 0 10px 22px -10px rgba(0, 97, 236, 0.8);
+}
+
+.pq-head h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pq-head p {
+  margin: 0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.pq-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f1b3d;
+}
+
+.pq-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid #dbe6fb;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #0f1b3d;
+  background: #f8fbff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pq-input:focus {
+  border-color: #0061ec;
+  box-shadow: 0 0 0 4px rgba(0, 97, 236, 0.12);
+  background: #ffffff;
+}
+
+.pq-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 20px;
+}
+
+.pq-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #dbe6fb;
+  background: #ffffff;
+  color: #1e3a8a;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pq-chip:hover { border-color: #0061ec; }
+
+.pq-chip.is-on {
+  background: #0061ec;
+  border-color: #0061ec;
+  color: #ffffff;
+}
+
+.pq-modules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.pq-module {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pq-module.is-on {
+  border-color: #0061ec;
+  background: #f2f7ff;
+}
+
+.pq-module-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #eaf2ff;
+  color: #0061ec;
+}
+
+.pq-module.is-on .pq-module-icon {
+  background: linear-gradient(135deg, #0061ec 0%, #1d4ed8 100%);
+  color: #ffffff;
+}
+
+.pq-module-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.pq-module-text b {
+  display: block;
+  font-size: 13px;
+  color: #0f1b3d;
+  letter-spacing: 0.03em;
+}
+
+.pq-module-text small {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pq-check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1.5px solid #cbd5e1;
+  color: #ffffff;
+}
+
+.pq-module.is-on .pq-check {
+  background: #0061ec;
+  border-color: #0061ec;
+}
+
+.pq-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.pq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.pq-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pq-btn--wa {
+  border: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, #00226b 0%, #0061ec 100%);
+  box-shadow: 0 12px 26px -12px rgba(0, 97, 236, 0.7);
+}
+
+.pq-btn--wa:not(:disabled):hover { transform: translateY(-1px); }
+
+.pq-btn--ghost {
+  border: 1.5px solid #c7d7f5;
+  background: #ffffff;
+  color: #001f5c;
+}
+
+.pq-btn--ghost:not(:disabled):hover { border-color: #0061ec; }
+
+.pq-note {
+  margin: 12px 0 0;
+  text-align: center;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 12px;
+  color: #64748b;
+}
+
+@media (max-width: 420px) {
+  .pq-card { padding: 22px 18px; border-radius: 20px; }
+  .pq-modules { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-backdrop, .pq-card { animation: none; }
+}
+
+/* ── Live estimate ── */
+.pq-estimate {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f4f8ff;
+  border: 1.5px dashed #c7d7f5;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.pq-estimate.is-ready {
+  background: linear-gradient(135deg, #00226b 0%, #0061ec 100%);
+  border: 1.5px solid transparent;
+  color: #ffffff;
+  box-shadow: 0 16px 32px -16px rgba(0, 97, 236, 0.8);
+}
+
+.pq-est-empty {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.pq-est-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: rgba(219, 234, 254, 0.9);
+}
+
+.pq-est-row b {
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.pq-est-row--total {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  align-items: center;
+}
+
+.pq-est-row--total span {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pq-est-row--total small {
+  font-weight: 400;
+  font-size: 11.5px;
+  color: rgba(219, 234, 254, 0.75);
+}
+
+.pq-est-row--total strong {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.pq-est-tier {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: rgba(191, 219, 254, 0.85);
+}
+
+/* Tier table */
+.pq-tiers {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pq-tiers li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 4px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.pq-tiers li span {
+  font-size: 10.5px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.pq-tiers li b {
+  font-size: 13px;
+  color: #0f1b3d;
+}
+
+.pq-tiers li.is-on {
+  background: #eaf2ff;
+  border-color: #0061ec;
+}
+
+.pq-tiers li.is-on b {
+  color: #0061ec;
+}
+
+@media (max-width: 420px) {
+  .pq-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pq-est-row--total strong { font-size: 22px; }
+}
+
+/* Tall popup on short screens: scroll from the top instead of clipping */
+.pq-backdrop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.pq-card {
+  margin: auto 0;
+}
+
+/* Module price tag (per student, for the current school size) */
+.pq-module-price {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #0061ec;
+}
+
+/* Payment plans */
+.pq-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pq-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 4px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pq-plan b {
+  font-size: 14px;
+  color: #0f1b3d;
+}
+
+.pq-plan small {
+  font-size: 10.5px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.pq-plan:hover {
+  border-color: #93c5fd;
+}
+
+.pq-plan.is-on {
+  border-color: #0061ec;
+  background: #f2f7ff;
+}
+
+.pq-plan.is-on b {
+  color: #0061ec;
+}
+
+.pq-est-row + .pq-est-row {
+  margin-top: 4px;
+}
+
+.pq-est-row--strong span {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  .pq-plans { gap: 6px; }
+}
+
+/* Upsell nudge: get all four modules */
+.pq-upsell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: -10px 0 18px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px dashed #93c5fd;
+  background: #f2f7ff;
+  color: #1e3a8a;
+  font-family: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.pq-upsell svg {
+  flex-shrink: 0;
+  color: #0061ec;
+}
+
+.pq-upsell:hover {
+  background: #eaf2ff;
+  border-color: #0061ec;
+}
+
+/* Label hint (e.g. multi-year prepaid) */
+.pq-label-hint {
+  margin-left: 8px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+  color: #0061ec;
+}
+
+/* Locked plan buttons */
+.pq-plan:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Prepaid saving row */
+.pq-est-row--save b {
+  color: #7dd3fc;
+}
+
+/* Fine print under the tier table */
+.pq-fine {
+  margin: -10px 0 18px;
+  text-align: center;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Price source badge (live API vs built-in estimate) */
+.pq-est-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #dbeafe;
+}
+
+.pq-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #93c5fd;
+}
+
+.pq-dot.is-live {
+  background: #7dd3fc;
+  box-shadow: 0 0 0 0 rgba(125, 211, 252, 0.7);
+  animation: pq-live 1.6s ease-out infinite;
+}
+
+@keyframes pq-live {
+  to { box-shadow: 0 0 0 7px rgba(125, 211, 252, 0); }
+}
+
+.pq-estimate.is-updating strong,
+.pq-estimate.is-updating .pq-est-row b {
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+/* Instalment schedule */
+.pq-schedule {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 4px;
+}
+
+.pq-schedule li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  color: rgba(219, 234, 254, 0.9);
+}
+
+.pq-schedule b {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-dot.is-live { animation: none; }
+}

@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import LandingFooter from '../components/LandingFooter';
 import Header from '../components/Header';
 import NetworkEcosystem from '../components/NetworkEcosystem';
-import ModuleShelf3D from '../components/ModuleShelf3D';
+import CampusGuide from '../components/CampusGuide';
 import FeedingIndiaCta from '../components/FeedingIndiaCta';
 import ExpandingFlexCards from '../components/ExpandingFlexCards';
 import './Product.css';
@@ -59,17 +59,14 @@ const Product = () => {
         <div className="product-finder-container">
           <div className="product-finder-copy reveal-on-scroll">
             <span className="product-finder-eyebrow">Our Modules</span>
-            <h1>One platform<br />for better school management</h1>
+            <h1>Every school task,<br />one smart platform</h1>
             <p>
-              Academics, fees, visitors, and transport.<br />
-              All connected in one simple school platform.<br />
-              Bring everyday school tasks into one place.<br />
-              Keep staff and families connected.<br />
-              Track attendance, payments, and campus visitors.<br />
-              Plan routes and keep families informed.
+              Academics, fees, transport and visitor safety work together in EduCrop — so your
+              staff spend less time on paperwork, and parents always know what is happening
+              at school.
             </p>
             <button className="product-finder-button" onClick={() => navigate('/contact')}>
-              See All Products
+              Book a free demo
               <ArrowRight size={18} />
             </button>
           </div>
@@ -83,8 +80,8 @@ const Product = () => {
       {/* Network Ecosystem Pipeline (Hyperpure-style interconnected campus architecture) */}
       <NetworkEcosystem />
 
-      {/* 3D Physics Shelf Showcase for the 4 Core Modules (Leon Vasari Physics Model) */}
-      <ModuleShelf3D />
+      {/* Campus guide: student + floating EduCrop modules */}
+      <CampusGuide />
 
       {/* Feeding India 1:1 Matching Impact CTA Section */}
       <FeedingIndiaCta />

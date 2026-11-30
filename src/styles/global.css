@@ -396,8 +396,8 @@ select {
   margin-top: 16px;
 }
 
-/* Hide header login/auth button in tablet/mobile view (<= 1200px) */
-@media (max-width: 1200px) {
+/* Hide header CTA where the header switches to the menu button (<= 1023px) */
+@media (max-width: 1023px) {
   .landing-auth {
     display: none !important;
   }

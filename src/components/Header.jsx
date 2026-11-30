@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Calculator } from 'lucide-react';
+import PriceQuoteModal from './PriceQuoteModal';
 import educropLogoMark from '../assets/images/educrop-logo-mark.png';
 import iconGmail from '../assets/images/icon-gmail.png';
 import iconPhone from '../assets/images/icon-phone.png';
@@ -13,6 +14,7 @@ const Header = ({ floating = true }) => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [priceOpen, setPriceOpen] = useState(false);
 
   const isActive = (path) => location.pathname === path;
 
@@ -113,6 +115,10 @@ const Header = ({ floating = true }) => {
             accentSoftColor="#60a5fa"
             cornerRadius={9999}
           />
+          <button type="button" className="btn-get-price" onClick={() => setPriceOpen(true)}>
+            <Calculator size={15} aria-hidden="true" />
+            Get price
+          </button>
         </div>
 
         <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(true)} aria-label="Open navigation menu">
@@ -168,6 +174,14 @@ const Header = ({ floating = true }) => {
             accentSoftColor="#60a5fa"
             cornerRadius={9999}
           />
+          <button
+            type="button"
+            className="drawer-get-price"
+            onClick={() => { setMobileMenuOpen(false); setPriceOpen(true); }}
+          >
+            <Calculator size={16} aria-hidden="true" />
+            Get price
+          </button>
         </div>
 
         <div className="drawer-contact">
@@ -187,6 +201,8 @@ const Header = ({ floating = true }) => {
         </div>
 
       </div>
+
+      <PriceQuoteModal open={priceOpen} onClose={() => setPriceOpen(false)} />
 
     </React.Fragment>
   );

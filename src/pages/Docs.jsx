@@ -53,7 +53,7 @@ const Docs = () => {
         <div className="doc-rich-content">
           <h2>Organization Overview</h2>
           <p>
-            EduCrop is designed to power the entire operational infrastructure of your institution. Discover the working principles of our three core modules.
+            EduCrop is designed to power the entire operational infrastructure of your institution. Here is how each of our four core modules works.
           </p>
 
           <div className="faq-container">
@@ -67,7 +67,11 @@ const Docs = () => {
             />
             <FAQItem 
               question="Visitor Management System (VMS)"
-              answer="Secures the campus perimeter. VMS leverages instant ID scanning and QR codes to digitally log every entry and exit. It cross-references watchlists and sends real-time SMS alerts to hosts, replacing unsecure paper logbooks."
+              answer="Secures the campus perimeter. VMS leverages instant ID scanning and QR codes to digitally log every entry and exit. It cross-references watchlists and sends real-time SMS alerts to hosts, replacing insecure paper logbooks."
+            />
+            <FAQItem 
+              question="Transport Management System (TMS)"
+              answer="Keeps every school bus on the map. TMS plans routes, tracks buses live with GPS, records transport attendance and alerts parents as the bus approaches their stop."
             />
           </div>
         </div>

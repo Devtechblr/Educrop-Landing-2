@@ -143,12 +143,12 @@ const TechStackSection = () => {
           <div className="tech-header-aligned">
             <div className="tech-header-line" aria-hidden="true" />
             <h2 className="tech-header-title">
-              Tools & <span className="tech-title-accent">Technologies</span>
+              The technology <span className="tech-title-accent">behind EduCrop</span>
             </h2>
             <div className="tech-header-line" aria-hidden="true" />
           </div>
           <p className="tech-header-desc">
-            Engineered with industry-leading frameworks, cloud databases, and high-performance infrastructure.
+            Proven frameworks, secure cloud databases and trusted payment partners keep EduCrop fast and dependable.
           </p>
         </div>
 
