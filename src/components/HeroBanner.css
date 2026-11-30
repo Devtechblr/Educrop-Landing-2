@@ -268,9 +268,9 @@
 /* Brand-blue disc behind the phones */
 .ec-mockup-backdrop {
   position: absolute;
-  left: 48%;
+  left: 45%;
   top: 69cqw;
-  width: 120cqw;
+  width: 110cqw;
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
@@ -294,9 +294,9 @@
   animation: ec-spin-plain 60s linear infinite;
 }
 
-/* Inner ring = the circle the students are clipped to (radius 50cqw) */
+/* Decorative inner ring */
 .ec-mockup-backdrop::after {
-  inset: 10cqw;
+  inset: 6cqw;
   border: 2px solid rgba(255, 255, 255, 0.35);
   background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
 }
@@ -305,8 +305,8 @@
   Mockup image (1414 x 2000, transparent; content box x 133-1413, y 441-1990).
   The phones show in full above the disc centre; below it the image is clipped
   to the blue disc, so the students rise out of the circle instead of ending in
-  a hard edge. Clip circle: centre (48%, 69cqw), radius 50cqw — the inner ring
-  of .ec-mockup-backdrop (radius 60cqw, same centre) draws this edge.
+  a hard edge. Clip circle = the blue disc itself: centre (45%, 69cqw), radius 55cqw.
+  Its right edge sits at 100% so the girl (cut off at the image edge) reaches the rim.
 */
 .ec-mockup {
   position: relative;
@@ -314,8 +314,8 @@
   height: 120cqw;
   padding-top: 6cqw;
   box-sizing: border-box;
-  -webkit-mask-image: linear-gradient(#000, #000), radial-gradient(circle 50cqw at 48% 69cqw, #000 calc(50cqw - 1px), transparent 50cqw);
-  mask-image: linear-gradient(#000, #000), radial-gradient(circle 50cqw at 48% 69cqw, #000 calc(50cqw - 1px), transparent 50cqw);
+  -webkit-mask-image: linear-gradient(#000, #000), radial-gradient(circle 55cqw at 45% 69cqw, #000 calc(55cqw - 1px), transparent 55cqw);
+  mask-image: linear-gradient(#000, #000), radial-gradient(circle 55cqw at 45% 69cqw, #000 calc(55cqw - 1px), transparent 55cqw);
   -webkit-mask-size: 100% 53cqw, 100% 100%;
   mask-size: 100% 53cqw, 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -327,6 +327,7 @@
 .ec-mockup img {
   display: block;
   width: 110.38%;
+  max-width: none; /* global img { max-width: 100% } would shrink it and misalign the crop */
   margin-left: -10.38%;
   margin-top: -34.43%;
   filter: drop-shadow(0 24px 30px rgba(0, 31, 92, 0.25));
