@@ -5,6 +5,10 @@ import LandingFooter from '../components/LandingFooter';
 import Header from '../components/Header';
 import TiltCard from '../components/TiltCard';
 import HeroBanner from '../components/HeroBanner';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import PrincipalDashboard from '../components/PrincipalDashboard';
+import GoLiveTimeline from '../components/GoLiveTimeline';
+import TrustSecurity from '../components/TrustSecurity';
 import floatingGradcapImg from '../assets/images/floating-gradcap.png';
 import floatingBookImg from '../assets/images/floating-book.png';
 import floatingBackpackImg from '../assets/images/floating-backpack.png';
@@ -21,11 +25,11 @@ import icon3dVms from '../assets/images/icon-3d-vms.png';
 import icon3dRms from '../assets/images/icon-3d-rms.png';
 import icon3dAms from '../assets/images/icon-3d-ams.png';
 import icon3dTms from '../assets/images/icon-3d-tms.png';
-import iconApple from '../assets/images/icon-apple.png';
 import './Homepage.css';
 
 const Homepage = () => {
   const navigate = useNavigate();
+  useScrollReveal();
   const impactRef = useRef(null);
   const [isImpactVisible, setIsImpactVisible] = useState(false);
   const [isPhoneVisible, setIsPhoneVisible] = useState(false);
@@ -257,12 +261,12 @@ const Homepage = () => {
         {/* Central Artwork Statement */}
         <div className="zomato-impact-body">
           <h2 className="zomato-impact-headline">
-            <span className="headline-main-serif">Better Management</span>
-            <span className="headline-script-flourish">for every institution</span>
+            <span className="headline-main-serif">Less paperwork,</span>
+            <span className="headline-script-flourish">more teaching</span>
           </h2>
 
           <p className="zomato-impact-subtext">
-            We empower educational institutes across India with smart campus automation, student records, and seamless institutional excellence.
+            EduCrop takes registers, fee receipts and visitor logbooks off your staff’s desks — so every hour goes back to the students who matter most.
           </p>
 
           <div className="zomato-impact-btn-wrap">
@@ -272,7 +276,7 @@ const Homepage = () => {
               onClick={() => navigate('/product')}
               aria-label="Explore EduCrop platform"
             >
-              <span>Explore Now</span>
+              <span>Explore the modules</span>
             </button>
           </div>
         </div>
@@ -285,10 +289,10 @@ const Homepage = () => {
       >
         <div className="app-showcase-header">
           <h2 className="app-showcase-title">
-            What’s waiting for you <br />on the app?
+            Everything your school needs, <br />in one app
           </h2>
           <p className="app-showcase-subtitle">
-            Our app is packed with features that enable institutions to experience seamless campus management like never before
+            From the morning roll call to the evening homework alert — teachers, parents and students each get exactly what they need.
           </p>
         </div>
 
@@ -345,7 +349,7 @@ const Homepage = () => {
                     <div className="zomato-card-img-wrap">
                       <img src={educropLogoMark} alt="EduCrop" className="zomato-3d-asset educrop-center-asset" />
                     </div>
-                    <div className="zomato-card-label educrop-center-label">Educrop</div>
+                    <div className="zomato-card-label educrop-center-label">EduCrop</div>
                   </div>
                 </div>
               </div>
@@ -396,9 +400,9 @@ const Homepage = () => {
           
           {/* Header */}
           <div className="zomato-ecosystem-header">
-            <h2 className="zomato-ecosystem-title">Educrop</h2>
+            <h2 className="zomato-ecosystem-title">Four modules. One campus.</h2>
             <div className="zomato-ecosystem-subtitle">
-              <span>POWERING INDIA’S LEADING INSTITUTIONS</span>
+              <span>One login · every department connected</span>
             </div>
           </div>
 
@@ -419,7 +423,7 @@ const Homepage = () => {
                 </p>
               </div>
               <div className="ecosystem-card-link">
-                <span>Check it out</span>
+                <span>Explore module</span>
                 <span className="ecosystem-arrow">▸</span>
               </div>
             </TiltCard>
@@ -438,7 +442,7 @@ const Homepage = () => {
                 </p>
               </div>
               <div className="ecosystem-card-link">
-                <span>Check it out</span>
+                <span>Explore module</span>
                 <span className="ecosystem-arrow">▸</span>
               </div>
             </TiltCard>
@@ -457,7 +461,7 @@ const Homepage = () => {
                 </p>
               </div>
               <div className="ecosystem-card-link">
-                <span>Check it out</span>
+                <span>Explore module</span>
                 <span className="ecosystem-arrow">▸</span>
               </div>
             </TiltCard>
@@ -476,7 +480,7 @@ const Homepage = () => {
                 </p>
               </div>
               <div className="ecosystem-card-link">
-                <span>Check it out</span>
+                <span>Explore module</span>
                 <span className="ecosystem-arrow">▸</span>
               </div>
             </TiltCard>
@@ -485,6 +489,15 @@ const Homepage = () => {
 
         </div>
       </section>
+
+      {/* For principals & management: one-screen dashboard */}
+      <PrincipalDashboard />
+
+      {/* Onboarding: live in 7 days */}
+      <GoLiveTimeline />
+
+      {/* Data security & reliability */}
+      <TrustSecurity />
 
       {/* Section 4: Download The App Banner (Zomato Exact Architecture for EduCrop) */}
       <section className="app-download-section" id="download-app" ref={appDownloadRef}>
@@ -502,9 +515,9 @@ const Homepage = () => {
 
             {/* Left Column: Heading, Subtitle & Store Badges */}
             <div className="app-download-text-col">
-              <h2 className="app-download-title">Download the app now!</h2>
+              <h2 className="app-download-title">Your school, in your pocket</h2>
               <p className="app-download-desc">
-                Experience seamless campus management <br className="hidden sm:inline" />only on the Educrop app
+                Attendance, fees, bus tracking and alerts — <br className="hidden sm:inline" />wherever you are, on the EduCrop app.
               </p>
 
               <div className="app-download-stores">
@@ -534,10 +547,10 @@ const Homepage = () => {
                 <a
                   href="https://org.educrop.com"
                   className="store-badge-btn"
-                  title="Download for iOS"
+                  title="Open the EduCrop web app"
                 >
                   <div className="store-badge-icon">
-                    <img src={iconApple} alt="Apple App Store" className="store-apple-logo-img" />
+                    <Globe size={20} aria-hidden="true" />
                   </div>
                   <div className="store-badge-labels">
                     <span className="store-badge-sub">Download on the</span>
@@ -556,7 +569,7 @@ const Homepage = () => {
               {/* Inside Phone Screen Content (Exact Zomato Positioning) */}
               <div className="app-download-screen-content">
                 <div className="app-download-qr-text">
-                  Scan the QR code to<br />download the app
+                  Scan to download<br />the EduCrop app
                 </div>
                 <div className="app-download-qr-box">
                   <img src={educropAppQr} alt="Scan QR code to download EduCrop app" className="app-download-qr-img" />

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { MapPin, Send, CheckCircle, Phone, Mail, MessageCircle, ChevronDown } from 'lucide-react';
 import './Contact.css';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -63,13 +64,15 @@ const Contact = () => {
     };
   }, []);
 
+  // A price request from the header popup arrives with the student count and modules filled in
+  const prefill = useLocation().state || {};
   const [formData, setFormData] = useState({
     organizationName: '',
     mailId: '',
     contactPerson: '',
     contactNo: '',
-    studentCount: '',
-    message: ''
+    studentCount: prefill.studentCount || '',
+    message: prefill.message || ''
   });
 
   const [errors, setErrors] = useState({});

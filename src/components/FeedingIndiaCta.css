@@ -417,3 +417,174 @@
     transform: scale(1) translateY(0);
   }
 }
+
+/* ── Journey visual: school students + EduCrop phones on a brand-blue disc ── */
+.fi-journey-img-wrap {
+  isolation: isolate;
+}
+
+.fi-journey-disc {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 4%;
+  width: 96%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 45%),
+    linear-gradient(160deg, #0061ec 0%, #1d4ed8 45%, #00226b 100%);
+  box-shadow: 0 40px 80px -30px rgba(0, 61, 180, 0.55);
+}
+
+.fi-journey-ring {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: calc(4% - 18px);
+  width: calc(96% + 36px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1.5px dashed rgba(29, 78, 216, 0.3);
+  animation: fi-ring-spin 60s linear infinite;
+}
+
+@keyframes fi-ring-spin {
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+.fi-journey-img {
+  max-height: 540px;
+  filter: drop-shadow(0 24px 30px rgba(0, 31, 92, 0.28));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fi-journey-ring {
+    animation: none;
+  }
+}
+
+/* ── Teacher photo in an arch frame on the blue disc ── */
+.fi-teacher-photo {
+  position: relative;
+  z-index: 10;
+  width: 74%;
+  max-width: 380px;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 0;
+  overflow: hidden;
+  border-radius: 200px 200px 28px 28px;
+  border: 6px solid #ffffff;
+  background: #dbeafe;
+  box-shadow: 0 34px 60px -24px rgba(0, 31, 92, 0.55);
+  transition: transform 0.35s ease;
+}
+
+.fi-cta-card:hover .fi-teacher-photo {
+  transform: translateY(-4px);
+}
+
+/* Crop window on the 1024x1024 photo: x 520–960, y 230–780 */
+.fi-teacher-photo img {
+  position: absolute;
+  max-width: none;
+  width: 232.7%;
+  height: 186.2%;
+  left: -118.2%;
+  top: -41.8%;
+}
+
+/* Floating glass cards */
+.fi-float {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px 9px 9px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #dbe6fb;
+  box-shadow: 0 18px 36px -14px rgba(0, 31, 92, 0.4);
+  animation: fi-float-bob 5s ease-in-out infinite;
+}
+
+.fi-float--class {
+  left: -2%;
+  top: 30%;
+}
+
+.fi-float--attendance {
+  right: -2%;
+  bottom: 16%;
+  animation-delay: -2.5s;
+}
+
+@keyframes fi-float-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.fi-float-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0061ec 0%, #1d4ed8 100%);
+}
+
+.fi-float-icon--ok {
+  background: linear-gradient(135deg, #38bdf8 0%, #0061ec 100%);
+}
+
+.fi-float-text strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #001f5c;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.fi-float-text small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #475569;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .fi-teacher-photo {
+    width: 78%;
+    border-width: 4px;
+  }
+
+  .fi-float {
+    padding: 6px 10px 6px 6px;
+    gap: 8px;
+  }
+
+  .fi-float-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+
+  .fi-float-text strong { font-size: 11.5px; }
+  .fi-float-text small { font-size: 10px; }
+
+  .fi-float--class { left: 0; top: 0; }
+  .fi-float--attendance { right: 0; bottom: 12%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fi-float {
+    animation: none;
+  }
+}

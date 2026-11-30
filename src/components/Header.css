@@ -251,7 +251,7 @@ body:has(.landing-header) {
 /* ==============================
    Responsive: Show on Mobile
    ============================== */
-@media (max-width: 1200px) {
+@media (max-width: 1023px) {
   .landing-header {
     height: 70px !important;
   }
@@ -438,7 +438,7 @@ body:has(.landing-header) {
   cursor: pointer !important;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .landing-header.landing-header--floating .btn-schedule-demo-shiny {
     display: none !important;
   }
@@ -871,7 +871,7 @@ body:has(.landing-header) {
   justify-self: end;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .landing-header.landing-header--floating {
     display: flex !important;
     justify-content: space-between !important;
@@ -888,5 +888,113 @@ body:has(.landing-header) {
 
   .landing-header.landing-header--floating .mobile-menu-btn {
     display: flex !important;
+  }
+}
+/* Drawer must sit above the fixed floating header (z-index 1000) */
+.drawer-backdrop {
+  z-index: 1090;
+}
+
+.mobile-drawer {
+  z-index: 1100;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  justify-content: flex-start;
+}
+
+.drawer-logo .floating-brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-logo .landing-logo-mark {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.drawer-logo .landing-logo-text {
+  font-size: 20px;
+}
+
+/* Laptop-small / tablet landscape: keep full nav but tighten it */
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .landing-header.landing-header--floating {
+    width: calc(100% - 40px) !important;
+  }
+
+  .landing-header.landing-header--floating .nav-link {
+    padding: 0 12px;
+  }
+
+  .btn-schedule-demo-shiny {
+    padding: 0 16px !important;
+  }
+}
+
+/* Keep the floating chat button from sitting on top of the open menu */
+body:has(.mobile-drawer.open) .chatbot-fab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Small "Get price" button after Schedule Demo ── */
+.btn-get-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid #c7d7f5;
+  background: #ffffff;
+  color: #00226b;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-get-price svg {
+  color: #0061ec;
+}
+
+.btn-get-price:hover {
+  border-color: #0061ec;
+  background: #f2f7ff;
+  transform: translateY(-1px);
+}
+
+.drawer-get-price {
+  width: 100%;
+  height: 44px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  border: 1.5px solid #c7d7f5;
+  background: #ffffff;
+  color: #00226b;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.drawer-get-price svg {
+  color: #0061ec;
+}
+
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .btn-get-price {
+    padding: 0 11px;
   }
 }

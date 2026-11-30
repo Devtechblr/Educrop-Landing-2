@@ -1,108 +1,131 @@
-import React, { useState, useEffect } from 'react';
-import appScreenLogin from '../assets/images/phones/app-screen-login.png';
+import React, { useEffect, useState } from 'react';
+import { Star, Bell, TrendingUp, Signal, Wifi, BatteryFull } from 'lucide-react';
 import appScreenTeacher from '../assets/images/phones/app-screen-teacher.png';
 import appScreenAnnouncements from '../assets/images/phones/app-screen-announcements.png';
+import appScreenLogin from '../assets/images/phones/app-screen-login.png';
 import './AboutHeroPhones.css';
 
 /**
- * AboutHeroPhones - 100% Exact 1:1 Pixel-Perfect Fit in 3D Switchable Device Frames
- *
- * All screenshots cropped to exact native active viewport (378 x 819)
- * with zero letterboxing, zero distortion, zero clipping.
- *
- * Phone 0: Login Portal (app-screen-login.png)
- * Phone 1: Teacher Operations Dashboard (app-screen-teacher.png)
- * Phone 2: Announcements & School Hub (app-screen-announcements.png)
+ * About hero showcase: one phone that cycles through real EduCrop app
+ * screens, with floating glass cards (growth chart, rating, live alert).
+ * Screenshots are cropped to the phone's native viewport (378 x 819).
  */
-const phoneScreens = [
-  {
-    id: 0,
-    title: 'Login Portal',
-    image: appScreenLogin,
-    alt: 'EduCrop Login Portal Screen'
-  },
-  {
-    id: 1,
-    title: 'Teacher Operations',
-    image: appScreenTeacher,
-    alt: 'EduCrop Teacher Operations Dashboard'
-  },
-  {
-    id: 2,
-    title: 'Announcements Hub',
-    image: appScreenAnnouncements,
-    alt: 'EduCrop Announcements & School Hub'
-  }
+const SCREENS = [
+  { id: 'teacher', title: 'Teacher dashboard', image: appScreenTeacher },
+  { id: 'announcements', title: 'Announcements', image: appScreenAnnouncements },
+  { id: 'login', title: 'Secure login', image: appScreenLogin },
 ];
 
+// Smooth upward trend for the chart card (viewBox 0 0 160 64)
+const CHART_LINE = 'M2 54 C 18 50, 26 40, 40 42 S 62 30, 74 33 S 96 18, 108 22 S 132 8, 158 6';
+const CHART_AREA = `${CHART_LINE} L158 64 L2 64 Z`;
+
 const AboutHeroPhones = () => {
-  // Teacher dashboard (Phone 1) is center by default
-  const [activePhone, setActivePhone] = useState(1);
-  const [isPaused, setIsPaused] = useState(false);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-  // Smooth automatic screen carousel - auto-changes every 1.8s
   useEffect(() => {
-    if (isPaused) return;
-
-    const timer = setInterval(() => {
-      setActivePhone((prev) => (prev + 1) % phoneScreens.length);
-    }, 1800);
-
-    return () => clearInterval(timer);
-  }, [isPaused, activePhone]);
-
-  // Determine 3D carousel position for each phone index
-  const getPhonePositionClass = (phoneIndex) => {
-    const diff = (phoneIndex - activePhone + phoneScreens.length) % phoneScreens.length;
-    if (diff === 0) return 'pos-center';
-    if (diff === 1) return 'pos-right';
-    return 'pos-left';
-  };
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || paused) return undefined;
+    const t = setInterval(() => setActive((i) => (i + 1) % SCREENS.length), 3200);
+    return () => clearInterval(t);
+  }, [paused]);
 
   return (
     <div
-      className="about-phone-stage"
-      aria-label="EduCrop Mobile Platform Interactive Showcase"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      className="ahp-stage"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
-      {/* ── 3D Phone Devices Viewport ── */}
-      <div className="about-phone-viewport">
-        {phoneScreens.map((screen, idx) => {
-          const posClass = getPhonePositionClass(idx);
-          const isCenter = posClass === 'pos-center';
+      <div className="ahp-glow" aria-hidden="true" />
 
-          return (
-            <div
-              key={screen.id}
-              className={`iphone-device ${posClass}`}
-              onClick={() => setActivePhone(idx)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActivePhone(idx);
-                }
-              }}
-              title={`Click to focus ${screen.title}`}
-              aria-label={`${screen.title} mobile frame ${isCenter ? '(Active)' : ''}`}
-            >
-              <div className="iphone-outer-rim">
-                <div className="iphone-screen">
-                  <img
-                    src={screen.image}
-                    alt={screen.alt}
-                    className="iphone-screenshot-img"
-                    loading="eager"
-                  />
-                </div>
-              </div>
+      {/* Phone */}
+      <div className="ahp-phone">
+        <div className="ahp-phone-rim">
+          <div className="ahp-screen">
+            <div className="ahp-statusbar" aria-hidden="true">
+              <span className="ahp-time">9:41</span>
+              <span className="ahp-island" />
+              <span className="ahp-sys">
+                <Signal size={11} strokeWidth={2.6} />
+                <Wifi size={11} strokeWidth={2.6} />
+                <BatteryFull size={14} strokeWidth={2.2} />
+              </span>
             </div>
-          );
-        })}
+            <div className="ahp-shots">
+            {SCREENS.map((s, i) => (
+              <img
+                key={s.id}
+                src={s.image}
+                alt={i === active ? `EduCrop app: ${s.title}` : ''}
+                aria-hidden={i !== active}
+                className={`ahp-shot ${i === active ? 'is-active' : ''}`}
+                loading="eager"
+                draggable="false"
+              />
+            ))}
+            </div>
+          </div>
+        </div>
+        <span className="ahp-btn ahp-btn--power" aria-hidden="true" />
+        <span className="ahp-btn ahp-btn--vol" aria-hidden="true" />
       </div>
 
+      {/* Floating card: growth chart */}
+      <div className="ahp-card ahp-card--chart" aria-hidden="true">
+        <div className="ahp-chart-head">
+          <span className="ahp-chart-icon"><TrendingUp size={13} /></span>
+          <strong>96%</strong>
+        </div>
+        <small>Attendance today</small>
+        <svg className="ahp-chart" viewBox="0 0 160 64" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ahpChartFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#0061ec" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="ahpChartStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#3b82f6" />
+              <stop offset="100%" stopColor="#7dd3fc" />
+            </linearGradient>
+          </defs>
+          <path d={CHART_AREA} fill="url(#ahpChartFill)" className="ahp-chart-area" />
+          <path d={CHART_LINE} className="ahp-chart-line" pathLength="1" />
+          <circle cx="158" cy="6" r="3.5" className="ahp-chart-dot" />
+        </svg>
+      </div>
+
+      {/* Floating card: rating */}
+      <div className="ahp-card ahp-card--rating" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Star key={i} size={15} className="ahp-star" style={{ animationDelay: `${0.9 + i * 0.08}s` }} />
+        ))}
+        <span>Loved by schools</span>
+      </div>
+
+      {/* Floating card: live alert */}
+      <div className="ahp-card ahp-card--alert" aria-hidden="true">
+        <span className="ahp-alert-icon"><Bell size={14} /></span>
+        <span className="ahp-alert-text">
+          <strong>Fee received</strong>
+          <small>Parent notified · just now</small>
+        </span>
+      </div>
+
+      {/* Screen switcher */}
+      <div className="ahp-dots" role="tablist" aria-label="App screens">
+        {SCREENS.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            aria-label={s.title}
+            className={`ahp-dot ${i === active ? 'is-active' : ''}`}
+            onClick={() => setActive(i)}
+          />
+        ))}
+      </div>
     </div>
   );
 };

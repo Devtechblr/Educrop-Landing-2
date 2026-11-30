@@ -1,0 +1,172 @@
+/* ================================================================
+   Site polish — one typographic and spacing system for every page.
+   Loaded after global.css; the `html body` prefix lifts specificity
+   above the page stylesheets so these rules win consistently.
+   ================================================================ */
+
+:root {
+  --ec-font-heading: 'Lexend', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ec-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ec-ink: #0f1b3d;
+  --ec-muted: #475569;
+  --ec-section-y: 96px;
+}
+
+@media (max-width: 1023px) {
+  :root { --ec-section-y: 80px; }
+}
+
+@media (max-width: 640px) {
+  :root { --ec-section-y: 64px; }
+}
+
+/* ── Page titles (hero H1s) — same family everywhere ── */
+html body .about-page .hero-heading,
+html body .product-finder-new h1,
+html body .docs-hero h1,
+html body .contact-title {
+  font-family: var(--ec-font-heading);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* ── Section headings (H2) — one family, weight, size and rhythm ── */
+html body .app-showcase-title,
+html body .zomato-ecosystem-title,
+html body .ms-title,
+html body .network-eyebrow-text,
+html body .cg-title,
+html body .fi-cta-heading,
+html body .who-we-are-heading,
+html body .tech-header-title,
+html body .vs-heading,
+html body .contact-faq-title,
+html body .doc-rich-content h2 {
+  font-family: var(--ec-font-heading);
+  font-weight: 700;
+  font-size: clamp(30px, 3.3vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Smaller headings that live inside cards/panels */
+html body .vs-heading,
+html body .doc-rich-content h2,
+html body .contact-faq-title {
+  font-size: clamp(28px, 2.6vw, 38px);
+}
+
+html body .app-download-title {
+  font-family: var(--ec-font-heading);
+  font-weight: 700;
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* The CTA headline used a 300 weight — bring it in line */
+html body .fi-cta-heading .fi-text-main,
+html body .fi-cta-heading .fi-text-highlight {
+  font-weight: 700;
+}
+
+html body .fi-cta-heading .fi-text-main {
+  color: var(--ec-ink);
+}
+
+/* Ecosystem title was ink-on-ink at 800 — keep it brand navy */
+html body .zomato-ecosystem-title {
+  color: var(--ec-ink);
+  margin-bottom: 12px;
+}
+
+/* ── Section intro paragraphs — one size, measure and colour ── */
+html body .app-showcase-subtitle,
+html body .network-title-text,
+html body .tech-header-desc,
+html body .contact-faq-section .contact-faq-subtitle {
+  font-family: var(--ec-font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--ec-muted);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: pretty;
+}
+
+html body .network-title-text {
+  display: block;
+}
+
+html body .who-we-are-desc {
+  font-family: var(--ec-font-body);
+  font-size: 17px !important;
+  line-height: 1.75 !important;
+  margin-bottom: 20px !important;
+  text-wrap: pretty;
+}
+
+html body .fi-cta-subtitle {
+  font-family: var(--ec-font-body);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.6;
+  color: var(--ec-muted);
+}
+
+/* ── Vertical rhythm — every content section breathes the same ── */
+html body .zomato-app-showcase-section,
+html body .zomato-ecosystem-section,
+html body .ms-section,
+html body .network-ecosystem-section,
+html body .cg-section,
+html body .who-we-are-section,
+html body .tech-stack-section,
+html body .vs-section,
+html body .contact-faq-section,
+html body .fi-cta-section {
+  padding-top: var(--ec-section-y);
+  padding-bottom: var(--ec-section-y);
+}
+
+html body .app-download-section {
+  padding-top: calc(var(--ec-section-y) * 0.75);
+  padding-bottom: var(--ec-section-y);
+}
+
+/* Section headers: consistent gap between header block and content */
+html body .app-showcase-header,
+html body .zomato-ecosystem-header,
+html body .network-header-wrap,
+html body .tech-header-wrap {
+  margin-bottom: 48px;
+}
+
+html body .app-showcase-title,
+html body .network-eyebrow-text {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+  html body .app-showcase-header,
+  html body .zomato-ecosystem-header,
+  html body .network-header-wrap,
+  html body .tech-header-wrap {
+    margin-bottom: 32px;
+  }
+
+  html body .app-showcase-subtitle,
+  html body .network-title-text,
+  html body .tech-header-desc {
+    font-size: 15px;
+  }
+}
+
+/* Modules page title matches the other page titles */
+html body .product-finder-new h1 {
+  font-size: clamp(34px, 3.6vw, 48px);
+  line-height: 1.12;
+}

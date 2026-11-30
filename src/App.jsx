@@ -11,6 +11,7 @@ import Accessibility from './pages/Accessibility';
 import Docs from './pages/Docs';
 import ChatBot from './components/ChatBot/ChatBot';
 import './styles/global.css';
+import './styles/site-polish.css';
 
 const ScrollToTopAndRouteProgress = () => {
   const { pathname } = useLocation();

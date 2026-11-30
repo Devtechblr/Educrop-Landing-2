@@ -4368,3 +4368,38 @@
     width: 25px;
   }
 }
+
+/* ==========================================
+   Responsive refinements (tablet & phone)
+   ========================================== */
+@media (max-width: 900px) {
+  /* Download banner stacks: center the QR phone under the text */
+  .app-download-phone-assembly {
+    align-self: center;
+  }
+
+  /* Phone image only fills the lower part of its box; trim the empty top */
+  .zomato-phone-column {
+    height: 380px;
+  }
+}
+
+/* Tablets: show the two feature clusters side by side under the phone */
+@media (min-width: 641px) and (max-width: 900px) {
+  .zomato-stage-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .zomato-phone-column {
+    margin: 0 calc(50% - 140px);
+  }
+
+  .zomato-cluster-left,
+  .zomato-cluster-right {
+    width: calc(50% - 12px);
+    max-width: 340px;
+  }
+}

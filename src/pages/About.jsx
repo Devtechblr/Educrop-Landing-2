@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { Shield, Workflow, Plug, Users, Sliders, Rocket, Globe, Leaf, Menu, X, CheckCircle, UserCheck, Code, ArrowRight, Layers, Clock } from 'lucide-react';
+import { Shield, Workflow, Plug, Users, Sliders, Leaf, Menu, X, CheckCircle, UserCheck, Code, ArrowRight, Layers, Clock, Bell, BookOpen, Receipt, Bus, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import './About.css';
 import educropLogoMark from '../assets/images/educrop-id-transparent.png';
 import devCreationsLogo from '../assets/images/dev-creations-id-transparent.png';
-import visionCampus from '../assets/images/vision_campus.png';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import LandingFooter from '../components/LandingFooter';
 import Header from '../components/Header';
@@ -11,8 +11,31 @@ import AboutHeroPhones from '../components/AboutHeroPhones';
 // three.js is large, so the 3D lanyard loads on demand instead of in the main bundle
 const Lanyard = lazy(() => import('../components/Lanyard'));
 import TechStackSection from '../components/TechStackSection';
-import aboutCtaScreen from '../assets/images/phones/app-screen-teacher.png';
-import iconApple from '../assets/images/icon-apple.png';
+import educropEmblem from '../assets/images/educrop-emblem.png';
+import icon3dAms from '../assets/images/icon-3d-ams.png';
+import icon3dRms from '../assets/images/icon-3d-rms.png';
+import icon3dTms from '../assets/images/icon-3d-tms.png';
+import icon3dVms from '../assets/images/icon-3d-vms.png';
+
+const HERO_STATS = [
+  { value: '7 days', label: 'To go live' },
+  { value: '4-in-1', label: 'Modules, one app' },
+  { value: '99.9%', label: 'Uptime' },
+];
+
+const HERO_MODULES = [
+  { code: 'AMS', name: 'Academics', icon: BookOpen },
+  { code: 'RMS', name: 'Fees', icon: Receipt },
+  { code: 'TMS', name: 'Transport', icon: Bus },
+  { code: 'VMS', name: 'Visitors', icon: ShieldCheck },
+];
+
+const VISION_MODULES = [
+  { label: 'Academics', icon: icon3dAms },
+  { label: 'Fees', icon: icon3dRms },
+  { label: 'Transport', icon: icon3dTms },
+  { label: 'Visitors', icon: icon3dVms },
+];
 
 const AnimatedNumber = ({ end, duration = 1500, delay = 0, suffix = "" }) => {
   const [count, setCount] = useState(0);
@@ -110,18 +133,27 @@ const About = () => {
         <div className="hero-container">
           <div className="hero-card reveal-on-scroll">
             <div className="hero-glass-panel">
+              <span className="ah-badge">
+                <span className="ah-badge-dot" aria-hidden="true" />
+                Made in Bengaluru for schools across India
+              </span>
+
               <h1 className="hero-heading stagger-1">
                 <span className="hero-heading-prefix">All-in-One</span> <span className="hero-highlight">Education</span><br />
                 <span className="hero-heading-main">Management Platform</span>
               </h1>
 
               <p className="hero-description stagger-2">
-                Bring academics, fee automation, visitor security, and transport tracking together into one seamless operating system designed to elevate institutional excellence.
+                EduCrop brings academics, fees, transport and visitor safety into one easy app — so principals, teachers and parents finally work from the same page.
               </p>
 
               <div className="hero-button-group stagger-3">
+                <Link to="/contact" className="btn-learn-more">
+                  Book a demo <ArrowRight size={18} />
+                </Link>
                 <button
-                  className="btn-learn-more"
+                  type="button"
+                  className="ah-btn-ghost"
                   onClick={() => {
                     const section = document.querySelector('.who-we-are-section');
                     if (section) {
@@ -129,8 +161,31 @@ const About = () => {
                     }
                   }}
                 >
-                  Who we are <ArrowRight size={18} />
+                  Who we are
                 </button>
+              </div>
+
+              <div className="ah-extras">
+                <dl className="ah-stats">
+                  {HERO_STATS.map((s) => (
+                    <div key={s.label} className="ah-stat">
+                      <dt>{s.label}</dt>
+                      <dd>{s.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <ul className="ah-modules" aria-label="EduCrop modules">
+                  {HERO_MODULES.map((m) => {
+                    const ModIcon = m.icon;
+                    return (
+                      <li key={m.code} className="ah-module">
+                        <ModIcon size={14} aria-hidden="true" />
+                        <span><b>{m.code}</b> {m.name}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             </div>
 
@@ -142,7 +197,7 @@ const About = () => {
       </section>
 
       {/* Who We Are Section */}
-      <section className={`who-we-are-section ${activeBrand === 'dev-creations' ? 'theme-dev-creations' : 'theme-educrop'}`} style={{ padding: '6.5rem 0 6rem' }}>
+      <section className={`who-we-are-section ${activeBrand === 'dev-creations' ? 'theme-dev-creations' : 'theme-educrop'}`}>
         {/* Hardware-accelerated dual gradient background crossfade layers */}
         <div className="who-we-are-bg-layer bg-blue" aria-hidden="true">
           <div className="who-we-are-orb orb-blue-1" />
@@ -156,18 +211,18 @@ const About = () => {
         <div className="who-we-are-container" style={{ gap: '5.5rem', maxWidth: '1360px' }}>
           <div className="who-we-are-text" style={{ maxWidth: '680px' }}>
             {/* Heading: Who We Are */}
-            <h2 className="who-we-are-heading reveal-on-scroll" style={{ marginBottom: '2.2rem', lineHeight: 1.25 }}>
+            <h2 className="who-we-are-heading reveal-on-scroll" style={{ marginBottom: '1.5rem' }}>
               Who <span className="who-we-are-blue">We Are</span>
             </h2>
 
             {/* Description Paragraph 1 */}
             <p className="who-we-are-desc reveal-on-scroll stagger-1" style={{ fontSize: '1.1rem', lineHeight: 1.85, marginBottom: '2rem' }}>
-              <strong className="brand-dev-creations">Dev Creations & Solutions</strong> is a technology company that builds websites, business software, and digital brands. We focus on creating simple and effective solutions for modern businesses.
+              <strong className="brand-dev-creations">Dev Creations & Solutions</strong> is a Bengaluru technology company that builds websites, business software and digital brands — simple, reliable products for businesses that want to grow.
             </p>
 
             {/* Description Paragraph 2 */}
             <p className="who-we-are-desc reveal-on-scroll stagger-2" style={{ fontSize: '1.1rem', lineHeight: 1.85, marginBottom: '2rem' }}>
-              We are the proud parent company behind <strong className="brand-educrop">EduCrop</strong>, which is our flagship product. EduCrop is a powerful educational software designed specifically to help schools and colleges manage everything digitally.
+              <strong className="brand-educrop">EduCrop</strong> is our flagship product: a complete school management platform that helps schools and colleges run every department digitally, from the classroom to the front gate.
             </p>
 
             {/* Single Line Minimalist Stats Row */}
@@ -238,31 +293,31 @@ const About = () => {
 
               <div className="vs-feature reveal-on-scroll stagger-1">
                 <div className="vs-icon-circle">
-                  <Rocket size={20} />
+                  <Leaf size={20} />
                 </div>
                 <div className="vs-feature-body">
-                  <h3>The Autonomous Campus</h3>
-                  <p>We envision a future where administrative tasks are invisible, powered by ethical AI that predicts needs before they become hurdles.</p>
+                  <h3>A paperless campus</h3>
+                  <p>Registers, receipts and visitor logbooks become digital records — searchable in seconds and never lost.</p>
                 </div>
               </div>
 
               <div className="vs-feature reveal-on-scroll stagger-2">
                 <div className="vs-icon-circle">
-                  <Globe size={20} />
+                  <Bell size={20} />
                 </div>
                 <div className="vs-feature-body">
-                  <h3>Global Standards</h3>
-                  <p>Setting the benchmark for how educational data is stored and shared globally, ensuring student mobility is never hindered by red tape.</p>
+                  <h3>Every parent in the loop</h3>
+                  <p>Attendance, fees, bus locations and results reach parents the moment they happen — no missed notes, no phone chains.</p>
                 </div>
               </div>
 
               <div className="vs-feature reveal-on-scroll stagger-3">
                 <div className="vs-icon-circle">
-                  <Leaf size={20} />
+                  <Clock size={20} />
                 </div>
                 <div className="vs-feature-body">
-                  <h3>Sustainability through Efficiency</h3>
-                  <p>Reducing the physical footprint of institutions by digitizing every legacy paper trail, from visitor logs to academic transcripts.</p>
+                  <h3>More time for teaching</h3>
+                  <p>When routine admin runs itself, teachers and office staff win back hours every week to spend on students.</p>
                 </div>
               </div>
 
@@ -270,99 +325,57 @@ const About = () => {
           </div>
 
           {/* ───── RIGHT COLUMN ───── */}
-          <div className="vs-right reveal-on-scroll stagger-2">
-            <div className="vs-img-wrap" style={{ background: 'transparent', boxShadow: 'none', border: 'none', overflow: 'visible' }}>
+          <div className="vs-right vs-right--orbit reveal-on-scroll stagger-2">
+            {/* Connected campus: every module orbiting one EduCrop core */}
+            <div className="vs-orbit-panel" role="img" aria-label="EduCrop connects academics, fees, transport and visitor safety in one platform">
+              <div className="vs-orbit-grid" aria-hidden="true" />
+              <div className="vs-orbit-glow" aria-hidden="true" />
 
-              {/* Students & Phone Mockup */}
-              <img
-                src={visionCampus}
-                alt="Students using EduCrop educational platform"
-                className="vs-img"
-              />
-
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* ── Visual Reference Exact CTA Section ── */}
-      <section id="app-cta" className="about-exact-cta-section reveal-on-scroll">
-        <div className="about-exact-cta-container">
-          <div className="about-exact-cta-card">
-            {/* Ambient Circular Aura Behind Phone */}
-            <div className="about-exact-cta-halo" aria-hidden="true" />
-
-            {/* Left Column: Heading, Subtitle & Store Badges */}
-            <div className="about-exact-cta-content">
-              <h2 className="about-exact-cta-title">
-                EduCrop, <span className="about-exact-cta-italic">your partner</span><br />
-                in campus management.
-              </h2>
-
-              <p className="about-exact-cta-desc">
-                Empower teachers, connect parents, and manage complete school operations seamlessly from anywhere with our all-in-one mobile app.
-              </p>
-
-              <div className="about-exact-cta-stores">
-                {/* Google Play Button */}
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.Educrop.printerwrapper"
-                  className="store-badge-btn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Download EduCrop on Google Play"
-                >
-                  <div className="store-badge-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M3.6 1.8L13.8 12 3.6 22.2C3.2 21.8 3 21.2 3 20.4V3.6C3 2.8 3.2 2.2 3.6 1.8Z" fill="#2196F3" />
-                      <path d="M17.2 8.6L13.8 12 3.6 1.8C4.1 1.4 4.8 1.4 5.5 1.8L17.2 8.6Z" fill="#4CAF50" />
-                      <path d="M17.2 15.4L5.5 22.2C4.8 22.6 4.1 22.6 3.6 22.2L13.8 12 17.2 15.4Z" fill="#F44336" />
-                      <path d="M20.6 10.6L17.2 8.6 13.8 12 17.2 15.4 20.6 13.4C21.7 12.8 21.7 11.2 20.6 10.6Z" fill="#FFEB3B" />
-                    </svg>
-                  </div>
-                  <div className="store-badge-labels">
-                    <span className="store-badge-sub">GET IT ON</span>
-                    <span className="store-badge-main">Google Play</span>
-                  </div>
-                </a>
-
-                {/* Web App Button */}
-                <a
-                  href="https://org.educrop.com"
-                  className="store-badge-btn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Download on the Web App"
-                >
-                  <div className="store-badge-icon">
-                    <img src={iconApple} alt="Apple App Store" className="store-apple-logo-img" />
-                  </div>
-                  <div className="store-badge-labels">
-                    <span className="store-badge-sub">Download on the</span>
-                    <span className="store-badge-main">Web App</span>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            {/* Right Column: Realistic iPhone Mockup */}
-            <div className="about-exact-cta-phone-wrap">
-              <div className="about-exact-phone-chassis">
-                <div className="about-exact-phone-screen">
-                  <img
-                    src={aboutCtaScreen}
-                    alt="EduCrop Mobile Application"
-                    className="about-phone-screenshot-img"
-                  />
+              <div className="vs-chip-row" aria-hidden="true">
+                <div className="vs-chip">
+                  <span className="vs-chip-icon vs-chip-icon--green"><CheckCircle size={15} /></span>
+                  <span><strong>100% paperless</strong><small>From admission to report card</small></span>
+                </div>
+                <div className="vs-chip vs-chip--late">
+                  <span className="vs-chip-icon vs-chip-icon--amber"><Bell size={15} /></span>
+                  <span><strong>Parents notified</strong><small>The moment it happens</small></span>
                 </div>
               </div>
-            </div>
 
+              <div className="vs-orbit-stage" aria-hidden="true">
+                <div className="vs-ring vs-ring--inner">
+                  <span className="vs-ring-dot" />
+                </div>
+
+                <div className="vs-ring vs-ring--outer">
+                  {VISION_MODULES.map((m, i) => (
+                    <div key={m.label} className="vs-node" style={{ '--angle': `${i * 90 + 45}deg` }}>
+                      <div className="vs-node-inner">
+                        <div className="vs-node-bubble">
+                          <img src={m.icon} alt="" />
+                        </div>
+                        <span className="vs-node-label">{m.label}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="vs-core">
+                  <span className="vs-core-pulse" />
+                  <span className="vs-core-pulse vs-core-pulse--late" />
+                  <div className="vs-core-badge">
+                    <img src={educropEmblem} alt="" />
+                  </div>
+                </div>
+              </div>
+
+              <p className="vs-orbit-caption">One platform. <span>Every corner of your campus.</span></p>
+            </div>
           </div>
+
         </div>
       </section>
+
 
       {/* Footer */}
       <LandingFooter />

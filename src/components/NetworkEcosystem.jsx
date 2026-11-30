@@ -102,9 +102,9 @@ const NetworkEcosystem = () => {
 
         {/* ── Section Header ── */}
         <div className="network-header-wrap">
-          <h2 className="network-eyebrow-text">One Platform for Your School’s Daily Operations</h2>
+          <h2 className="network-eyebrow-text">From scattered tools to one connected system</h2>
           <div className="network-main-title">
-            <span className="network-title-text">Academics, fees, visitors, and transport in one connected platform.</span>
+            <span className="network-title-text">Paper registers, separate apps and endless follow-up calls go in — four connected modules come out.</span>
           </div>
         </div>
 
@@ -138,20 +138,20 @@ const NetworkEcosystem = () => {
               {/* Left Unorganized Track Gradients (Slate/Rose warning tones) */}
               <linearGradient id="gradTrackLeftTop" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#f1f5f9" stopOpacity="0.3" />
-                <stop offset="60%" stopColor="#fecdd3" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#fda4af" stopOpacity="0.85" />
+                <stop offset="60%" stopColor="#d5dceb" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#a9b7d0" stopOpacity="0.85" />
               </linearGradient>
 
               <linearGradient id="gradTrackLeftMid" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#f1f5f9" stopOpacity="0.3" />
-                <stop offset="60%" stopColor="#fecdd3" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#fda4af" stopOpacity="0.85" />
+                <stop offset="60%" stopColor="#d5dceb" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#a9b7d0" stopOpacity="0.85" />
               </linearGradient>
 
               <linearGradient id="gradTrackLeftBot" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#f1f5f9" stopOpacity="0.3" />
-                <stop offset="60%" stopColor="#fecdd3" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#fda4af" stopOpacity="0.85" />
+                <stop offset="60%" stopColor="#d5dceb" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#a9b7d0" stopOpacity="0.85" />
               </linearGradient>
 
               {/* Right Organized Track Gradients (Clean pastel themes) */}
@@ -164,23 +164,23 @@ const NetworkEcosystem = () => {
 
               {/* VMS (Emerald Green) */}
               <linearGradient id="gradTrackVms" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.9" />
-                <stop offset="50%" stopColor="#d1fae5" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#ecfdf5" stopOpacity="0.25" />
+                <stop offset="0%" stopColor="#c7d7fe" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#dbe6ff" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#eef4ff" stopOpacity="0.25" />
               </linearGradient>
 
               {/* RMS (Pastel Peach/Coral) */}
               <linearGradient id="gradTrackRms" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#fed7aa" stopOpacity="0.9" />
-                <stop offset="50%" stopColor="#ffedd5" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#fff7ed" stopOpacity="0.25" />
+                <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#e0f2fe" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#f0f9ff" stopOpacity="0.25" />
               </linearGradient>
 
               {/* TMS (Warm Amber) */}
               <linearGradient id="gradTrackTms" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#fde68a" stopOpacity="0.9" />
-                <stop offset="50%" stopColor="#fef3c7" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#fffbeb" stopOpacity="0.25" />
+                <stop offset="0%" stopColor="#a5f3fc" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#cffafe" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#ecfeff" stopOpacity="0.25" />
               </linearGradient>
             </defs>
 
@@ -202,15 +202,15 @@ const NetworkEcosystem = () => {
                 2. ANIMATED DASHED CONVEYOR BELT STREAMS
                ══════════════════════════════════════════════════════ */}
             {/* Left 3 Tracks (Dashes flow INWARD towards center hub) */}
-            <path d={fullLeftTop} fill="none" stroke="#e11d48" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
-            <path d={fullLeftMid} fill="none" stroke="#e11d48" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
-            <path d={fullLeftBot} fill="none" stroke="#e11d48" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
+            <path d={fullLeftTop} fill="none" stroke="#64748b" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
+            <path d={fullLeftMid} fill="none" stroke="#64748b" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
+            <path d={fullLeftBot} fill="none" stroke="#64748b" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
 
             {/* Right 4 Tracks (Dashes flow OUTWARD away from center hub) */}
             <path d={fullRightAms} fill="none" stroke="#0061ec" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
-            <path d={fullRightRms} fill="none" stroke="#ea580c" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
-            <path d={fullRightVms} fill="none" stroke="#059669" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
-            <path d={fullRightTms} fill="none" stroke="#d97706" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
+            <path d={fullRightRms} fill="none" stroke="#0284c7" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
+            <path d={fullRightVms} fill="none" stroke="#1d4ed8" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
+            <path d={fullRightTms} fill="none" stroke="#0891b2" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
 
             {/* ══════════════════════════════════════════════════════
                 3. GLIDING BUBBLES (Rendered BEFORE badges so they enter/exit behind)
@@ -222,7 +222,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="0s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="0s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedRegister} alt="Manual Register" className="bubble-3d-img" />
@@ -235,7 +235,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-2s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-2s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedLogbook} alt="Paper Logbook" className="bubble-3d-img" />
@@ -248,7 +248,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-4s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-4s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedRegister} alt="Manual Register" className="bubble-3d-img" />
@@ -261,7 +261,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-6s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-6s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedCash} alt="Paper Vouchers" className="bubble-3d-img" />
@@ -276,7 +276,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-0.5s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-0.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedCash} alt="Cash Receipts" className="bubble-3d-img" />
@@ -289,7 +289,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-2.5s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-2.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedRegister} alt="Manual Grading" className="bubble-3d-img" />
@@ -302,7 +302,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-4.5s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-4.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedCash} alt="Paper Fees" className="bubble-3d-img" />
@@ -315,7 +315,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-6.5s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-6.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedLogbook} alt="Spreadsheet Delays" className="bubble-3d-img" />
@@ -330,7 +330,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-1.0s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-1.0s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedLogbook} alt="Visitor Paper Register" className="bubble-3d-img" />
@@ -343,7 +343,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-3.0s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-3.0s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedBusCall} alt="Lost Bus Calls" className="bubble-3d-img" />
@@ -356,7 +356,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-5.0s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-5.0s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedRegister} alt="Manual Gate Ledger" className="bubble-3d-img" />
@@ -369,7 +369,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="1.18;0.95;0.68;0.40;0.14" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-7.0s" />
                 <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur={dur} repeatCount="indefinite" begin="-7.0s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fecdd3" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={unorganizedBusCall} alt="Transit Confusion" className="bubble-3d-img" />
@@ -438,7 +438,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-0.5s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-0.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fed7aa" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#bae6fd" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={icon3dRms} alt="RMS 3D Suite" className="bubble-3d-img" />
@@ -451,7 +451,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-2.5s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-2.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fed7aa" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#bae6fd" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={tileCards} alt="Fee Management" className="bubble-3d-img" />
@@ -464,7 +464,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-4.5s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-4.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fed7aa" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#bae6fd" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={tileCalendar} alt="Payroll & Due Dates" className="bubble-3d-img" />
@@ -477,7 +477,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-6.5s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-6.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fed7aa" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#bae6fd" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={floatingBackpack} alt="Financial Reporting" className="bubble-3d-img" />
@@ -492,7 +492,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-1.0s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-1.0s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a7f3d0" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#c7d7fe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={icon3dVms} alt="VMS 3D Shield" className="bubble-3d-img" />
@@ -505,7 +505,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-3.0s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-3.0s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a7f3d0" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#c7d7fe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={vms3dBadge} alt="Instant ID Scanning" className="bubble-3d-img" />
@@ -518,7 +518,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-5.0s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-5.0s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a7f3d0" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#c7d7fe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={vms3dGate} alt="QR Code Speed Gate" className="bubble-3d-img" />
@@ -531,7 +531,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-7.0s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-7.0s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a7f3d0" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#c7d7fe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={tileTag} alt="Digital Watchlist Tag" className="bubble-3d-img" />
@@ -546,7 +546,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-1.5s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-1.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fde68a" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a5f3fc" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={icon3dTms} alt="TMS 3D Bus" className="bubble-3d-img" />
@@ -559,7 +559,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-3.5s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-3.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fde68a" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a5f3fc" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={tms3dPin} alt="Live GPS Pin" className="bubble-3d-img" />
@@ -572,7 +572,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-5.5s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-5.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fde68a" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a5f3fc" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={floatingGlobe} alt="Campus GPS Network" className="bubble-3d-img" />
@@ -585,7 +585,7 @@ const NetworkEcosystem = () => {
               <g>
                 <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-7.5s" />
                 <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-7.5s" />
-                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#fde68a" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#a5f3fc" strokeWidth="1.5" filter="url(#bubbleShadow)" />
                 <foreignObject x="-26" y="-26" width="52" height="52">
                   <div className="svg-bubble-circle-content">
                     <img src={tileTrain} alt="Transit Fleet Routes" className="bubble-3d-img" />
@@ -602,24 +602,24 @@ const NetworkEcosystem = () => {
                ══════════════════════════════════════════════════════ */}
             {/* Top Left: Paper records */}
             <g transform="translate(355, 181)" filter="url(#badgeShadow)" className="network-track-badge unorganized-badge">
-              <rect width="210" height="44" rx="22" fill="#fff1f2" stroke="#fda4af" strokeWidth="1.5" />
-              <text x="105" y="27" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="13" fontWeight="800" fill="#9f1239" letterSpacing="0.08em">
+              <rect width="210" height="44" rx="22" fill="#f4f7fb" stroke="#a9b7d0" strokeWidth="1.5" />
+              <text x="105" y="27" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="13" fontWeight="800" fill="#334155" letterSpacing="0.08em">
                 PAPER RECORDS
               </text>
             </g>
 
             {/* Mid Left: Separate apps */}
             <g transform="translate(355, 328)" filter="url(#badgeShadow)" className="network-track-badge unorganized-badge">
-              <rect width="210" height="44" rx="22" fill="#fff1f2" stroke="#fda4af" strokeWidth="1.5" />
-              <text x="105" y="27" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="13" fontWeight="800" fill="#9f1239" letterSpacing="0.08em">
+              <rect width="210" height="44" rx="22" fill="#f4f7fb" stroke="#a9b7d0" strokeWidth="1.5" />
+              <text x="105" y="27" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="13" fontWeight="800" fill="#334155" letterSpacing="0.08em">
                 SEPARATE APPS
               </text>
             </g>
 
             {/* Bot Left: Manual follow-ups */}
             <g transform="translate(355, 475)" filter="url(#badgeShadow)" className="network-track-badge unorganized-badge">
-              <rect width="210" height="44" rx="22" fill="#fff1f2" stroke="#fda4af" strokeWidth="1.5" />
-              <text x="105" y="27" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="13" fontWeight="800" fill="#9f1239" letterSpacing="0.08em">
+              <rect width="210" height="44" rx="22" fill="#f4f7fb" stroke="#a9b7d0" strokeWidth="1.5" />
+              <text x="105" y="27" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="13" fontWeight="800" fill="#334155" letterSpacing="0.08em">
                 MANUAL FOLLOW-UPS
               </text>
             </g>
@@ -644,8 +644,8 @@ const NetworkEcosystem = () => {
               className="network-track-badge system-badge badge-rms"
               onClick={() => scrollToSystem('rms')}
             >
-              <rect width="144" height="44" rx="22" fill="#fff7ed" stroke="#fed7aa" strokeWidth="1.5" />
-              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#9a3412" letterSpacing="0.1em">
+              <rect width="144" height="44" rx="22" fill="#f0f9ff" stroke="#bae6fd" strokeWidth="1.5" />
+              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#075985" letterSpacing="0.1em">
                 RMS
               </text>
             </g>
@@ -657,8 +657,8 @@ const NetworkEcosystem = () => {
               className="network-track-badge system-badge badge-vms"
               onClick={() => scrollToSystem('vms')}
             >
-              <rect width="144" height="44" rx="22" fill="#ecfdf5" stroke="#a7f3d0" strokeWidth="1.5" />
-              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#065f46" letterSpacing="0.1em">
+              <rect width="144" height="44" rx="22" fill="#eef4ff" stroke="#c7d7fe" strokeWidth="1.5" />
+              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#1e3a8a" letterSpacing="0.1em">
                 VMS
               </text>
             </g>
@@ -670,8 +670,8 @@ const NetworkEcosystem = () => {
               className="network-track-badge system-badge badge-tms"
               onClick={() => scrollToSystem('tms')}
             >
-              <rect width="144" height="44" rx="22" fill="#fffbeb" stroke="#fde68a" strokeWidth="1.5" />
-              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#92400e" letterSpacing="0.1em">
+              <rect width="144" height="44" rx="22" fill="#ecfeff" stroke="#a5f3fc" strokeWidth="1.5" />
+              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#155e75" letterSpacing="0.1em">
                 TMS
               </text>
             </g>
