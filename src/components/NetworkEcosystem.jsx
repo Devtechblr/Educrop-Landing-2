@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import educropCenterLogo from '../assets/images/educrop-center-logo.png';
 
@@ -46,6 +46,15 @@ import './NetworkEcosystem.css';
  *   emerge from inside the tube badges as tiny dots (0.14) and expand (0.14 -> 1.18) with rich 3D product renders!
  */
 const NetworkEcosystem = () => {
+  // On narrow screens the diagram scrolls sideways; start it centred on the EduCrop hub
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (el && el.scrollWidth > el.clientWidth) {
+      el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+    }
+  }, []);
+
   const navigate = useNavigate();
 
   // Scroll to a system section smoothly
@@ -100,7 +109,8 @@ const NetworkEcosystem = () => {
         </div>
 
         {/* ── SVG Pipeline Canvas (1729 x 700 viewBox) ── */}
-        <div className="network-canvas-container">
+        <p className="network-swipe-hint" aria-hidden="true">Swipe to explore →</p>
+        <div className="network-canvas-container" ref={canvasRef}>
           <svg
             viewBox="0 0 1729 700"
             className="network-svg-canvas"

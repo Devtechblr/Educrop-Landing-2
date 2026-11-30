@@ -2829,11 +2829,18 @@
   .zomato-cluster-right {
     transform: none !important;
     width: 100%;
-    max-width: 320px;
+    max-width: 360px;
+    height: auto;
+    /* minmax(0, 1fr): cards size from the column width, not their content */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 14px;
   }
 
   .zomato-card {
     transform: none !important;
+    height: auto;
+    min-width: 0;
   }
 }
 

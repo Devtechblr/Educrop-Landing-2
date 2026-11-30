@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Shield, Workflow, Plug, Users, Sliders, Rocket, Globe, Leaf, Menu, X, CheckCircle, UserCheck, Code, ArrowRight, Layers, Clock } from 'lucide-react';
 import './About.css';
 import educropLogoMark from '../assets/images/educrop-id-transparent.png';
@@ -8,7 +8,8 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import LandingFooter from '../components/LandingFooter';
 import Header from '../components/Header';
 import AboutHeroPhones from '../components/AboutHeroPhones';
-import Lanyard from '../components/Lanyard';
+// three.js is large, so the 3D lanyard loads on demand instead of in the main bundle
+const Lanyard = lazy(() => import('../components/Lanyard'));
 import TechStackSection from '../components/TechStackSection';
 import aboutCtaScreen from '../assets/images/phones/app-screen-teacher.png';
 import iconApple from '../assets/images/icon-apple.png';
@@ -94,11 +95,11 @@ const About = () => {
   useScrollReveal();
 
   useEffect(() => {
-    document.body.style.overflow = 'auto';
-    document.documentElement.style.overflow = 'auto';
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
     return () => {
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, []);
 
@@ -194,6 +195,7 @@ const About = () => {
           </div>
 
           <div className="who-we-are-image-wrapper reveal-on-scroll stagger-2">
+            <Suspense fallback={<div className="who-we-are-lanyard" />}>
             <Lanyard
               className="who-we-are-lanyard"
               frontImage={educropLogoMark}
@@ -208,6 +210,7 @@ const About = () => {
               breeze={0.1}
               onSideChange={(side) => setActiveBrand(side === 'back' ? 'dev-creations' : 'educrop')}
             />
+            </Suspense>
           </div>
         </div>
       </section>

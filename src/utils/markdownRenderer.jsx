@@ -4,6 +4,10 @@
  */
 import React from 'react';
 
+// Lines starting with one of these emoji are treated as bullet points.
+// Alternation + u flag so multi-code-unit emoji (and ones with a variation selector) match whole.
+const EMOJI_BULLET = /^(?:✅|🎯|📅|💡|📱|🤝|🏅|🛡️?|🏛️?|🔒|☁️?|🌍|🕵️?|🎖️?|🏆|🌟|🔗|📋|🚀|💰|✨|📞|🎓|🏫|•)/u;
+
 export function renderMarkdown(text) {
   if (!text) return null;
 
@@ -27,7 +31,7 @@ export function renderMarkdown(text) {
     const trimmed = line.trim();
     const isListItem = /^[-]\s+/.test(trimmed)
       || /^\*\s+/.test(trimmed)  // '* text' but NOT '**text'
-      || /^[✅🎯📅💡📱🤝🏅🛡️🏛️🔒☁️🌍🕵️🎖️🏆🌟🔗📋🚀💰✨📞🎓🏫•]/.test(trimmed);
+      || EMOJI_BULLET.test(trimmed);
 
     if (isListItem) {
       const listItems = [];
@@ -36,7 +40,7 @@ export function renderMarkdown(text) {
         const t = lines[j].trim();
         const isItem = /^[-]\s+/.test(t)
           || /^\*\s+/.test(t)
-          || /^[✅🎯📅💡📱🤝🏅🛡️🏛️🔒☁️🌍🕵️🎖️🏆🌟🔗📋🚀💰✨📞🎓🏫•]/.test(t);
+          || EMOJI_BULLET.test(t);
         if (!isItem) break;
         const itemText = t.replace(/^[-*]\s+/, '').trim();
         listItems.push(<li key={key++}>{inlineFormat(itemText)}</li>);

@@ -4,11 +4,7 @@ import { BarChart3, Menu, X, Shield, Check, Network, Sparkles, Users, Globe, Gra
 import LandingFooter from '../components/LandingFooter';
 import Header from '../components/Header';
 import TiltCard from '../components/TiltCard';
-import schoolHeroImg from '../assets/images/school-hero-indian.png';
-import heroVideo1 from '../assets/videos/hero-1.mp4';
-import heroVideo2 from '../assets/videos/hero-2.mp4';
-import heroVideo3 from '../assets/videos/hero-3.mp4';
-import googlePlayIcon from '../assets/images/google-play.png';
+import HeroBanner from '../components/HeroBanner';
 import floatingGradcapImg from '../assets/images/floating-gradcap.png';
 import floatingBookImg from '../assets/images/floating-book.png';
 import floatingBackpackImg from '../assets/images/floating-backpack.png';
@@ -28,12 +24,8 @@ import icon3dTms from '../assets/images/icon-3d-tms.png';
 import iconApple from '../assets/images/icon-apple.png';
 import './Homepage.css';
 
-const HERO_VIDEOS = [heroVideo1, heroVideo2, heroVideo3];
-
 const Homepage = () => {
   const navigate = useNavigate();
-  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
-  const videoRefs = useRef([]);
   const impactRef = useRef(null);
   const [isImpactVisible, setIsImpactVisible] = useState(false);
   const [isPhoneVisible, setIsPhoneVisible] = useState(false);
@@ -45,13 +37,13 @@ const Homepage = () => {
 
   useEffect(() => {
     // Enable standard page scrolling for the landing page
-    document.body.style.overflow = 'auto';
-    document.documentElement.style.overflow = 'auto';
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
 
     return () => {
       // Restore the dashboard's viewport layout styling when leaving
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, []);
 
@@ -148,70 +140,6 @@ const Homepage = () => {
     };
   }, []);
 
-  useEffect(() => {
-    HERO_VIDEOS.forEach((_, idx) => {
-      const video = videoRefs.current[idx];
-      if (!video) return;
-
-      video.defaultMuted = true;
-      video.muted = true;
-      video.playsInline = true;
-
-      if (idx === currentVideoIndex) {
-        video.currentTime = 0;
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch((err) => {
-            console.warn(`Hero video ${idx + 1} play prevented:`, err);
-          });
-        }
-      } else {
-        video.pause();
-        video.currentTime = 0;
-      }
-    });
-  }, [currentVideoIndex]);
-
-  // Auto-correct watchdog: Ensure video never remains paused
-  useEffect(() => {
-    const autoResumeVideo = () => {
-      const activeVideo = videoRefs.current[currentVideoIndex];
-      if (activeVideo && activeVideo.paused && !document.hidden) {
-        activeVideo.play().catch(() => {});
-      }
-    };
-
-    // Watchdog interval to check every 800ms
-    const interval = setInterval(autoResumeVideo, 800);
-
-    const handleVisibility = () => {
-      if (!document.hidden) {
-        autoResumeVideo();
-      }
-    };
-
-    window.addEventListener('focus', autoResumeVideo);
-    window.addEventListener('scroll', autoResumeVideo, { passive: true });
-    window.addEventListener('click', autoResumeVideo, { passive: true });
-    window.addEventListener('touchstart', autoResumeVideo, { passive: true });
-    document.addEventListener('visibilitychange', handleVisibility);
-
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('focus', autoResumeVideo);
-      window.removeEventListener('scroll', autoResumeVideo);
-      window.removeEventListener('click', autoResumeVideo);
-      window.removeEventListener('touchstart', autoResumeVideo);
-      document.removeEventListener('visibilitychange', handleVisibility);
-    };
-  }, [currentVideoIndex]);
-
-  const handleVideoEnded = (idx) => {
-    if (idx === currentVideoIndex) {
-      setCurrentVideoIndex((prevIndex) => (prevIndex + 1) % HERO_VIDEOS.length);
-    }
-  };
-
   const handleScrollDown = () => {
     const nextSection = document.getElementById('impact') || document.getElementById('product');
     if (nextSection) {
@@ -224,98 +152,7 @@ const Homepage = () => {
   return (
     <div className="landing-page">
       {/* Hero Section */}
-      <main
-        className="landing-hero"
-        id="home"
-      >
-        {/* Fallback Poster Background */}
-        <img
-          className="hero-bg-fallback"
-          src={schoolHeroImg}
-          alt="Indian Classroom Education"
-        />
-
-        {/* Sequential Background Videos with Auto-Correct & Never-Pause Protection */}
-        {HERO_VIDEOS.map((src, idx) => (
-          <video
-            key={idx}
-            ref={(el) => {
-              if (el) {
-                el.defaultMuted = true;
-                el.muted = true;
-                el.playsInline = true;
-              }
-              videoRefs.current[idx] = el;
-            }}
-            className={`hero-bg-video ${idx === currentVideoIndex ? 'active' : ''}`}
-            src={src}
-            muted
-            playsInline
-            autoPlay
-            preload="auto"
-            onPause={(e) => {
-              // Keep the active background video playing if playback is interrupted.
-              if (idx === currentVideoIndex && !e.target.ended && !document.hidden) {
-                e.target.play().catch(() => {});
-              }
-            }}
-            onEnded={() => handleVideoEnded(idx)}
-            onError={() => handleVideoEnded(idx)}
-          />
-        ))}
-
-        {/* Bottom Half Dark Gradient Overlay */}
-        <div className="hero-bottom-scrim"></div>
-
-        {/* Zomato-Style Centered Hero Content */}
-        <div className="zomato-hero-content">
-          <div className="zomato-hero-logo">Educrop</div>
-          <h1 className="zomato-hero-title">
-            Education Management App
-          </h1>
-          <p className="zomato-hero-subtitle">
-            Experience smart &amp; easy institutional operations<br />on the Educrop app
-          </p>
-
-          <div className="zomato-hero-badges">
-            <a
-              href="https://play.google.com/store/apps/details?id=com.Educrop.printerwrapper"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="zomato-store-badge"
-            >
-              <img
-                src={googlePlayIcon}
-                alt="Google Play"
-                className="zomato-badge-icon"
-                width="21"
-                height="21"
-              />
-              <div className="zomato-badge-text">
-                <span className="zomato-badge-sub">GET IT ON</span>
-                <span className="zomato-badge-main">Google Play</span>
-              </div>
-            </a>
-
-            <button
-              type="button"
-              className="zomato-explore-btn"
-              onClick={handleScrollDown}
-              aria-label="Explore EduCrop platform"
-            >
-              <Compass size={18} className="zomato-explore-icon" />
-              <span>Explore</span>
-              <ArrowRight size={14} className="zomato-explore-arrow" />
-            </button>
-          </div>
-
-          {/* Scroll Down Indicator */}
-          <button className="zomato-scroll-down" onClick={handleScrollDown} aria-label="Scroll down">
-            <span>Scroll down</span>
-            <ChevronDown size={15} className="zomato-chevron-bounce" />
-          </button>
-        </div>
-      </main>
+      <HeroBanner onExplore={handleScrollDown} />
 
       {/* Section 2: Zomato-Style Impact & Mission Section */}
       <section 

@@ -14,13 +14,13 @@ const Product = () => {
 
   useEffect(() => {
     // Enable standard page scrolling for the landing page
-    document.body.style.overflow = 'auto';
-    document.documentElement.style.overflow = 'auto';
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
 
     return () => {
       // Restore dashboard viewport overflow on unmount
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, []);
 
