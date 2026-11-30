@@ -21,7 +21,7 @@ export function getSessionId() {
     }
     memorySessionId = storedId;
     return storedId;
-  } catch (err) {
+  } catch {
     if (!memorySessionId) {
       memorySessionId = typeof crypto !== 'undefined' && crypto.randomUUID
         ? crypto.randomUUID()

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useLayoutEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { X, Mic, ArrowRight, Mail, SlidersHorizontal, RotateCcw, Volume2, Square, Loader2 } from 'lucide-react';
 import { WELCOME_MESSAGE, getResponse } from '../../data/chatbotResponses';
@@ -149,16 +149,6 @@ function cleanTextForSpeech(rawText) {
   text = text.replace(/\s+/g, ' ').trim();
 
   return text;
-}
-
-function splitIntoSentences(text) {
-  if (!text) return [];
-  const sentences = text
-    .split(/(?<=[.?!;:])\s+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0);
-
-  return sentences.length > 0 ? sentences : [text];
 }
 
 // ── Single message bubble ─────────────────────────
@@ -454,7 +444,7 @@ export default function ChatBot({ fullPage = false }) {
           localStorage.removeItem(key);
         }
       });
-    } catch {}
+    } catch { /* best-effort: safe to ignore */ }
   }, []);
 
   // Pre-fetch welcome message greeting so it is ready to play with 0ms delay
@@ -485,21 +475,21 @@ export default function ChatBot({ fullPage = false }) {
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       try {
         window.speechSynthesis.cancel();
-      } catch {}
+      } catch { /* best-effort: safe to ignore */ }
     }
 
     if (audioPlayerRef.current) {
       try {
         audioPlayerRef.current.pause();
         audioPlayerRef.current.currentTime = 0;
-      } catch {}
+      } catch { /* best-effort: safe to ignore */ }
       audioPlayerRef.current = null;
     }
 
     if (ttsAbortCtrlRef.current) {
       try {
         ttsAbortCtrlRef.current.abort();
-      } catch {}
+      } catch { /* best-effort: safe to ignore */ }
       ttsAbortCtrlRef.current = null;
     }
 
@@ -609,7 +599,7 @@ export default function ChatBot({ fullPage = false }) {
         if (unlock && unlock.catch) {
           unlock.catch(() => {});
         }
-      } catch {}
+      } catch { /* best-effort: safe to ignore */ }
 
       const abortCtrl = new AbortController();
       ttsAbortCtrlRef.current = abortCtrl;
@@ -628,7 +618,7 @@ export default function ChatBot({ fullPage = false }) {
           audio.currentTime = 0;
           try {
             audio.load();
-          } catch {}
+          } catch { /* best-effort: safe to ignore */ }
 
           audio.onended = () => {
             if (speakingIdRef.current === msg.id) {
@@ -677,12 +667,14 @@ export default function ChatBot({ fullPage = false }) {
   // Stop speaking when chat panel closes
   useEffect(() => {
     if (!isOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- stops audio playback (an external system) when the panel closes
       stopSpeaking();
     }
   }, [isOpen, stopSpeaking]);
 
   // Stop speaking when page navigates away, unmounts, or window closes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- stops audio playback (an external system) on route change
     stopSpeaking();
   }, [location.pathname, stopSpeaking]);
 
@@ -702,7 +694,6 @@ export default function ChatBot({ fullPage = false }) {
   // FAB size & position state (Small: 48px by default)
   const [fabSize, setFabSize] = useState(loadSavedSize);
   const currentDiameter = FAB_SIZES[fabSize]?.size || 48;
-  const currentIconSize = FAB_SIZES[fabSize]?.iconSize || 20;
 
   const [position, setPosition] = useState(() => loadSavedPosition(currentDiameter));
   const [isDragging, setIsDragging] = useState(false);
@@ -714,9 +705,12 @@ export default function ChatBot({ fullPage = false }) {
   const isPointerDownRef = useRef(false);
   const activePointerIdRef = useRef(null);
   const posRef = useRef(position);
-  posRef.current = position;
   const fabSizeRef = useRef(fabSize);
-  fabSizeRef.current = fabSize;
+  // Keep the latest values in refs for the pointer / resize handlers
+  useLayoutEffect(() => {
+    posRef.current = position;
+    fabSizeRef.current = fabSize;
+  }, [position, fabSize]);
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
@@ -734,6 +728,7 @@ export default function ChatBot({ fullPage = false }) {
 
   useEffect(() => {
     if (isOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reset the unread badge whenever the panel opens, however it was opened
       setUnread(0);
       setTimeout(() => inputRef.current?.focus(), 300);
     }
@@ -749,7 +744,7 @@ export default function ChatBot({ fullPage = false }) {
         if (clamped.x !== prev.x || clamped.y !== prev.y) {
           try {
             localStorage.setItem(STORAGE_POS_KEY, JSON.stringify(clamped));
-          } catch {}
+          } catch { /* best-effort: safe to ignore */ }
           return clamped;
         }
         return prev;
@@ -788,7 +783,7 @@ export default function ChatBot({ fullPage = false }) {
     setFabSize(newSize);
     try {
       localStorage.setItem(STORAGE_SIZE_KEY, newSize);
-    } catch {}
+    } catch { /* best-effort: safe to ignore */ }
 
     const newDiameter = FAB_SIZES[newSize].size;
     setPosition((prev) => {
@@ -796,7 +791,7 @@ export default function ChatBot({ fullPage = false }) {
       const clamped = clampPosition(current.x, current.y, newDiameter);
       try {
         localStorage.setItem(STORAGE_POS_KEY, JSON.stringify(clamped));
-      } catch {}
+      } catch { /* best-effort: safe to ignore */ }
       return clamped;
     });
   }, []);
@@ -805,7 +800,7 @@ export default function ChatBot({ fullPage = false }) {
     setPosition(null);
     try {
       localStorage.removeItem(STORAGE_POS_KEY);
-    } catch {}
+    } catch { /* best-effort: safe to ignore */ }
   }, []);
 
   // Pointer event handlers for desktop mouse and mobile touch
@@ -827,7 +822,7 @@ export default function ChatBot({ fullPage = false }) {
 
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {}
+    } catch { /* best-effort: safe to ignore */ }
   };
 
   const handlePointerMove = (e) => {
@@ -857,7 +852,7 @@ export default function ChatBot({ fullPage = false }) {
 
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {}
+    } catch { /* best-effort: safe to ignore */ }
 
     isPointerDownRef.current = false;
     activePointerIdRef.current = null;
@@ -867,7 +862,7 @@ export default function ChatBot({ fullPage = false }) {
       if (posRef.current) {
         try {
           localStorage.setItem(STORAGE_POS_KEY, JSON.stringify(posRef.current));
-        } catch {}
+        } catch { /* best-effort: safe to ignore */ }
       }
       // Suppress the click event that triggers immediately after pointerup
       setTimeout(() => {
@@ -880,7 +875,7 @@ export default function ChatBot({ fullPage = false }) {
     if (e.pointerId === activePointerIdRef.current) {
       try {
         e.currentTarget.releasePointerCapture(e.pointerId);
-      } catch {}
+      } catch { /* best-effort: safe to ignore */ }
       isPointerDownRef.current = false;
       activePointerIdRef.current = null;
       setIsDragging(false);
@@ -1358,7 +1353,6 @@ function ChatInput({
   onKeyDown,
   inputRef,
   isTyping,
-  isVoiceTranscript,
   setIsVoiceTranscript,
 }) {
   const [isListening, setIsListening] = useState(false);

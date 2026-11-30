@@ -551,7 +551,7 @@
 /* ---- MOBILE HERO REDESIGN (max-width: 800px) ---- */
 @media (max-width: 800px) {
   .hero-section {
-    padding: 24px 16px;
+    padding: 100px 16px 32px;
   }
 
   .hero-card {

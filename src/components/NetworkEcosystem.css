@@ -244,6 +244,42 @@
   }
 }
 
+.network-swipe-hint {
+  display: none;
+}
+
+/* Phones: keep the diagram readable — show it larger and let it scroll sideways */
+@media (max-width: 640px) {
+  .network-canvas-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -20px;
+    width: calc(100% + 40px);
+  }
+
+  .network-canvas-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .network-svg-canvas {
+    width: 860px;
+    max-width: none;
+  }
+
+  .network-swipe-hint {
+    display: block;
+    text-align: center;
+    margin: 0 0 4px;
+    font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0061ec;
+    opacity: 0.8;
+  }
+}
+
 @media (max-width: 520px) {
   .network-eyebrow-text {
     font-size: 22px;

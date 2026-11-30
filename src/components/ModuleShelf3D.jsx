@@ -385,19 +385,30 @@ const ModuleShelf3D = () => {
     }
   };
 
-  const handleWheel = (e) => {
-    const st = stateRef.current;
-    e.preventDefault();
+  // Sideways wheel / trackpad swipe (or Shift + wheel) spins the shelf. Plain vertical
+  // scrolling is left alone so the page keeps scrolling past this full-height section.
+  // Registered natively with passive: false so preventDefault actually works.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return undefined;
+    const handleWheel = (e) => {
+      const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (!horizontal && !e.shiftKey) return;
+      e.preventDefault();
 
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    const tapePitch = st.ws + st.gap;
-    st.T += (delta / tapePitch) * 0.5;
+      const st = stateRef.current;
+      const delta = horizontal ? e.deltaX : e.deltaY;
+      const tapePitch = st.ws + st.gap;
+      st.T += (delta / tapePitch) * 0.5;
 
-    if (st.wheelTimeout) clearTimeout(st.wheelTimeout);
-    st.wheelTimeout = setTimeout(() => {
-      st.T = Math.round(st.T);
-    }, 160);
-  };
+      if (st.wheelTimeout) clearTimeout(st.wheelTimeout);
+      st.wheelTimeout = setTimeout(() => {
+        st.T = Math.round(st.T);
+      }, 160);
+    };
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    return () => el.removeEventListener('wheel', handleWheel);
+  }, []);
 
   // Keyboard navigation
   useEffect(() => {
@@ -498,9 +509,14 @@ const ModuleShelf3D = () => {
         Math.abs(st.my - cy) < 0.55 * st.H &&
         Math.abs(st.T - st.s) < 0.3;
 
-      const targetTiltY = onCover
-        ? ((st.mx - W / 2) / (0.55 * st.d)) * 9
-        : ((st.mx - W / 2) / W) * 5;
+      // No pointer seen yet (touch devices, or before the first mouse move): mx is
+      // still the -9999 sentinel, which would tilt the open book ~135° and hide its cover.
+      const hasPointer = st.mx !== -9999;
+      const targetTiltY = !hasPointer
+        ? 0
+        : onCover
+          ? ((st.mx - W / 2) / (0.55 * st.d)) * 9
+          : ((st.mx - W / 2) / W) * 5;
       const targetTiltX = onCover
         ? -((st.my - cy) / (st.H / 2)) * 6
         : 0;
@@ -587,7 +603,6 @@ const ModuleShelf3D = () => {
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
-      onWheel={handleWheel}
     >
       {/* ── Vintage Full-Screen Paper Grain Texture Layer ── */}
       <div className="lv-grain" aria-hidden="true">

@@ -8,13 +8,13 @@ const Terms = () => {
 
   useEffect(() => {
     // Enable standard page scrolling
-    document.body.style.overflow = 'auto';
-    document.documentElement.style.overflow = 'auto';
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
 
     return () => {
       // Restore dashboard layout overflow
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, []);
 

@@ -342,7 +342,7 @@
 
 @media (max-width: 1200px) {
   .access-main {
-    padding: 40px 4%;
+    padding: 100px 4% 40px;
   }
 
   .access-feature-block {

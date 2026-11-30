@@ -237,7 +237,7 @@
 
 @media (max-width: 1200px) {
   .terms-main {
-    padding: 40px 4%;
+    padding: 110px 4% 40px;
   }
 
   .terms-container {
