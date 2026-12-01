@@ -8,7 +8,7 @@ import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Accessibility from './pages/Accessibility';
-import Docs from './pages/Docs';
+import Tutorials from './pages/Tutorials';
 import ChatBot from './components/ChatBot/ChatBot';
 import './styles/global.css';
 import './styles/site-polish.css';
@@ -63,7 +63,8 @@ function AppContent() {
           <Route path="/privacy" element={<Privacy onLoginClick={handleLoginClick} />} />
           <Route path="/terms" element={<Terms onLoginClick={handleLoginClick} />} />
           <Route path="/accessibility" element={<Accessibility onLoginClick={handleLoginClick} />} />
-          <Route path="/docs" element={<Docs onLoginClick={handleLoginClick} />} />
+          <Route path="/tutorials" element={<Tutorials onLoginClick={handleLoginClick} />} />
+          <Route path="/docs" element={<Navigate to="/tutorials" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>

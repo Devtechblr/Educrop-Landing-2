@@ -98,7 +98,7 @@ const LandingFooter = () => {
               <a href="/product" onClick={(e) => { e.preventDefault(); handleNav('/product'); }}>Products & Features</a>
             </li>
             <li>
-              <a href="/docs" onClick={(e) => { e.preventDefault(); handleNav('/docs'); }}>Documentation</a>
+              <a href="/tutorials" onClick={(e) => { e.preventDefault(); handleNav('/tutorials'); }}>Tutorials</a>
             </li>
             <li>
               <a href="/contact" onClick={(e) => { e.preventDefault(); handleNav('/contact'); }}>Contact Us</a>

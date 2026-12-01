@@ -22,7 +22,7 @@ const Header = ({ floating = true }) => {
     { name: 'Home', path: '/' },
     { name: 'Modules', path: '/product' },
     { name: 'About', path: '/about' },
-    { name: 'Docs', path: '/docs' },
+    { name: 'Tutorials', path: '/tutorials' },
     { name: 'Contact', path: '/contact' }
   ];
 
