@@ -136,7 +136,7 @@ The app is completely free to download — students just need a login from their
 
 **Option 2:** Book a **live demo** call with our onboarding team — takes about 30 minutes, completely free.
 
-**Option 3:** Explore the **Docs** section to learn at your own pace.
+**Option 3:** Watch the **Tutorials** page to learn at your own pace.
 
 Ready to get started? Click **Login** in the top navigation!`,
   },
@@ -163,7 +163,7 @@ Read our full Privacy Policy for complete details.`,
 **Payment Gateways:** Razorpay, Stripe, PayPal
 **Developer API:** RESTful API with comprehensive documentation & webhooks
 
-Check the Docs page for full API documentation!`,
+Watch the Tutorials page for step-by-step video guides!`,
   },
   {
     keywords: ['login', 'sign in', 'sign up', 'register', 'account', 'portal'],
@@ -217,7 +217,7 @@ const FALLBACKS = [
 Try one of the quick suggestions below, or visit our Contact page to talk to a human expert!`,
 
   `That's a great question, but it's a bit outside my current knowledge! For detailed assistance:
-1. Visit the Docs page for comprehensive guides
+1. Visit the Tutorials page for step-by-step video guides
 2. Email us at Educropblr@gmail.com
 3. Call us at +91 73378 40612
 

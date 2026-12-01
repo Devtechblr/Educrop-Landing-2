@@ -4,7 +4,7 @@ import { ArrowRight, Presentation, DatabaseZap, GraduationCap, Rocket } from 'lu
 import './ManagementSections.css';
 
 /*
- * "Go live in 7 days" — the onboarding path, taken from the Contact FAQ and Docs:
+ * "Go live in 7 days" — the onboarding path, taken from the Contact FAQ:
  * 3–7 working days, data migration from spreadsheets, on-site + virtual staff training.
  */
 const STEPS = [

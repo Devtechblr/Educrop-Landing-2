@@ -1,29 +1,50 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { MapPin, Send, CheckCircle, Phone, Mail, MessageCircle, ChevronDown } from 'lucide-react';
+import { MapPin, Send, CheckCircle, Phone, Mail, MessageCircle, ArrowUpRight, Plus, Minus } from 'lucide-react';
 import './Contact.css';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import LandingFooter from '../components/LandingFooter';
-import contactPhoneIcon from '../assets/images/contact-phone.png';
-import contactWhatsappIcon from '../assets/images/contact-whatsapp.png';
-import contactGmailIcon from '../assets/images/contact-gmail.png';
-import contactYoutubeIcon from '../assets/images/contact-youtube.png';
-import contactMapsIcon from '../assets/images/contact-maps.png';
-import contactInstagramIcon from '../assets/images/contact-instagram.png';
 
-const YouTubeIcon = ({ size = 19 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+const PHONE_DISPLAY = '+91 73378 40612';
+const PHONE_LINK = 'tel:+917337840612';
+const WHATSAPP_LINK = 'https://wa.me/917337840612';
+const EMAIL = 'info@educrop.com';
+const MAPS_LINK = 'https://maps.google.com/?q=88,+KR+Defense+Colony,+Virgonagar,+Chimasandra,+Karnataka+560049';
+const YOUTUBE_LINK = 'https://youtube.com/@educropblr?si=UbiaZohs1gdn3jsl';
+const INSTAGRAM_LINK = 'https://www.instagram.com/educropblr';
+
+const YouTubeIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
   </svg>
 );
 
-const InstagramIcon = ({ size = 16 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+const InstagramIcon = ({ size = 17 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
   </svg>
 );
+
+const WhatsAppIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.112.552 4.088 1.516 5.802L0 24l6.389-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.37l-.36-.213-3.724.871.941-3.638-.234-.374A9.818 9.818 0 1112 21.818z" />
+  </svg>
+);
+
+const CHANNELS = [
+  { label: 'Call us', value: PHONE_DISPLAY, href: PHONE_LINK, Icon: Phone },
+  { label: 'Chat on WhatsApp', value: PHONE_DISPLAY, href: WHATSAPP_LINK, Icon: MessageCircle, external: true },
+  { label: 'Email us', value: EMAIL, href: `mailto:${EMAIL}`, Icon: Mail },
+];
+
+const NEXT_STEPS = [
+  { title: 'We get back to you', text: 'A specialist reaches out on the channel you prefer.' },
+  { title: 'Live demo', text: 'A walkthrough tailored to your school’s size and workflows.' },
+  { title: 'Go live in 7 days', text: 'We move your data and train your staff.' },
+];
 
 const FAQ_DATA = [
   {
@@ -52,7 +73,7 @@ const FAQ_DATA = [
   }
 ];
 
-const Contact = () => {
+const ContactPage = () => {
   useScrollReveal();
 
   useEffect(() => {
@@ -78,7 +99,7 @@ const Contact = () => {
   const [errors, setErrors] = useState({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [openFaq, setOpenFaq] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
 
   const toggleFaq = (index) => {
     setOpenFaq((prev) => (prev === index ? null : index));
@@ -186,389 +207,180 @@ const Contact = () => {
     }
 
     const fullMessage = lines.join('\n');
-    const waUrl = `https://wa.me/917337840612?text=${encodeURIComponent(fullMessage)}`;
+    const waUrl = `${WHATSAPP_LINK}?text=${encodeURIComponent(fullMessage)}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <div className="contact-page">
-      {/* ── Main Unified Contact Card Section ── */}
-      <section className="contact-unified-section">
-        {/* Ambient Decorative Lighting Mesh */}
-        <div className="contact-ambient-glow" aria-hidden="true" />
-        <div className="contact-ambient-glow-2" aria-hidden="true" />
-
-        <div className="contact-unified-container">
-          <div className="contact-page-intro reveal-on-scroll">
-            <span className="contact-eyebrow">GET IN TOUCH</span>
-            <h1 className="contact-title">
-              LET&apos;S <span className="contact-title-accent">TALK.</span>
-            </h1>
+      {/* ── Hero + quick channels ── */}
+      <section className="cx-hero">
+        <span className="cx-hero-dots" aria-hidden="true" />
+        <div className="cx-wrap">
+          <div className="cx-hero-copy reveal-on-scroll">
+            <span className="cx-eyebrow">Contact us</span>
+            <h1 className="cx-title">Let’s talk about <span>your school</span></h1>
+            <p className="cx-lead">
+              Book a free demo, ask about pricing or get help with the app — the EduCrop team is one message away.
+            </p>
           </div>
 
-          <div className="contact-unified-card reveal-on-scroll">
+          <div className="cx-channels reveal-on-scroll stagger-1">
+            {CHANNELS.map((ch) => {
+              const ChannelIcon = ch.Icon;
+              return (
+                <a
+                  key={ch.label}
+                  href={ch.href}
+                  className="cx-channel"
+                  {...(ch.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <span className="cx-channel-icon"><ChannelIcon size={22} /></span>
+                  <span className="cx-channel-text">
+                    <small>{ch.label}</small>
+                    <b>{ch.value}</b>
+                  </span>
+                  <ArrowUpRight size={18} className="cx-channel-arrow" aria-hidden="true" />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-            {/* ───── LEFT COLUMN: Contact Details (GrabUI Reference Style) ───── */}
-            <div className="contact-card-left">
-              {/* Contact List */}
-              <div className="contact-info-list">
-                {/* Phone */}
-                <div className="contact-info-entry">
-                  <div className="contact-entry-icon" aria-hidden="true">
-                    <img src={contactPhoneIcon} alt="Phone" className="contact-brand-icon" />
-                  </div>
-                  <div className="contact-entry-details">
-                    <span className="contact-entry-label">Phone Number</span>
-                    <a href="tel:+917337840612" className="contact-entry-link">
-                      +91 73378 40612
-                    </a>
-                  </div>
-                </div>
+      {/* ── Demo panel + form ── */}
+      <section className="cx-main">
+        <div className="cx-wrap">
+          <div className="cx-card reveal-on-scroll">
+            <aside className="cx-panel">
+              <span className="cx-panel-glow" aria-hidden="true" />
+              <h2>Book your free demo</h2>
+              <p className="cx-panel-lead">
+                Tell us a little about your school and we’ll set up a walkthrough with your own workflows.
+              </p>
 
-                {/* WhatsApp */}
-                <div className="contact-info-entry">
-                  <div className="contact-entry-icon" aria-hidden="true">
-                    <img src={contactWhatsappIcon} alt="WhatsApp" className="contact-brand-icon" />
-                  </div>
-                  <div className="contact-entry-details">
-                    <span className="contact-entry-label">WhatsApp</span>
-                    <a
-                      href="https://wa.me/917337840612"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="contact-entry-link"
-                    >
-                      +91 73378 40612
-                    </a>
-                  </div>
-                </div>
+              <ol className="cx-steps">
+                {NEXT_STEPS.map((s, i) => (
+                  <li key={s.title}>
+                    <span className="cx-step-num">{i + 1}</span>
+                    <span>
+                      <b>{s.title}</b>
+                      <small>{s.text}</small>
+                    </span>
+                  </li>
+                ))}
+              </ol>
 
-                {/* Email */}
-                <div className="contact-info-entry">
-                  <div className="contact-entry-icon" aria-hidden="true">
-                    <img src={contactGmailIcon} alt="Email" className="contact-brand-icon" />
-                  </div>
-                  <div className="contact-entry-details">
-                    <span className="contact-entry-label">Email</span>
-                    <a href="mailto:info@educrop.com" className="contact-entry-link">
-                      info@educrop.com
-                    </a>
-                  </div>
-                </div>
+              <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="cx-address">
+                <span className="cx-address-icon"><MapPin size={18} /></span>
+                <span>
+                  <b>Visit us</b>
+                  <small>88, KR Defense Colony, Virgonagar, Chimasandra, Karnataka 560049</small>
+                </span>
+              </a>
 
-                {/* YouTube */}
-                <div className="contact-info-entry">
-                  <div className="contact-entry-icon" aria-hidden="true">
-                    <img src={contactYoutubeIcon} alt="YouTube" className="contact-brand-icon" />
-                  </div>
-                  <div className="contact-entry-details">
-                    <span className="contact-entry-label">YouTube</span>
-                    <a
-                      href="https://youtube.com/@educropblr?si=UbiaZohs1gdn3jsl"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="contact-entry-link"
-                    >
-                      @educropblr
-                    </a>
-                  </div>
-                </div>
-
-                {/* Instagram */}
-                <div className="contact-info-entry">
-                  <div className="contact-entry-icon" aria-hidden="true">
-                    <img src={contactInstagramIcon} alt="Instagram" className="contact-brand-icon" />
-                  </div>
-                  <div className="contact-entry-details">
-                    <span className="contact-entry-label">Instagram</span>
-                    <a
-                      href="https://www.instagram.com/educropblr"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="contact-entry-link"
-                    >
-                      @educropblr
-                    </a>
-                  </div>
-                </div>
-
-                {/* Address */}
-                <div className="contact-info-entry">
-                  <div className="contact-entry-icon" aria-hidden="true">
-                    <img src={contactMapsIcon} alt="Address" className="contact-brand-icon" />
-                  </div>
-                  <div className="contact-entry-details">
-                    <span className="contact-entry-label">Address</span>
-                    <a
-                      href="https://maps.google.com/?q=88,+KR+Defense+Colony,+Virgonagar,+Chimasandra,+Karnataka+560049"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="contact-entry-link address-text"
-                    >
-                      88, KR Defense Colony, Virgonagar,<br />
-                      Chimasandra, Karnataka 560049
-                    </a>
-                  </div>
-                </div>
+              <div className="cx-social">
+                <span>Follow EduCrop</span>
+                <a href={YOUTUBE_LINK} target="_blank" rel="noopener noreferrer" aria-label="EduCrop on YouTube"><YouTubeIcon /></a>
+                <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" aria-label="EduCrop on Instagram"><InstagramIcon /></a>
+                <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" aria-label="EduCrop on WhatsApp"><WhatsAppIcon size={17} /></a>
               </div>
+            </aside>
 
-              {/* Follow Us / Social Icon Row */}
-              <div className="contact-follow-block">
-                <span className="contact-follow-label">Follow us</span>
-                <div className="contact-social-icons">
-                  <a
-                    href="https://www.instagram.com/educropblr"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-social-btn"
-                    title="Instagram Profile"
-                    aria-label="Instagram"
-                  >
-                    <img src={contactInstagramIcon} alt="Instagram" className="contact-social-img" />
-                  </a>
-
-                  <a
-                    href="https://youtube.com/@educropblr?si=UbiaZohs1gdn3jsl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-social-btn"
-                    title="YouTube Channel"
-                    aria-label="YouTube"
-                  >
-                    <img src={contactYoutubeIcon} alt="YouTube" className="contact-social-img" />
-                  </a>
-
-                  <a
-                    href="https://wa.me/917337840612"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-social-btn"
-                    title="WhatsApp Support"
-                    aria-label="WhatsApp"
-                  >
-                    <img src={contactWhatsappIcon} alt="WhatsApp" className="contact-social-img" />
-                  </a>
-
-                  <a
-                    href="mailto:info@educrop.com"
-                    className="contact-social-btn"
-                    title="Email Us"
-                    aria-label="Email"
-                  >
-                    <img src={contactGmailIcon} alt="Email" className="contact-social-img" />
-                  </a>
-
-                  <a
-                    href="tel:+917337840612"
-                    className="contact-social-btn"
-                    title="Call Us"
-                    aria-label="Phone"
-                  >
-                    <img src={contactPhoneIcon} alt="Phone" className="contact-social-img" />
-                  </a>
-
-                  <a
-                    href="https://maps.google.com/?q=88,+KR+Defense+Colony,+Virgonagar,+Chimasandra,+Karnataka+560049"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-social-btn"
-                    title="Our Campus Location"
-                    aria-label="Google Maps"
-                  >
-                    <img src={contactMapsIcon} alt="Location" className="contact-social-img" />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* ───── RIGHT COLUMN: Modern Form ───── */}
-            <div className="contact-card-right">
+            <div className="cx-form-side">
               {isSubmitted ? (
-                <div className="contact-success-state">
-                  <div className="success-icon-badge">
-                    <CheckCircle size={44} />
-                  </div>
-                  <h3>Message Sent Successfully!</h3>
-                  <p>
-                    Thank you for reaching out to EduCrop. Our product team will review your inquiry
-                    and get back to you shortly.
-                  </p>
-                  <button
-                    type="button"
-                    className="btn-success-reset"
-                    onClick={() => setIsSubmitted(false)}
-                  >
+                <div className="cx-success">
+                  <span className="cx-success-icon"><CheckCircle size={40} /></span>
+                  <h3>Message sent!</h3>
+                  <p>Thank you for reaching out to EduCrop. Our team will review your enquiry and get back to you shortly.</p>
+                  <button type="button" className="cx-btn cx-btn--ghost" onClick={() => setIsSubmitted(false)}>
                     Send another message
                   </button>
                 </div>
               ) : (
-                <form className="contact-styled-form" onSubmit={handleSubmit}>
-                  {/* Row 1: Org Name + Mail ID */}
-                  <div className="contact-form-row">
-                    <div className="contact-field-group">
-                      <label htmlFor="organizationName">
-                        Organisation Name <span className="req-dot">*</span>
-                      </label>
-                      <input
-                        id="organizationName"
-                        type="text"
-                        name="organizationName"
-                        placeholder=" "
-                        value={formData.organizationName}
-                        onChange={handleInputChange}
-                        required
-                      />
-                    </div>
+                <form className="cx-form" onSubmit={handleSubmit}>
+                  <div className="cx-form-head">
+                    <h3>Send us a message</h3>
+                    <p>Fields marked <span className="cx-req">*</span> are required.</p>
+                  </div>
 
-                    <div className="contact-field-group">
-                      <label htmlFor="mailId">
-                        yourname@gmail.com <span className="req-dot">*</span>
-                      </label>
-                      <input
-                        id="mailId"
-                        type="email"
-                        name="mailId"
-                        placeholder=" "
-                        value={formData.mailId}
-                        onChange={handleInputChange}
-                        required
-                      />
-                      {errors.mailId && (
-                        <span className="field-error-msg">{errors.mailId}</span>
-                      )}
+                  <div className="cx-row">
+                    <div className="cx-field">
+                      <label htmlFor="organizationName">School / college name <span className="cx-req">*</span></label>
+                      <input id="organizationName" type="text" name="organizationName" placeholder="e.g. Sunrise Public School" value={formData.organizationName} onChange={handleInputChange} required />
+                    </div>
+                    <div className="cx-field">
+                      <label htmlFor="contactPerson">Your full name <span className="cx-req">*</span></label>
+                      <input id="contactPerson" type="text" name="contactPerson" placeholder="Your name" value={formData.contactPerson} onChange={handleInputChange} required />
                     </div>
                   </div>
 
-                  {/* Row 2: Name + Contact Phone No */}
-                  <div className="contact-form-row">
-                    <div className="contact-field-group">
-                      <label htmlFor="contactPerson">
-                        Your full name <span className="req-dot">*</span>
-                      </label>
-                      <input
-                        id="contactPerson"
-                        type="text"
-                        name="contactPerson"
-                        placeholder=" "
-                        value={formData.contactPerson}
-                        onChange={handleInputChange}
-                        required
-                      />
+                  <div className="cx-row">
+                    <div className="cx-field">
+                      <label htmlFor="mailId">Email address <span className="cx-req">*</span></label>
+                      <input id="mailId" type="email" name="mailId" placeholder="yourname@gmail.com" value={formData.mailId} onChange={handleInputChange} required />
+                      {errors.mailId && <span className="cx-error">{errors.mailId}</span>}
                     </div>
-
-                    <div className="contact-field-group">
-                      <label htmlFor="contactNo">
-                        10-digit phone number <span className="req-dot">*</span>
-                      </label>
-                      <input
-                        id="contactNo"
-                        type="tel"
-                        name="contactNo"
-                        placeholder=" "
-                        value={formData.contactNo}
-                        onChange={handleInputChange}
-                        required
-                      />
+                    <div className="cx-field">
+                      <label htmlFor="contactNo">Phone number <span className="cx-req">*</span></label>
+                      <input id="contactNo" type="tel" name="contactNo" placeholder="10-digit mobile number" value={formData.contactNo} onChange={handleInputChange} required />
                     </div>
                   </div>
 
-                  {/* Row 3: How many students are there? */}
-                  <div className="contact-field-group">
-                    <label htmlFor="studentCount">
-                      Student count <span className="req-dot">*</span>
-                    </label>
-                    <input
-                      id="studentCount"
-                      type="text"
-                      name="studentCount"
-                      placeholder=" "
-                      value={formData.studentCount}
-                      onChange={handleInputChange}
-                      required
-                    />
+                  <div className="cx-field">
+                    <label htmlFor="studentCount">Number of students <span className="cx-req">*</span></label>
+                    <input id="studentCount" type="text" name="studentCount" inputMode="numeric" placeholder="e.g. 800" value={formData.studentCount} onChange={handleInputChange} required />
                   </div>
 
-                  {/* Row 4: Your Message */}
-                  <div className="contact-field-group">
-                    <label htmlFor="message">Your Message</label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      placeholder=" "
-                      rows="4"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                    />
+                  <div className="cx-field">
+                    <label htmlFor="message">How can we help?</label>
+                    <textarea id="message" name="message" rows="4" placeholder="A demo, pricing, or a question about the app…" value={formData.message} onChange={handleInputChange} />
                   </div>
 
-                  {/* Form Action Buttons: Symmetrical Send Email + Send WhatsApp */}
-                  <div className="contact-form-actions">
-                    <button
-                      type="submit"
-                      className="contact-send-btn"
-                      disabled={isSubmitting}
-                      title="Send message directly via email"
-                    >
-                      <span className="csb-shimmer" aria-hidden="true" />
-                      <span className="csb-icon" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                          <rect x="2" y="4" width="20" height="16" rx="3" />
-                          <polyline points="2,4 12,13 22,4" />
-                        </svg>
-                      </span>
-                      <span className="csb-label">
-                        {isSubmitting ? 'Sending…' : 'Send Email'}
-                      </span>
+                  <div className="cx-actions">
+                    <button type="submit" className="cx-btn cx-btn--primary" disabled={isSubmitting}>
+                      <Send size={17} /> {isSubmitting ? 'Sending…' : 'Send message'}
                     </button>
-
-                    <button
-                      type="button"
-                      onClick={handleWhatsAppSend}
-                      className="contact-whatsapp-send-btn"
-                      title="Send inquiry details directly via WhatsApp"
-                    >
-                      <span className="csb-shimmer" aria-hidden="true" />
-                      <span className="csb-icon" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-                          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.112.552 4.088 1.516 5.802L0 24l6.389-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.007-1.37l-.36-.213-3.724.871.941-3.638-.234-.374A9.818 9.818 0 1112 21.818z"/>
-                        </svg>
-                      </span>
-                      <span className="csb-label">Send WhatsApp</span>
+                    <button type="button" className="cx-btn cx-btn--outline" onClick={handleWhatsAppSend}>
+                      <WhatsAppIcon size={17} /> Send on WhatsApp
                     </button>
                   </div>
                 </form>
               )}
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* ── Frequently Asked Questions Section ── */}
-      <section className="contact-faq-section">
-        <div className="contact-faq-container reveal-on-scroll">
-          <h2 className="contact-faq-title">Frequently asked questions</h2>
-          <div className="contact-faq-card">
+      {/* ── FAQ ── */}
+      <section className="cx-faq">
+        <div className="cx-wrap cx-faq-grid">
+          <div className="cx-faq-intro reveal-on-scroll">
+            <span className="cx-eyebrow">FAQ</span>
+            <h2 className="cx-faq-title">Questions schools ask us</h2>
+            <p>Quick answers about onboarding, security, the parent app and support.</p>
+            <div className="cx-faq-help">
+              <b>Still curious?</b>
+              <small>Ask us anything on WhatsApp — a real person will reply.</small>
+              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="cx-btn cx-btn--primary">
+                <WhatsAppIcon size={17} /> Chat with us
+              </a>
+            </div>
+          </div>
+
+          <div className="cx-accordion reveal-on-scroll stagger-1">
             {FAQ_DATA.map((faq, index) => {
               const isOpen = openFaq === index;
               return (
-                <div key={index} className={`contact-faq-item ${isOpen ? 'open' : ''}`}>
-                  <button
-                    type="button"
-                    className="contact-faq-question-btn"
-                    onClick={() => toggleFaq(index)}
-                    aria-expanded={isOpen}
-                  >
-                    <span className="contact-faq-question-text">{faq.question}</span>
-                    <ChevronDown
-                      size={18}
-                      className={`contact-faq-chevron ${isOpen ? 'rotated' : ''}`}
-                    />
+                <div key={faq.question} className={`cx-faq-item ${isOpen ? 'is-open' : ''}`}>
+                  <button type="button" className="cx-faq-q" onClick={() => toggleFaq(index)} aria-expanded={isOpen}>
+                    <span className="cx-faq-num">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="cx-faq-text">{faq.question}</span>
+                    <span className="cx-faq-toggle" aria-hidden="true">{isOpen ? <Minus size={16} /> : <Plus size={16} />}</span>
                   </button>
-                  <div className={`contact-faq-answer-collapse ${isOpen ? 'open' : ''}`}>
-                    <div className="contact-faq-answer-inner">
-                      <p className="contact-faq-answer-text">{faq.answer}</p>
+                  <div className={`cx-faq-a ${isOpen ? 'is-open' : ''}`}>
+                    <div className="cx-faq-a-inner">
+                      <p>{faq.answer}</p>
                     </div>
                   </div>
                 </div>
@@ -578,10 +390,18 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Footer */}
       <LandingFooter />
     </div>
   );
+};
+
+/*
+ * Keyed by the navigation entry, so arriving again from the price calculator
+ * (even while already on /contact) re-reads the pre-filled quote details.
+ */
+const Contact = () => {
+  const location = useLocation();
+  return <ContactPage key={location.key} />;
 };
 
 export default Contact;

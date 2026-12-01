@@ -106,8 +106,8 @@ const CampusGuide = () => {
             ))}
           </ul>
           <div className="cg-ctas">
-            <button type="button" className="cg-btn cg-btn--primary" onClick={() => navigate('/docs')}>
-              Read the guide <ArrowRight size={18} />
+            <button type="button" className="cg-btn cg-btn--primary" onClick={() => navigate('/tutorials')}>
+              Watch the tutorials <ArrowRight size={18} />
             </button>
             <button type="button" className="cg-btn cg-btn--ghost" onClick={() => navigate('/contact')}>
               Book a demo
