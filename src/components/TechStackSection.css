@@ -229,7 +229,8 @@
 }
 
 /* ASMR Clean Tactile Hover: Pure vertical float + cushioned shadow + zero wobble */
-.tech-diamond-card:hover {
+.tech-diamond-card:hover,
+.tech-diamond-mesh:not(.is-hovering) .tech-diamond-card.is-lit {
   transform: translateY(-10px) rotate(45deg) scale(1.06);
   border-color: #ffffff;
   box-shadow:
@@ -281,7 +282,8 @@
 }
 
 .tech-diamond-card:hover .tech-diamond-icon-wrap,
-.tech-diamond-card:focus .tech-diamond-icon-wrap {
+.tech-diamond-card:focus .tech-diamond-icon-wrap,
+.tech-diamond-mesh:not(.is-hovering) .tech-diamond-card.is-lit .tech-diamond-icon-wrap {
   transform: scale(1.1);
   filter: grayscale(0%) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
   opacity: 1;
@@ -371,5 +373,15 @@
 
   .tech-header-title {
     font-size: 22px;
+  }
+}
+
+/* Auto spotlight: keep the colour change but skip the lift for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  .tech-diamond-mesh:not(.is-hovering) .tech-diamond-card.is-lit {
+    transform: rotate(45deg);
+  }
+  .tech-diamond-mesh:not(.is-hovering) .tech-diamond-card.is-lit .tech-diamond-icon-wrap {
+    transform: none;
   }
 }

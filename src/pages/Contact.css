@@ -17,10 +17,10 @@
 
 .cx-wrap {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px; /* 1200px content + side padding */
   margin: 0 auto;
-  padding: 0 5%;
-  box-sizing: content-box;
+  padding: 0 clamp(16px, 5%, 60px);
+  box-sizing: border-box;
 }
 
 .cx-eyebrow {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './TechStackSection.css';
 
 // Brand icon imports
@@ -129,9 +129,37 @@ const row4 = [
   { name: 'Nodemailer', icon: Icons.nodemailer }
 ];
 
+const ROWS = [row1, row2, row3, row4];
+const ROW_OFFSETS = ROWS.map((_, r) => ROWS.slice(0, r).reduce((n, row) => n + row.length, 0));
+const TOTAL = ROWS.reduce((n, row) => n + row.length, 0);
+const STEP_MS = 1100;
+
 const TechStackSection = () => {
+  // Spotlight: logos light up in colour one by one on their own.
+  // Runs only while the section is on screen, and pauses while the visitor hovers a logo.
+  const sectionRef = useRef(null);
+  const [lit, setLit] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [hovering, setHovering] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || hovering) return undefined;
+    const id = setInterval(() => {
+      if (!document.hidden) setLit((n) => (n + 1) % TOTAL);
+    }, STEP_MS);
+    return () => clearInterval(id);
+  }, [inView, hovering]);
+
   return (
-    <section className="tech-stack-section">
+    <section className="tech-stack-section" ref={sectionRef}>
       {/* Background Decor */}
       <div className="tech-stack-bg-pattern" aria-hidden="true" />
       <div className="tech-stack-ambient-glow" aria-hidden="true" />
@@ -152,69 +180,30 @@ const TechStackSection = () => {
           </p>
         </div>
 
-        {/* Static Diamond Grid Mesh (Exact 4 Rows - Pure Logos Only) */}
-        <div className="tech-diamond-mesh">
-          
-          {/* Row 1: 6 Diamonds */}
-          <div className="tech-diamond-row tech-row-1">
-            {row1.map((item, idx) => (
-              <div key={`row1-${idx}`} className="tech-diamond-cell">
-                <div className="tech-diamond-card" title={item.name}>
-                  <div className="tech-diamond-inner">
-                    <div className="tech-diamond-icon-wrap">
-                      {item.icon}
+        {/* Diamond grid — logos light up in colour one by one */}
+        <div
+          className={`tech-diamond-mesh${hovering ? ' is-hovering' : ''}`}
+          onMouseOver={(e) => setHovering(Boolean(e.target.closest('.tech-diamond-card')))}
+          onMouseLeave={() => setHovering(false)}
+        >
+          {ROWS.map((row, r) => (
+            <div key={`row${r + 1}`} className={`tech-diamond-row tech-row-${r + 1}`}>
+              {row.map((item, idx) => (
+                <div key={item.name} className="tech-diamond-cell">
+                  <div
+                    className={`tech-diamond-card${ROW_OFFSETS[r] + idx === lit ? ' is-lit' : ''}`}
+                    title={item.name}
+                  >
+                    <div className="tech-diamond-inner">
+                      <div className="tech-diamond-icon-wrap">
+                        {item.icon}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Row 2: 7 Diamonds (interlocking) */}
-          <div className="tech-diamond-row tech-row-2">
-            {row2.map((item, idx) => (
-              <div key={`row2-${idx}`} className="tech-diamond-cell">
-                <div className="tech-diamond-card" title={item.name}>
-                  <div className="tech-diamond-inner">
-                    <div className="tech-diamond-icon-wrap">
-                      {item.icon}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Row 3: 6 Diamonds */}
-          <div className="tech-diamond-row tech-row-3">
-            {row3.map((item, idx) => (
-              <div key={`row3-${idx}`} className="tech-diamond-cell">
-                <div className="tech-diamond-card" title={item.name}>
-                  <div className="tech-diamond-inner">
-                    <div className="tech-diamond-icon-wrap">
-                      {item.icon}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Row 4: 7 Diamonds (interlocking) */}
-          <div className="tech-diamond-row tech-row-4">
-            {row4.map((item, idx) => (
-              <div key={`row4-${idx}`} className="tech-diamond-cell">
-                <div className="tech-diamond-card" title={item.name}>
-                  <div className="tech-diamond-inner">
-                    <div className="tech-diamond-icon-wrap">
-                      {item.icon}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
+              ))}
+            </div>
+          ))}
         </div>
 
       </div>
