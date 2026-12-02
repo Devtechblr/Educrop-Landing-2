@@ -10,9 +10,9 @@
     "url": "/product"
   },
   {
-    "key": "docs",
-    "label": "Docs",
-    "url": "/docs"
+    "key": "tutorials",
+    "label": "Tutorials",
+    "url": "/tutorials"
   },
   {
     "key": "about",
@@ -27,6 +27,6 @@
   {
     "key": "benefits",
     "label": "Benefits",
-    "url": "/benefits"
+    "url": "/"
   }
 ]

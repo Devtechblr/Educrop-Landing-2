@@ -60,15 +60,37 @@ Simplify transport operations with live tracking, route planning, and fleet moni
 - Driver Management: Manage drivers, licenses, and transport assignments.
 - Reports & Analytics: Monitor performance with transport insights and reports.
 
+### Pricing
+EduCrop is priced per student, per year. Bigger schools pay less per student. Prices for all 4 modules (AMS, RMS, TMS and VMS) together:
+- Up to 200 students: Rs 250 per student per year
+- 201 to 500 students: Rs 220 per student per year
+- 501 to 1,000 students: Rs 150 per student per year
+- More than 1,000 students: Rs 130 per student per year
+- Minimum fee: Rs 15,000 per year.
+- GST (18%) is extra.
+- Schools can choose fewer modules; the price is then worked out for the modules chosen.
+- Paying in instalments adds a small amount per student.
+- The "Get price" button on the website opens a price calculator that gives an instant estimate for your number of students and modules.
+- Website prices are estimates. The price in the school's written quotation is final.
+
+### Free Demo & Getting Started
+- Book a free demo from the Contact page form, or message the EduCrop team on WhatsApp at +91 73378 40612.
+- Go live in about 7 days: the EduCrop team moves the school's existing data (for example, student records from Excel), sets up classes and fee structures, and trains the staff.
+
 ### Call to Action
 Ready to Modernize Your Campus?
 Join over 150+ institutions globally using Educrop to power their academic infrastructure.
 
-## page: docs
-url: /docs
+## page: tutorials
+url: /tutorials
 
-# Documentation Portal
-Complete guide to accessing and managing the EduCrop platform modules.
+# Tutorials & Help (EduCrop Academy)
+Short, step-by-step video lessons and answers to common questions. The Tutorials page has three learning paths, and visitors can search all lessons.
+
+- Parents path (videos available now): parent's portal complete walkthrough; how to register and log in to the parent app; your child's school day at a glance; tracking attendance, announcements and results; tracking assignments and school fees; school calendar, student profile and sibling switcher; live school bus details and digital gate pass; applying for student leave; messaging teachers and tracking query replies.
+- Teachers path (videos coming soon): logging in, marking attendance, sharing assignments, entering exam results, sending announcements, approving leave and gate passes, registering a new student.
+- Organization & Admin path (videos coming soon): setting up the school, adding staff and classes, importing student records from Excel, fee structures and receipts, bus routes and live tracking, visitor check-in, principal dashboard and reports.
+- All videos are also on the EduCrop YouTube channel: @educropblr.
 
 ### Organization Overview
 EduCrop is designed to power the entire operational infrastructure of your institution. Discover the working principles of our three core modules.
@@ -104,10 +126,10 @@ Stay connected with your child's academic journey. Find answers to common questi
 ### Contact & Support
 Have questions? Find answers to our most common support inquiries below.
 
-- How do I reach technical support? You can reach our 24/7 technical support team via email at support@educrop.com or by calling our toll-free number provided in your enterprise SLA.
-- What is the typical response time for support tickets? Our standard SLA is 2 hours for critical system issues and 24-48 hours for general inquiries and non-urgent bug reports.
+- How do I reach support? Message or call the EduCrop team on WhatsApp at +91 73378 40612, or email info@educrop.com.
+- How fast do you reply? The team aims to reply within 24 hours. Service levels for a school are set out in its agreement with EduCrop.
 - Do you provide on-site training for staff? Yes, during the initial onboarding phase, our implementation team provides comprehensive on-site and virtual training for all administrative and teaching staff.
-- Can we request custom features for our institution? Absolutely. Our Enterprise plan includes custom module development and tailored integrations. Contact your dedicated account manager for a consultation.
+- Can we request custom features for our institution? Yes, schools can discuss custom needs with the EduCrop team during the demo or onboarding.
 
 ### Offline Apps & Resources
 Get the native desktop setup and mobile scanner companions. Choose the platform you need below.
@@ -179,10 +201,11 @@ Let's build something meaningful together from websites and applications to ERP 
 Required fields for inquiry: Organization Name (School/College Name), Mail ID, Contact Person, Contact No, Student Count, Your Message.
 
 ### Connectivity & Contact Details
-- Email Addresses: Educropblr@gmail.com, info@devcreationsblr.com
+- Email: info@educrop.com (also info@devcreationsblr.com)
+- Phone / WhatsApp: +91 73378 40612
 - WhatsApp Support: +91 73378 40612
 - YouTube Channel: @educropblr (https://youtube.com/@educropblr)
-- Our Location: 88, KR Defense Colony, Virgonagar, Chimasandra, Karnataka 560049
+- Our Location: 88, KR Defense Colony, Virgonagar, Chimasandra, Bengaluru, Karnataka 560049
 
 ## page: benefits
 url: /benefits

@@ -39,13 +39,14 @@ const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
  * @param {Object} params
  * @param {string} params.message - Message text
  * @param {string} [params.inputMode='text'] - Input mode ('text' or 'voice')
+ * @param {string|null} [params.visitorRole] - Who the visitor is (parent, teacher, ...), if they said
  * @returns {Promise<{
  *   success: boolean,
  *   data?: { answer: string, answer_type: string, page: object|null, actions: Array, suggestions: Array },
  *   error?: { code: string, message: string }
  * }>}
  */
-export async function sendChatMessage({ message, inputMode = 'text' }) {
+export async function sendChatMessage({ message, inputMode = 'text', visitorRole = null }) {
   const sessionId = getSessionId();
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 45000);
@@ -60,6 +61,7 @@ export async function sendChatMessage({ message, inputMode = 'text' }) {
         session_id: sessionId,
         message: message,
         input_mode: inputMode,
+        ...(visitorRole ? { visitor_role: visitorRole } : {}),
       }),
       signal: controller.signal,
     });

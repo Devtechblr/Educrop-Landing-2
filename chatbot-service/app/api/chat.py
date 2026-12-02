@@ -242,7 +242,11 @@ async def chat_endpoint(
 
     try:
         # 4. Build system prompt and load history
-        system_prompt = build_system_prompt(settings, input_mode=request.input_mode)
+        system_prompt = build_system_prompt(
+            settings,
+            input_mode=request.input_mode,
+            visitor_role=request.visitor_role,
+        )
         history = await history_store.get_history(request.session_id)
 
         # 5. Call LLM Client
@@ -302,7 +306,7 @@ async def chat_endpoint(
             actions.append(
                 ActionItem(
                     type="email",
-                    label="Email the school",
+                    label="Email EduCrop",
                     value=settings.SCHOOL_EMAIL,
                     subject="Question from website",
                 )
@@ -323,7 +327,7 @@ async def chat_endpoint(
                         break
 
         if answer_type in ("not_found", "off_topic"):
-            fallback_candidates = ["benefits", "about", "product", "docs"]
+            fallback_candidates = ["pricing", "product", "demo", "tutorials", "benefits"]
             for k in fallback_candidates:
                 if len(suggestions) >= 3:
                     break

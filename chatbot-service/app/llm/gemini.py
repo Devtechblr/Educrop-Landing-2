@@ -16,16 +16,16 @@ class GeminiResponseSchema(BaseModel):
     """Pydantic schema for structured output from Gemini model."""
 
     answer: str = Field(
-        description="2 to 4 sentence clear, friendly answer based only on knowledge.md",
+        description="Short, clear, friendly answer (2 to 4 sentences, or a short list) based only on the knowledge content, optionally ending with one follow-up question",
     )
     page_key: Optional[str] = Field(
-        description="Page key from: home, product, docs, about, contact, benefits, or null if no page is relevant",
+        description="Page key from: home, product, tutorials, about, contact, benefits, or null if no page is relevant",
     )
     answer_type: str = Field(
         description="One of: answered, not_found, off_topic",
     )
     suggestion_keys: Optional[List[str]] = Field(
-        description="List of up to 3 keys chosen from: benefits, about, product, contact, docs",
+        description="List of up to 3 keys chosen from: benefits, about, product, contact, tutorials, pricing, demo",
     )
 
 

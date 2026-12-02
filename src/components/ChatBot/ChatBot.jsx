@@ -1,7 +1,13 @@
 import React, { useState, useRef, useEffect, useCallback, useLayoutEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { X, Mic, ArrowRight, Mail, SlidersHorizontal, RotateCcw, Volume2, Square, Loader2 } from 'lucide-react';
-import { WELCOME_MESSAGE, getResponse } from '../../data/chatbotResponses';
+import {
+  createWelcomeMessage,
+  createRoleIntroMessage,
+  findRoleByLabel,
+  getResponse,
+  FALLBACK_SUGGESTIONS,
+} from '../../data/chatbotResponses';
 import { sendChatMessage, fetchChatTTS } from '../../services/chatApi';
 import { renderMarkdown } from '../../utils/markdownRenderer';
 import './ChatBot.css';
@@ -241,7 +247,7 @@ function MessageBubble({
                     rel="noopener noreferrer"
                   >
                     <Mail size={15} style={{ marginRight: '6px', verticalAlign: 'middle', display: 'inline-block' }} />
-                    <span>{act.label || 'Email the school'}</span>
+                    <span>{act.label || 'Email EduCrop'}</span>
                   </a>
                 );
               }
@@ -253,7 +259,7 @@ function MessageBubble({
         {/* Render Suggestions */}
         {isBot && Array.isArray(msg.suggestions) && msg.suggestions.length > 0 && (
           <div className="msg-suggestions">
-            <p className="quick-replies-label">Suggested topics:</p>
+            <p className="quick-replies-label">{msg.suggestionsLabel || 'Suggested topics:'}</p>
             <div className="quick-replies-grid">
               {msg.suggestions.map((sug, idx) => (
                 <button
@@ -417,7 +423,9 @@ export default function ChatBot({ fullPage = false }) {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(fullPage);
   const [isMaximized, setIsMaximized] = useState(false);
-  const [messages, setMessages] = useState([WELCOME_MESSAGE]);
+  const [messages, setMessages] = useState(() => [createWelcomeMessage()]);
+  // Who the visitor said they are (parent, teacher, ...). Sent with each question.
+  const [visitorRole, setVisitorRole] = useState(null);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [unread, setUnread] = useState(0);
@@ -447,9 +455,10 @@ export default function ChatBot({ fullPage = false }) {
     } catch { /* best-effort: safe to ignore */ }
   }, []);
 
-  // Pre-fetch welcome message greeting so it is ready to play with 0ms delay
+  // Pre-fetch the greeting audio once the chat is first opened (not on every page load)
   useEffect(() => {
-    const welcomeClean = cleanTextForSpeech(WELCOME_MESSAGE.text);
+    if (!isOpen) return;
+    const welcomeClean = cleanTextForSpeech(createWelcomeMessage().text);
     if (welcomeClean && !audioCacheRef.current.has(welcomeClean)) {
       fetchChatTTS(welcomeClean)
         .then((url) => {
@@ -457,7 +466,7 @@ export default function ChatBot({ fullPage = false }) {
         })
         .catch(() => {});
     }
-  }, []);
+  }, [isOpen]);
 
   const handlePrefetch = useCallback((msg) => {
     const cleanText = cleanTextForSpeech(msg.text);
@@ -930,6 +939,7 @@ export default function ChatBot({ fullPage = false }) {
       const result = await sendChatMessage({
         message: trimmed,
         inputMode: inputMode,
+        visitorRole,
       });
 
       if (result.success) {
@@ -955,12 +965,7 @@ export default function ChatBot({ fullPage = false }) {
           role: 'bot',
           text: fallbackText,
           answer_type: 'answered',
-          suggestions: [
-            'What is EduCrop?',
-            'What are the key features?',
-            'Tell me about pricing plans',
-            'How do I contact support?',
-          ],
+          suggestions: FALLBACK_SUGGESTIONS,
           timestamp: new Date(),
         };
         setMessages((prev) => [...prev, botMsg]);
@@ -973,7 +978,7 @@ export default function ChatBot({ fullPage = false }) {
         setUnread((n) => n + 1);
       }
     },
-    [isTyping, isOpen, isVoiceTranscript, stopSpeaking, handlePrefetch]
+    [isTyping, isOpen, isVoiceTranscript, stopSpeaking, handlePrefetch, visitorRole]
   );
 
   const handleSubmit = (e) => {
@@ -981,7 +986,28 @@ export default function ChatBot({ fullPage = false }) {
     sendMessage(input);
   };
 
+  // Visitor answered "who are you?": reply instantly with questions for that role
+  const pickRole = (role) => {
+    if (isTyping) return;
+    stopSpeaking();
+    setVisitorRole(role.id);
+    setMessages((prev) => [
+      ...prev,
+      { id: Date.now(), role: 'user', text: role.reply, timestamp: new Date() },
+    ]);
+    setIsTyping(true);
+    setTimeout(() => {
+      setMessages((prev) => [...prev, createRoleIntroMessage(role)]);
+      setIsTyping(false);
+    }, 600);
+  };
+
   const handleSuggestionClick = (sugText) => {
+    const role = findRoleByLabel(sugText);
+    if (role) {
+      pickRole(role);
+      return;
+    }
     sendMessage(sugText, 'text');
   };
 
@@ -1000,7 +1026,8 @@ export default function ChatBot({ fullPage = false }) {
 
   const clearChat = () => {
     stopSpeaking();
-    setMessages([WELCOME_MESSAGE]);
+    setMessages([createWelcomeMessage()]);
+    setVisitorRole(null);
     setUnread(0);
     setIsVoiceTranscript(false);
   };
