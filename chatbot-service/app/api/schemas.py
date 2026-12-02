@@ -22,6 +22,15 @@ class ChatRequest(BaseModel):
         description="Input mode indicator (text or voice transcript)",
         json_schema_extra={"example": "text"},
     )
+    visitor_role: Optional[str] = Field(
+        default=None,
+        max_length=32,
+        description=(
+            "Who the visitor said they are: school_leader, school_admin, teacher, "
+            "parent or exploring. Unknown values are ignored."
+        ),
+        json_schema_extra={"example": "parent"},
+    )
 
 
 class PageResponse(BaseModel):

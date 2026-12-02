@@ -96,7 +96,8 @@ def test_not_found_response_actions_and_suggestions() -> None:
             assert len(data["actions"]) == 2
             assert data["actions"][0] == {"type": "navigate", "label": "View Contact", "url": "/contact", "value": None, "subject": None}
             assert data["actions"][1]["type"] == "email"
-            assert data["actions"][1]["value"] == "Educropblr@gmail.com"
+            assert data["actions"][1]["value"] == "info@educrop.com"
+            assert data["actions"][1]["label"] == "Email EduCrop"
             assert data["actions"][1]["subject"] == "Question from website"
             assert len(data["suggestions"]) >= 2
             # Ensure no suggestion contains contact

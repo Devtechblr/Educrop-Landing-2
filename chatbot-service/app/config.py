@@ -72,7 +72,7 @@ class Settings(BaseSettings):
         default="EduCrop Assistant", description="Chatbot assistant name"
     )
     SCHOOL_EMAIL: str = Field(
-        default="Educropblr@gmail.com", description="School contact email address"
+        default="info@educrop.com", description="EduCrop contact email address"
     )
     FALLBACK_CONTACT: str = Field(
         default="+91 73378 40612",
@@ -84,7 +84,9 @@ class Settings(BaseSettings):
             "about": "About Us",
             "product": "Our Product & Modules",
             "contact": "Contact Us",
-            "docs": "Documentation & Guides",
+            "tutorials": "Video tutorials",
+            "pricing": "How much does EduCrop cost?",
+            "demo": "How do I book a free demo?",
         },
         description="Fixed mapping of suggestion keys to display prompt text",
     )

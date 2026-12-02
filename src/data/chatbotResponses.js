@@ -1,274 +1,242 @@
 // ───────────────────────────────────────────────
-//  EduCrop AI Assistant – Frontend-only Response Engine
+//  EduBot conversation data
+//  - The opening question ("who are you?") and the starter questions for each
+//    kind of visitor are answered here, instantly, without calling the server.
+//  - getResponse() is the backup answer engine, used only when the chatbot
+//    server cannot be reached. Keep its facts in line with the website and
+//    chatbot-service/knowledge/knowledge.md.
 // ───────────────────────────────────────────────
 
-// ───────────────────────────────────────────────
-//  EduCrop AI Assistant – Frontend-only Response Engine
-// ───────────────────────────────────────────────
-
-export const WELCOME_MESSAGE = {
-  id: 'welcome',
-  role: 'bot',
-  text: "Hello! I'm **EduBot** - your EduCrop AI assistant. I can help you with product info, features, and more. What would you like to know today?",
-  timestamp: new Date(),
+export const CONTACT = {
+  phone: '+91 73378 40612',
+  email: 'info@educrop.com',
 };
 
-export const QUICK_REPLIES = [
-  { id: 'qr1', label: 'What is EduCrop?', query: 'What is EduCrop?' },
-  { id: 'qr2', label: 'Pricing Plans', query: 'Tell me about pricing plans' },
-  { id: 'qr3', label: 'Key Features', query: 'What are the key features?' },
-  { id: 'qr4', label: 'Contact Support', query: 'How do I contact support?' },
-  { id: 'qr5', label: 'For Students', query: 'Is EduCrop good for students?' },
-  { id: 'qr6', label: 'For Institutions', query: 'How does EduCrop help institutions?' },
+/* Who the visitor is. `id` is sent to the server as `visitor_role`. */
+export const ROLES = [
+  {
+    id: 'school_leader',
+    label: 'School owner / Principal',
+    reply: "I'm a school owner or principal",
+    intro:
+      "Great, thanks! EduCrop runs academics, fees, transport and visitor safety for your school in **one app**, and most schools go live in about **7 days**.\n\nWhat would you like to know?",
+    questions: [
+      'How much does EduCrop cost?',
+      'What modules does EduCrop have?',
+      'How long does it take to go live?',
+      'Is our school data secure?',
+    ],
+  },
+  {
+    id: 'school_admin',
+    label: 'School admin / Office staff',
+    reply: "I work in the school office",
+    intro:
+      "Nice to meet you! EduCrop takes care of the daily office work: **fee receipts, attendance, transport and gate passes**, all from one dashboard.\n\nWhat can I help you with?",
+    questions: [
+      'How does fee collection work?',
+      'Can we import student records from Excel?',
+      'How does the visitor gate pass work?',
+      'Do you train our staff?',
+    ],
+  },
+  {
+    id: 'teacher',
+    label: 'Teacher',
+    reply: "I'm a teacher",
+    intro:
+      "Hello! With the EduCrop teacher app you can take **attendance, share assignments, enter marks and send announcements** in a few taps.\n\nWhat would you like to know?",
+    questions: [
+      'How do I mark attendance?',
+      'How do I upload assignments?',
+      'How do I enter exam marks?',
+      'How do I send an announcement to my class?',
+    ],
+  },
+  {
+    id: 'parent',
+    label: 'Parent',
+    reply: "I'm a parent",
+    intro:
+      "Welcome! The EduCrop parent app shows your child's **attendance, homework, results, fees and school bus** in one place.\n\nHow can I help you today?",
+    questions: [
+      'How do I register on the parent app?',
+      'How do I pay school fees in the app?',
+      "How do I apply for my child's leave?",
+      'My mobile number is not recognised',
+    ],
+  },
+  {
+    id: 'exploring',
+    label: 'Just exploring',
+    reply: 'Just exploring',
+    intro:
+      "No problem! **EduCrop** is an all-in-one school management app for principals, office staff, teachers and parents.\n\nHere are a few things people often ask:",
+    questions: [
+      'What is EduCrop?',
+      'What modules does EduCrop have?',
+      'How much does EduCrop cost?',
+      'How do I book a free demo?',
+    ],
+  },
 ];
 
-// Knowledge base — each entry has keywords and a rich response
+export const ROLE_PROMPT_LABEL = 'Choose one:';
+export const QUESTIONS_LABEL = 'Popular questions:';
+
+export function findRoleByLabel(label) {
+  return ROLES.find((r) => r.label === label) || null;
+}
+
+/* First message: greet, then ask who the visitor is. */
+export function createWelcomeMessage() {
+  return {
+    id: 'welcome',
+    role: 'bot',
+    text: "Hi there! 👋 I'm **EduBot**, EduCrop's assistant.\n\nTo help you better, may I know who you are?",
+    suggestions: ROLES.map((r) => r.label),
+    suggestionsLabel: ROLE_PROMPT_LABEL,
+    timestamp: new Date(),
+  };
+}
+
+/* Bot reply after the visitor picks who they are. */
+export function createRoleIntroMessage(role) {
+  return {
+    id: `role-${role.id}-${Date.now()}`,
+    role: 'bot',
+    text: role.intro,
+    suggestions: role.questions,
+    suggestionsLabel: QUESTIONS_LABEL,
+    timestamp: new Date(),
+  };
+}
+
+// ───────────────────────────────────────────────
+//  Backup answers (used only when the server is unreachable)
+// ───────────────────────────────────────────────
 const KB = [
   {
-    keywords: ['what is educrop', 'about educrop', 'educrop?', 'tell me about educrop', 'overview', 'introduce'],
-    response: `**EduCrop** is a next-generation Learning Management System (LMS) designed for modern educational institutions.
+    keywords: ['price', 'pricing', 'cost', 'how much', 'charges', 'charge', 'rate', 'quotation', 'quote', 'plan'],
+    response: `EduCrop is priced **per student, per year**, and bigger schools pay less per student. For all 4 modules:
+- Up to 200 students: **₹250**
+- 201 to 500: **₹220**
+- 501 to 1,000: **₹150**
+- 1,000+: **₹130**
 
-It bridges the gap between traditional education and digital innovation by offering:
-- Seamless **course creation & management**
-- Real-time **student performance tracking**
-- Built-in **collaboration tools**
-- Fully **mobile-responsive** interface
-
-Whether you're a small coaching center or a large university, EduCrop scales effortlessly to meet your needs.`,
+GST is extra and the minimum is ₹15,000 a year. Tap **Get price** on the website for an instant estimate; your written quotation is final.`,
   },
   {
-    keywords: ['feature', 'features', 'what can', 'capabilities', 'functionalities', 'what does it do'],
-    response: `EduCrop packs a powerful feature set! Here's a snapshot:
-
-**Analytics Dashboard** — Real-time insights into learner progress
-**Video Lectures** — Upload & stream HD course content
-**Assessments** — Quizzes, assignments, & auto-grading
-**Live Chat** — In-platform messaging between students & teachers
-**Smart Notifications** — Automated reminders & alerts
-**Multi-language** — Supports multiple regional languages
-**Mobile App** — iOS & Android apps available
-
-Want me to dive deeper into any specific feature?`,
+    keywords: ['register', 'sign up', 'signup', 'create account', 'download the app', 'install'],
+    response: `To register on the EduCrop parent app:
+1. Scan the QR code your school gave you and open the app.
+2. On the login screen, tap **Register here**.
+3. Choose **As a Parent** and enter the mobile number you gave the school, your email and a new password.
+4. Enter the code sent to your email, and you're in!`,
   },
   {
-    keywords: ['price', 'pricing', 'cost', 'plan', 'plans', 'subscription', 'how much', 'fee', 'charge'],
-    response: `EduCrop offers flexible pricing plans for every need:
-
-**Starter** — *Free Forever*
-- Up to 50 students
-- 5 courses
-- Basic analytics
-
-**Growth** — *₹2,499/month*
-- Up to 500 students
-- Unlimited courses
-- Advanced analytics + assessments
-
-**Enterprise** — *Custom Pricing*
-- Unlimited students & courses
-- Dedicated support manager
-- Custom branding & integrations
-- SLA-backed uptime guarantee
-
-Visit the Product page for full comparison, or contact us for a custom quote!`,
+    keywords: ['not recognised', 'not recognized', 'number not', 'mobile number', 'phone number wrong'],
+    response: `Your mobile number must match **exactly** the number you gave the school at admission. Please ask your school office to update it in their records, then try registering again.`,
   },
   {
-    keywords: ['student', 'students', 'learner', 'learn', 'study', 'learning'],
-    response: `EduCrop is built **for students** at its core!
-
-Students get:
-- **Personalized learning paths** based on performance
-- **Progress tracking** with milestones & badges
-- **Smart study reminders** via notifications
-- Access content **anywhere, anytime** on mobile
-- Peer-to-peer **discussion forums**
-- **Certificates** upon course completion
-
-EduCrop makes learning engaging, not just efficient!`,
+    keywords: ['pay fee', 'pay fees', 'fee payment', 'pay school', 'upi', 'pay online', 'fee collection', 'receipt'],
+    response: `With **RMS**, the school sets up fee structures and dues; parents see them in the app under **Fee Management** and pay by card, UPI or net banking. Receipts are generated instantly, and the office can track who has paid.`,
   },
   {
-    keywords: ['institution', 'institute', 'school', 'college', 'university', 'organization', 'org', 'teacher', 'faculty'],
-    response: `EduCrop empowers institutions with enterprise-grade tools:
-
-- **Bulk enrollment** — onboard hundreds of students at once
-- **Role management** — Admin, Teacher, Student, Parent roles
-- **Custom branding** — your logo, colors, domain
-- **Comprehensive reports** — institution-wide analytics
-- **API integrations** — connect with existing systems
-- **Compliance-ready** — GDPR & data privacy compliant
-
-Join **500+ institutions** already transforming education with EduCrop!`,
+    keywords: ['leave'],
+    response: `Parents can open **Attendance → Apply for Leave**, choose the dates and add a reason. The class teacher then approves or rejects the request in the app.`,
   },
   {
-    keywords: ['contact', 'support', 'help', 'reach', 'email', 'phone', 'call', 'talk to'],
-    response: `We're here to help you!
-
-**Email Support:**
-- General: Educropblr@gmail.com
-- Technical: info@devcreationsblr.com
-
-**Phone:**
-- +91 73378 40612 (Mon–Sat, 9AM–6PM IST)
-
-**Live Chat:**
-- Available on our platform for active subscribers
-
-Our average response time is under **2 hours** on business days!`,
+    keywords: ['attendance'],
+    response: `Teachers open **My Classes**, pick the class and tap **Mark Attendance**, then mark each student present, absent or on leave. Parents see it in their app straight away.`,
   },
   {
-    keywords: ['mobile', 'app', 'android', 'ios', 'phone', 'tablet'],
-    response: `Yes! EduCrop has a fully-featured **mobile app**
-
-- Available on **Android** (Google Play)
-- Available on **iOS** (App Store)
-- **Offline mode** — download lessons for offline access
-- Push notifications for assignments & announcements
-- Stream or download video lectures
-- Dark mode support
-
-The app is completely free to download — students just need a login from their institution!`,
+    keywords: ['assignment', 'homework', 'study material'],
+    response: `In the teacher app, go to **Assignments** to upload PDFs, documents or links. Students and parents get a notification as soon as it is posted.`,
   },
   {
-    keywords: ['free trial', 'trial', 'demo', 'try', 'test', 'free demo', 'get started'],
-    response: `Absolutely! You can start with EduCrop today — **no credit card required**!
-
-**Option 1:** Create a **Free Starter account** instantly at org.educrop.com
-
-**Option 2:** Book a **live demo** call with our onboarding team — takes about 30 minutes, completely free.
-
-**Option 3:** Watch the **Tutorials** page to learn at your own pace.
-
-Ready to get started? Click **Login** in the top navigation!`,
+    keywords: ['marks', 'grade', 'result', 'report card', 'exam'],
+    response: `Teachers enter marks under **Results & Examinations**; EduCrop works out grades and creates digital report cards. Parents can view and download them from **Academic Profile → Results**.`,
   },
   {
-    keywords: ['security', 'secure', 'data', 'privacy', 'gdpr', 'safe', 'protect'],
-    response: `Data security is our **top priority** at EduCrop
-
-- **256-bit SSL encryption** on all data transmissions
-- **GDPR compliant** — full data rights for all users
-- **Role-based access control** — granular permissions
-- **Regular automated backups** (daily + real-time)
-- Data hosted on **ISO 27001 certified** cloud infrastructure
-- **Privacy-first** — we never sell your data
-
-Read our full Privacy Policy for complete details.`,
+    keywords: ['announcement', 'notice', 'circular'],
+    response: `Teachers and admins can send updates from **Announcements**. They reach students' and parents' apps instantly.`,
   },
   {
-    keywords: ['integration', 'integrate', 'api', 'connect', 'third-party', 'zoom', 'google', 'microsoft'],
-    response: `EduCrop offers seamless **integrations** with popular tools!
-
-**Video Conferencing:** Zoom, Google Meet, Microsoft Teams
-**Productivity:** Google Workspace, Microsoft 365
-**Storage:** Google Drive, OneDrive
-**Payment Gateways:** Razorpay, Stripe, PayPal
-**Developer API:** RESTful API with comprehensive documentation & webhooks
-
-Watch the Tutorials page for step-by-step video guides!`,
+    keywords: ['module', 'feature', 'features', 'ams', 'rms', 'tms', 'vms', 'what does it do'],
+    response: `EduCrop has four modules in one app:
+- **AMS (Academics):** attendance, homework, exams and report cards
+- **RMS (Fees):** fee receipts, dues and salary slips
+- **TMS (Transport):** live bus tracking, routes and alerts
+- **VMS (Visitors):** digital gate passes and visitor logs`,
   },
   {
-    keywords: ['login', 'sign in', 'sign up', 'register', 'account', 'portal'],
-    response: `Getting into EduCrop is easy!
-
-**For New Users:**
-1. Click the **Login** button in the top right corner
-2. You'll be redirected to **org.educrop.com**
-3. Click "Get Started Free" to create your account
-
-**For Existing Users:**
-- Visit org.educrop.com and enter your credentials
-- Or use **Google Sign-In** for one-click access
-
-**Forgot password?** Use the "Forgot Password" link — you'll get a reset email within minutes.
-
-Need help? Email us at Educropblr@gmail.com`,
+    keywords: ['demo', 'trial', 'try', 'get started', 'book'],
+    response: `You can book a **free demo** from the Contact page, or message us on WhatsApp at **${CONTACT.phone}**. We'll show EduCrop with your school's needs in mind.`,
   },
   {
-    keywords: ['certificate', 'certification', 'badge', 'achievement', 'completion'],
-    response: `EduCrop has a comprehensive **certification system**!
-
-- **Course completion certificates** — auto-generated, printable PDF
-- **Achievement badges** — gamified learning milestones
-- **Skill endorsements** — verified by instructors
-- **LinkedIn integration** — share certificates directly to your profile
-- **Transcript exports** — official records for admissions or employers
-
-All certificates include a **unique verification QR code** to prevent fraud!`,
+    keywords: ['go live', 'implementation', 'onboard', 'setup', 'set up', 'how long', 'training', 'train'],
+    response: `Most schools go live in about **7 days**. Our team moves your existing data, sets up classes and fees, and trains your staff.`,
   },
   {
-    keywords: ['language', 'hindi', 'kannada', 'tamil', 'regional', 'multilingual'],
-    response: `EduCrop supports **multilingual education**!
-
-Currently supported languages:
-- Hindi, Kannada, Tamil, Telugu, Marathi
-- English
-
-More languages are being added every quarter. The platform auto-detects preferred language from browser settings!`,
+    keywords: ['excel', 'import', 'migrate', 'existing data'],
+    response: `Yes. Our team can bring in your existing student records from Excel or your old system during setup, so you don't have to type them again.`,
+  },
+  {
+    keywords: ['gate pass', 'visitor', 'security', 'gate'],
+    response: `With **VMS**, the security desk checks visitors in digitally and issues gate passes. Every entry and exit is logged, replacing paper registers.`,
+  },
+  {
+    keywords: ['bus', 'transport', 'tracking', 'route', 'driver'],
+    response: `With **TMS**, parents can see live school bus details and get alerts for arrivals and delays, while the school plans routes and manages drivers.`,
+  },
+  {
+    keywords: ['secure', 'safe', 'privacy', 'data'],
+    response: `School data is encrypted, stored on trusted cloud servers and handled strictly under the school's agreement with us. Your school stays the owner of its data.`,
+  },
+  {
+    keywords: ['tutorial', 'video', 'guide', 'how to use', 'docs', 'documentation'],
+    response: `You can watch short step-by-step videos on our **Tutorials** page, with learning paths for parents, teachers and school admins.`,
+  },
+  {
+    keywords: ['iphone', 'ios', 'android', 'mobile app', 'app store', 'play store'],
+    response: `EduCrop works on Android, iPhone and computers. Android users can get it from Google Play; on iPhone, open the app in Safari and tap **Share → Add to Home Screen**.`,
+  },
+  {
+    keywords: ['contact', 'support', 'help', 'call', 'email', 'whatsapp', 'phone', 'talk'],
+    response: `You can reach the EduCrop team on WhatsApp or phone at **${CONTACT.phone}**, or email **${CONTACT.email}**. You can also use the form on our Contact page.`,
+  },
+  {
+    keywords: ['what is educrop', 'about educrop', 'educrop?', 'tell me about', 'who are you', 'what is this'],
+    response: `**EduCrop** is an all-in-one school management app by Dev Creations & Solutions, Bengaluru. It connects principals, office staff, teachers and parents for academics, fees, transport and visitor safety.`,
   },
 ];
 
-// Fallback responses (rotated randomly so it doesn't feel robotic)
-const FALLBACKS = [
-  `Hmm, I'm not sure about that specific topic yet! But I can help you with:
-- EduCrop features & overview
-- Pricing & plans
-- Student & teacher benefits
-- Contact & support
+const FALLBACK = `I'm having trouble reaching my full answers right now. You can ask me about **pricing, modules, the parent app or booking a demo**, or contact the EduCrop team on WhatsApp at **${CONTACT.phone}**.`;
 
-Try one of the quick suggestions below, or visit our Contact page to talk to a human expert!`,
-
-  `That's a great question, but it's a bit outside my current knowledge! For detailed assistance:
-1. Visit the Tutorials page for step-by-step video guides
-2. Email us at Educropblr@gmail.com
-3. Call us at +91 73378 40612
-
-Meanwhile, feel free to ask me about EduCrop's features, pricing, or getting started!`,
-
-  `I don't have information on that yet — but our team definitely does!
-
-Reach out via the Contact page or try asking me about:
-- Product features
-- Pricing plans
-- Getting started with EduCrop`,
-];
-
-// ───────────────────────────────────────────────
-//  Smart response engine — keyword matching
-// ───────────────────────────────────────────────
 export function getResponse(userMessage) {
   const msg = userMessage.toLowerCase().trim();
 
-  // Greeting detection
-  if (/^(hi|hello|hey|howdy|greetings|hola|sup|yo)\b/.test(msg)) {
-    return `Hey there! Great to see you! I'm **EduBot**, EduCrop's AI assistant.
-
-How can I help you today? You can ask me about:
-- What EduCrop is
-- Pricing & plans
-- Platform features
-- Contacting support
-
-Or just pick a quick reply below!`;
+  if (/^(hi|hello|hey|hii+|good (morning|afternoon|evening)|namaste)\b/.test(msg)) {
+    return `Hello! 😊 How can I help you today? You can ask me about **pricing, modules, the parent app or booking a demo**.`;
+  }
+  if (/\b(thanks?|thank you|thx|ty)\b/.test(msg)) {
+    return `You're welcome! Is there anything else I can help you with?`;
+  }
+  if (/\b(bye|goodbye|see you)\b/.test(msg)) {
+    return `Goodbye! Feel free to come back any time you have a question about EduCrop.`;
   }
 
-  // Thanks detection
-  if (/\b(thanks?|thank you|thx|ty|cheers|appreciate)\b/.test(msg)) {
-    return `You're very welcome! I'm always here if you have more questions. Is there anything else I can help you with about EduCrop?`;
-  }
-
-  // Bye detection
-  if (/\b(bye|goodbye|see you|cya|later|farewell)\b/.test(msg)) {
-    return `Goodbye! It was a pleasure chatting with you. Come back anytime — EduBot is always here! Have a wonderful day!`;
-  }
-
-  // Search knowledge base
   for (const entry of KB) {
-    for (const keyword of entry.keywords) {
-      if (msg.includes(keyword)) {
-        return entry.response;
-      }
+    if (entry.keywords.some((k) => msg.includes(k))) {
+      return entry.response;
     }
   }
-
-  // Random fallback
-  return FALLBACKS[Math.floor(Math.random() * FALLBACKS.length)];
+  return FALLBACK;
 }
+
+export const FALLBACK_SUGGESTIONS = [
+  'How much does EduCrop cost?',
+  'What modules does EduCrop have?',
+  'How do I book a free demo?',
+];
