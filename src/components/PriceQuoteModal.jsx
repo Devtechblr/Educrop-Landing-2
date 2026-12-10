@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { X, Calculator, BookOpen, Receipt, Bus, ShieldCheck, Check, MessageCircle, ArrowRight, Sparkles } from 'lucide-react';
@@ -74,6 +74,11 @@ const PriceQuoteModal = ({ open, onClose }) => {
   const [years, setYears] = useState(1);
   const [planN, setPlanN] = useState(1);
   const [api, setApi] = useState({ status: 'idle', key: '', data: null });
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   const count = parseInt(students, 10) || 0;
   const valid = count > 0 && selected.length > 0;
@@ -81,7 +86,7 @@ const PriceQuoteModal = ({ open, onClose }) => {
 
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const onKey = (e) => { if (e.key === 'Escape') onCloseRef.current?.(); };
     window.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -89,7 +94,7 @@ const PriceQuoteModal = ({ open, onClose }) => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
     };
-  }, [open, onClose]);
+  }, [open]);
 
   // Fetch the live price (debounced while the visitor types)
   useEffect(() => {
@@ -185,10 +190,17 @@ const PriceQuoteModal = ({ open, onClose }) => {
   };
 
   const sendForm = () => {
-    navigate('/contact', {
-      state: { studentCount: String(count), message: `Price quote request\n${summary}` },
-    });
+    const prefillState = {
+      quoteId: Date.now(),
+      studentCount: count > 0 ? String(count) : '',
+      message: valid
+        ? `Price quote request\n${summary}`
+        : selected.length > 0
+          ? `Price quote request\nModules: ${moduleList}\nContract: ${term.label}`
+          : '',
+    };
     onClose();
+    navigate('/contact', { state: prefillState });
   };
 
   return createPortal(
@@ -397,7 +409,7 @@ const PriceQuoteModal = ({ open, onClose }) => {
           <button type="button" className="pq-btn pq-btn--wa" disabled={!valid} onClick={sendWhatsApp}>
             <MessageCircle size={17} /> Confirm on WhatsApp
           </button>
-          <button type="button" className="pq-btn pq-btn--ghost" disabled={!valid} onClick={sendForm}>
+          <button type="button" className="pq-btn pq-btn--ghost" onClick={sendForm}>
             Request by form <ArrowRight size={16} />
           </button>
         </div>

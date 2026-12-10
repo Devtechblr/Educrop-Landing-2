@@ -72,7 +72,8 @@ const Contact = () => {
   }, []);
 
   // A price request from the header popup arrives with the student count and modules filled in
-  const prefill = useLocation().state || {};
+  const location = useLocation();
+  const prefill = location.state || {};
   const [formData, setFormData] = useState({
     organizationName: '',
     mailId: '',
@@ -87,7 +88,25 @@ const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [appliedQuoteId, setAppliedQuoteId] = useState(prefill.quoteId || null);
   const resetTimerRef = useRef(null);
+
+  const incomingQuoteId = location.state?.quoteId || null;
+  if (incomingQuoteId && incomingQuoteId !== appliedQuoteId) {
+    setAppliedQuoteId(incomingQuoteId);
+    setIsSubmitted(false);
+    setSubmitError('');
+    setFormData((prev) => ({
+      ...prev,
+      studentCount: location.state.studentCount ?? prev.studentCount,
+      message: location.state.message ?? prev.message,
+    }));
+  }
+
+  useEffect(() => {
+    if (!incomingQuoteId) return;
+    document.querySelector('.contact-card-right')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [incomingQuoteId]);
 
   useEffect(() => {
     return () => {
