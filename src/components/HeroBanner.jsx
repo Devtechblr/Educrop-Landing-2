@@ -61,7 +61,7 @@ const HeroBanner = ({ onExplore }) => {
             <h1 className="ec-hero-title">
               <span className="ec-hero-title-lead">Run your school</span>
               <span className="ec-hero-title-accent">
-                the <span className="ec-hero-grad">smart way.</span>
+                in <span className="ec-hero-grad">smart way.</span>
               </span>
             </h1>
 

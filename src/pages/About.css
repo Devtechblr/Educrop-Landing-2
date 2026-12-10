@@ -1605,10 +1605,7 @@
   }
 
   .who-we-are-image-wrapper {
-    width: 100%;
-    height: min(70vh, 560px);
-    min-height: 460px;
-    margin-top: 0.5rem;
+    display: none;
   }
 
   .who-we-are-main-img {
@@ -2209,6 +2206,10 @@
 
   .who-we-are-container {
     padding: 1rem 2rem;
+  }
+
+  .who-we-are-image-wrapper {
+    display: none;
   }
 }
 

@@ -129,6 +129,20 @@ const row4 = [
   { name: 'Nodemailer', icon: Icons.nodemailer }
 ];
 
+// Responsive mobile pill lanes (all 26 technologies grouped into 3 counter-flowing lanes)
+const mobileLane1 = [...row1, row2[0], row2[1], row2[2]];
+const mobileLane2 = [row2[3], row2[4], row2[5], row2[6], row3[0], row3[1], row3[2], row3[3], row3[4]];
+const mobileLane3 = [row3[5], ...row4];
+
+const MarqueePill = ({ item, ariaHidden = false }) => (
+  <div className="tech-pill-card" aria-hidden={ariaHidden || undefined}>
+    <span className="tech-pill-icon" aria-hidden="true">
+      {item.icon}
+    </span>
+    <span className="tech-pill-name">{item.name}</span>
+  </div>
+);
+
 const TechStackSection = () => {
   return (
     <section className="tech-stack-section">
@@ -137,7 +151,7 @@ const TechStackSection = () => {
       <div className="tech-stack-ambient-glow" aria-hidden="true" />
 
       <div className="tech-stack-container">
-        
+
         {/* Header - Enterprise Typographic Framing */}
         <div className="tech-header-wrap">
           <div className="tech-header-aligned">
@@ -154,7 +168,7 @@ const TechStackSection = () => {
 
         {/* Static Diamond Grid Mesh (Exact 4 Rows - Pure Logos Only) */}
         <div className="tech-diamond-mesh">
-          
+
           {/* Row 1: 6 Diamonds */}
           <div className="tech-diamond-row tech-row-1">
             {row1.map((item, idx) => (
@@ -215,6 +229,26 @@ const TechStackSection = () => {
             ))}
           </div>
 
+        </div>
+
+        {/* Mobile & Tablet Seamless Auto-Scrolling Pill Marquee (<= 768px only) */}
+        <div className="tech-mobile-marquee" aria-label="Technologies powering EduCrop">
+          {[
+            { items: mobileLane1, dir: 'fwd', key: 'lane1' },
+            { items: mobileLane2, dir: 'rev', key: 'lane2' },
+            { items: mobileLane3, dir: 'fwd-slow', key: 'lane3' },
+          ].map((lane) => (
+            <div key={lane.key} className="tech-marquee-viewport">
+              <div className={`tech-marquee-track tech-marquee-track--${lane.dir}`}>
+                {lane.items.map((item, idx) => (
+                  <MarqueePill key={`${lane.key}-a-${idx}`} item={item} />
+                ))}
+                {lane.items.map((item, idx) => (
+                  <MarqueePill key={`${lane.key}-b-${idx}`} item={item} ariaHidden />
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>
