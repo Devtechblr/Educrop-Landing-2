@@ -9,7 +9,7 @@ const MODULE_ITEMS = [
     description: 'Manage academics, attendance, timetables, and student records in one place.',
     subtitle: 'AMS · VOLUMES 01 – 04',
     targetBook: 0,
-    link: '#campus-guide',
+    link: null,
     alt: 'Academic Management System'
   },
   {
@@ -19,7 +19,7 @@ const MODULE_ITEMS = [
     description: 'Track fees, issue receipts, and keep every school payment organized.',
     subtitle: 'RMS · VOLUMES 05 – 07',
     targetBook: 4,
-    link: '#campus-guide',
+    link: null,
     alt: 'Receipt Management System'
   },
   {
@@ -29,7 +29,7 @@ const MODULE_ITEMS = [
     description: 'Register visitors, manage check-ins, and help keep campus entry secure.',
     subtitle: 'VMS · VOLUMES 08 – 10',
     targetBook: 7,
-    link: '#campus-guide',
+    link: null,
     alt: 'Visitor Management System'
   },
   {
@@ -39,7 +39,7 @@ const MODULE_ITEMS = [
     description: 'Manage routes and track school transport to keep families informed.',
     subtitle: 'TMS · VOLUMES 11 – 12',
     targetBook: 10,
-    link: '#campus-guide',
+    link: null,
     alt: 'Transport Management System'
   }
 ];
@@ -53,6 +53,7 @@ const ExpandingFlexCards = () => {
         expandRatio={0.58}
         showLabels={false}
         trigger="hover"
+        clickToActivate="mobile"
         height={490}
         gap={14}
         radius={22}

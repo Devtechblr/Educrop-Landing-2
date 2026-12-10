@@ -63,22 +63,22 @@ const LandingFooter = () => {
           <ul className="footer-nav-list">
             <li>
               <a href="/product#vms" onClick={(e) => { e.preventDefault(); handleNav('/product', 'vms'); }}>
-                <span className="badge-tag">VMS</span> Visitor Management
+                Visitor Management
               </a>
             </li>
             <li>
               <a href="/product#rms" onClick={(e) => { e.preventDefault(); handleNav('/product', 'rms'); }}>
-                <span className="badge-tag">RMS</span> Receipt Management
+                Receipt Management
               </a>
             </li>
             <li>
               <a href="/product#ams" onClick={(e) => { e.preventDefault(); handleNav('/product', 'ams'); }}>
-                <span className="badge-tag">AMS</span> Academic Management
+                Academic Management
               </a>
             </li>
             <li>
               <a href="/product#tms" onClick={(e) => { e.preventDefault(); handleNav('/product', 'tms'); }}>
-                <span className="badge-tag">TMS</span> Transport Management
+                Transport Management
               </a>
             </li>
           </ul>
@@ -98,7 +98,7 @@ const LandingFooter = () => {
               <a href="/product" onClick={(e) => { e.preventDefault(); handleNav('/product'); }}>Products & Features</a>
             </li>
             <li>
-              <a href="/docs" onClick={(e) => { e.preventDefault(); handleNav('/docs'); }}>Documentation</a>
+              <a href="/tutorials" onClick={(e) => { e.preventDefault(); handleNav('/tutorials'); }}>Tutorials</a>
             </li>
             <li>
               <a href="/contact" onClick={(e) => { e.preventDefault(); handleNav('/contact'); }}>Contact Us</a>

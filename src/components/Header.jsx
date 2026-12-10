@@ -1,11 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Menu, X, Calculator } from 'lucide-react';
+import {
+  Calculator,
+  Home,
+  LayoutGrid,
+  Info,
+  PlayCircle,
+  MessageSquare,
+  ChevronRight,
+  Phone,
+  MessageCircle,
+  Mail,
+} from 'lucide-react';
 import PriceQuoteModal from './PriceQuoteModal';
 import educropLogoMark from '../assets/images/educrop-logo-mark.png';
 import iconGmail from '../assets/images/icon-gmail.png';
 import iconPhone from '../assets/images/icon-phone.png';
-import iconWhatsapp from '../assets/images/icon-whatsapp.png';
 import ShinyButton from '@/components/ui/shiny-button';
 import './Header.css';
 
@@ -19,11 +29,11 @@ const Header = ({ floating = true }) => {
   const isActive = (path) => location.pathname === path;
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Modules', path: '/product' },
-    { name: 'About', path: '/about' },
-    { name: 'Docs', path: '/docs' },
-    { name: 'Contact', path: '/contact' }
+    { name: 'Home', path: '/', icon: Home },
+    { name: 'Modules', path: '/product', icon: LayoutGrid },
+    { name: 'About', path: '/about', icon: Info },
+    { name: 'Tutorials', path: '/tutorials', icon: PlayCircle },
+    { name: 'Contact', path: '/contact', icon: MessageSquare }
   ];
 
   const handleNavClick = (e, path) => {
@@ -50,19 +60,16 @@ const Header = ({ floating = true }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [floating]);
 
-  // Lock ALL scroll when drawer is open
+  // Close mobile popover on Escape key (without mutating root overflow to avoid layout flicker)
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
+    if (!mobileMenuOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
     };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
   return (
@@ -116,13 +123,25 @@ const Header = ({ floating = true }) => {
             cornerRadius={9999}
           />
           <button type="button" className="btn-get-price" onClick={() => setPriceOpen(true)}>
-            <Calculator size={15} aria-hidden="true" />
-            Get price
+            <span className="btn-get-price-icon" aria-hidden="true">
+              <Calculator size={14} strokeWidth={2.2} />
+            </span>
+            <span className="btn-get-price-label">Get price</span>
           </button>
         </div>
 
-        <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(true)} aria-label="Open navigation menu">
-          <Menu size={22} />
+        <button
+          type="button"
+          className={`mobile-menu-btn ${mobileMenuOpen ? 'is-open' : ''}`}
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+        >
+          <span className="hamburger-lines" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
         </button>
       </header>
 
@@ -132,36 +151,34 @@ const Header = ({ floating = true }) => {
         onClick={() => setMobileMenuOpen(false)}
       />
 
-      {/* ── Slide-in Drawer — outside header so position:fixed works ── */}
-      <div className={`mobile-drawer ${mobileMenuOpen ? 'open' : ''}`}>
-
-        <div className="drawer-header">
-          <div className="drawer-logo" onClick={() => { navigate('/'); setMobileMenuOpen(false); }}>
-            <div className="floating-brand-group">
-              <img src={educropLogoMark} alt="EduCrop" className="landing-logo-mark" />
-              <span className="landing-logo-text">
-                <span className="brand-edu">edu</span>
-                <span className="brand-crop">crop</span>
-              </span>
-            </div>
-          </div>
-          <button className="drawer-close-btn" onClick={() => setMobileMenuOpen(false)}>
-            <X size={22} />
-          </button>
-        </div>
-
-        <nav className="drawer-nav">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.path}
-              className={`drawer-nav-link ${isActive(link.path) ? 'active' : ''} ${link.highlight ? 'drawer-nav-link--highlight' : ''}`}
-              onClick={(e) => handleNavClick(e, link.path)}
-            >
-              {link.name}
-              {isActive(link.path) && <span className="drawer-active-dot" />}
-            </a>
-          ))}
+      {/* ── Floating Dropdown Sheet (Aligned 1:1 with Navbar Pill) ── */}
+      <div
+        className={`mobile-drawer ${mobileMenuOpen ? 'open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+      >
+        <nav className="drawer-nav" aria-label="Main navigation">
+          {navLinks.map((link) => {
+            const Icon = link.icon;
+            const active = isActive(link.path);
+            return (
+              <a
+                key={link.name}
+                href={link.path}
+                className={`drawer-nav-link ${active ? 'active' : ''} ${link.highlight ? 'drawer-nav-link--highlight' : ''}`}
+                onClick={(e) => handleNavClick(e, link.path)}
+              >
+                <span className="drawer-nav-left">
+                  <span className="drawer-nav-icon-wrap" aria-hidden="true">
+                    <Icon size={16} strokeWidth={2} className="drawer-nav-icon" />
+                  </span>
+                  <span className="drawer-nav-text">{link.name}</span>
+                </span>
+                <ChevronRight size={15} className="drawer-nav-chevron" aria-hidden="true" />
+              </a>
+            );
+          })}
         </nav>
 
         <div className="drawer-login-wrap">
@@ -179,27 +196,32 @@ const Header = ({ floating = true }) => {
             className="drawer-get-price"
             onClick={() => { setMobileMenuOpen(false); setPriceOpen(true); }}
           >
-            <Calculator size={16} aria-hidden="true" />
-            Get price
+            <span className="btn-get-price-icon" aria-hidden="true">
+              <Calculator size={14} strokeWidth={2.2} />
+            </span>
+            <span>Get price</span>
           </button>
         </div>
 
         <div className="drawer-contact">
-          <p className="drawer-contact-label">CONTACT</p>
-          <a href="mailto:contact@educrop.com" className="drawer-contact-item">
-            <img src={iconGmail} alt="Email" className="header-contact-img" /> contact@educrop.com
+          <a href="tel:+917337840612" className="drawer-quick-chip">
+            <Phone size={13} strokeWidth={2.1} aria-hidden="true" />
+            <span>Call us</span>
           </a>
-          <a href="mailto:info@devcreationsblr.com" className="drawer-contact-item">
-            <img src={iconGmail} alt="Email" className="header-contact-img" /> info@devcreationsblr.com
+          <a
+            href="https://wa.me/917337840612"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="drawer-quick-chip"
+          >
+            <MessageCircle size={13} strokeWidth={2.1} aria-hidden="true" />
+            <span>WhatsApp</span>
           </a>
-          <a href="tel:+917337840612" className="drawer-contact-item">
-            <img src={iconPhone} alt="Phone" className="header-contact-img" /> +91 73378 40612
-          </a>
-          <a href="https://wa.me/917337840612" target="_blank" rel="noopener noreferrer" className="drawer-contact-item">
-            <img src={iconWhatsapp} alt="WhatsApp" className="header-contact-img" /> WhatsApp Support
+          <a href="mailto:contact@educrop.com" className="drawer-quick-chip">
+            <Mail size={13} strokeWidth={2.1} aria-hidden="true" />
+            <span>Email</span>
           </a>
         </div>
-
       </div>
 
       <PriceQuoteModal open={priceOpen} onClose={() => setPriceOpen(false)} />

@@ -1988,8 +1988,8 @@
 @media (max-width: 1100px) {
   .product-finder-new {
     height: auto;
-    min-height: 680px;
-    padding: 130px 4% 60px;
+    min-height: 640px;
+    padding: 100px 4% 56px;
   }
 
   .product-finder-container {
@@ -2015,14 +2015,14 @@
     height: auto;
     min-height: auto;
     max-height: none;
-    padding: 128px 20px 64px !important;
+    padding: 92px 18px 52px !important;
   }
 
   .product-finder-container {
     height: auto;
     min-height: auto;
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .product-finder-copy {
@@ -2031,11 +2031,11 @@
 
   .product-finder-eyebrow {
     margin-top: 0;
-  margin-bottom: 24px;
+    margin-bottom: 12px;
   }
 
   .product-finder-copy h1 {
-    margin-bottom: 18px;
+    margin-bottom: 12px;
     font-size: 30px;
   }
 

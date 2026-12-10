@@ -164,11 +164,23 @@
   letter-spacing: -0.012em;
 }
 
+/* Search Bar + Language Dropdown Controls Row */
+.tut-controls-row {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 60;
+}
+
 /* Minimalist Spotlight Search Bar */
 .tut-search-bar {
   position: relative;
-  width: 100%;
-  max-width: 620px;
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   background: rgba(255, 255, 255, 0.95);
@@ -181,7 +193,53 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  margin: 0 auto;
+  margin: 0;
+}
+
+/* Language Selector Trigger & Menu */
+.tut-lang-dropdown-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.tut-lang-trigger {
+  height: 100%;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow:
+    0 8px 24px -6px rgba(15, 23, 42, 0.05),
+    0 1px 3px rgba(15, 23, 42, 0.02);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tut-lang-trigger:hover,
+.tut-lang-trigger.open {
+  border-color: #0061ec;
+  background: #ffffff;
+  box-shadow:
+    0 10px 24px -6px rgba(0, 97, 236, 0.14),
+    0 0 0 2px rgba(0, 97, 236, 0.1);
+}
+
+.tut-lang-icon {
+  color: #0061ec;
+  flex-shrink: 0;
 }
 
 .tut-search-bar:focus-within {
@@ -310,6 +368,12 @@
   z-index: 9999;
   animation: tutDropdownFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
+}
+
+.tut-subtopic-dropdown.tut-lang-menu {
+  left: auto;
+  right: 0;
+  min-width: 190px;
 }
 
 @keyframes tutDropdownFadeIn {
@@ -1690,6 +1754,30 @@
 }
 
 @media (max-width: 480px) {
+  .tut-controls-row {
+    gap: 7px;
+  }
+  .tut-search-bar {
+    padding: 8px 12px;
+  }
+  .tut-search-icon {
+    margin-right: 7px;
+    width: 16px;
+    height: 16px;
+  }
+  .tut-search-bar input {
+    font-size: 13.5px;
+  }
+  .tut-lang-trigger {
+    min-height: 40px;
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 12.5px;
+  }
+  .tut-lang-icon {
+    width: 14px;
+    height: 14px;
+  }
   .tut-cards-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px 12px;

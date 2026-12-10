@@ -81,6 +81,10 @@
   overflow: visible;
 }
 
+.network-svg-mobile {
+  display: none;
+}
+
 /* ── Animated Dashed Conveyor Belt Streams ── */
 .track-dash-flow-left {
   animation: conveyorFlowLeft 1.25s linear infinite;
@@ -94,6 +98,7 @@
   0% {
     stroke-dashoffset: 30;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -103,6 +108,7 @@
   0% {
     stroke-dashoffset: 0;
   }
+
   100% {
     stroke-dashoffset: -30;
   }
@@ -131,10 +137,12 @@
     opacity: 0.35;
     transform: scale(0.97);
   }
+
   50% {
     opacity: 0.95;
     transform: scale(1.025);
   }
+
   100% {
     opacity: 0.35;
     transform: scale(0.97);
@@ -227,6 +235,7 @@
   .network-eyebrow-text {
     font-size: 32px;
   }
+
   .network-title-text {
     font-size: 19px;
   }
@@ -236,47 +245,40 @@
   .network-ecosystem-section {
     padding: 50px 0 50px 0;
   }
+
   .network-eyebrow-text {
     font-size: 26px;
   }
+
   .network-title-text {
     font-size: 18px;
   }
 }
 
-.network-swipe-hint {
-  display: none;
-}
-
-/* Tablets & phones: keep the diagram readable — show it larger and let it scroll sideways */
-@media (max-width: 1024px) {
+/* Tablets & phones: switch to vertical top-to-bottom pipeline for sharp legibility */
+@media (max-width: 1023px) {
   .network-canvas-container {
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    margin: 0 -20px;
-    width: calc(100% + 40px);
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
   }
 
-  .network-canvas-container::-webkit-scrollbar {
+  .network-canvas-container::before {
+    width: 100%;
+    height: 320px;
+  }
+
+  .network-svg-desktop {
     display: none;
   }
 
-  .network-svg-canvas {
-    width: 1180px;
-    max-width: none;
-  }
-
-  .network-swipe-hint {
+  .network-svg-mobile {
     display: block;
-    text-align: center;
-    margin: 0 0 4px;
-    font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #0061ec;
-    opacity: 0.8;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 0 auto;
+    overflow: hidden;
   }
 }
 
@@ -284,13 +286,14 @@
   .network-eyebrow-text {
     font-size: 22px;
   }
+
   .network-title-text {
     font-size: 16px;
   }
 }
 
 @media (max-width: 640px) {
-  .network-svg-canvas {
-    width: 860px;
+  .network-ecosystem-wrapper {
+    padding: 0 10px;
   }
 }

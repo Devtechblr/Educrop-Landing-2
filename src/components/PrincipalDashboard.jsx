@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight, Users, UserCheck, Wallet, ShieldCheck, Bus, CheckCircle2, AlertCircle,
-  LayoutDashboard, CalendarDays, FileBarChart, Bell,
+  LayoutDashboard, CalendarDays, FileBarChart, Bell, ChevronDown,
 } from 'lucide-react';
 import './ManagementSections.css';
 
@@ -42,6 +42,11 @@ const BUSES = [
 
 const PrincipalDashboard = () => {
   const navigate = useNavigate();
+  const [openBenefit, setOpenBenefit] = useState(0);
+
+  const toggleBenefit = (index) => {
+    setOpenBenefit((prev) => (prev === index ? null : index));
+  };
 
   return (
     <section className="ms-section ms-principal" id="for-principals" aria-labelledby="ms-principal-title">
@@ -58,15 +63,36 @@ const PrincipalDashboard = () => {
           </p>
 
           <ul className="ms-benefits">
-            {BENEFITS.map((b) => (
-              <li key={b.title}>
-                <CheckCircle2 size={20} aria-hidden="true" />
-                <span>
-                  <strong>{b.title}</strong>
-                  {b.text}
-                </span>
-              </li>
-            ))}
+            {BENEFITS.map((b, index) => {
+              const isOpen = openBenefit === index;
+              return (
+                <li key={b.title} className={isOpen ? 'is-open' : ''}>
+                  <button
+                    type="button"
+                    className="ms-benefit-trigger"
+                    onClick={() => toggleBenefit(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={`ms-benefit-body-${index}`}
+                  >
+                    <CheckCircle2 size={20} className="ms-benefit-check" aria-hidden="true" />
+                    <span className="ms-benefit-content">
+                      <strong>{b.title}</strong>
+                    </span>
+                    <span className="ms-benefit-chevron" aria-hidden="true">
+                      <ChevronDown size={15} />
+                    </span>
+                  </button>
+                  <div
+                    id={`ms-benefit-body-${index}`}
+                    className="ms-benefit-body"
+                  >
+                    <div className="ms-benefit-body-inner">
+                      <p className="ms-benefit-text">{b.text}</p>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
 
           <button type="button" className="ms-btn ms-btn--primary" onClick={() => navigate('/contact')}>

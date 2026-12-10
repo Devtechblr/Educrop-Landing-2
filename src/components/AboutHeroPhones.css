@@ -339,9 +339,14 @@
 
 @media (max-width: 800px) {
   .ahp-stage {
-    --ahp-phone-w: clamp(200px, 36vw, 240px);
-    min-height: 540px;
-    max-width: 520px;
+    --ahp-phone-w: clamp(165px, 28vw, 210px);
+    min-height: auto;
+    max-width: 500px;
+    padding: 4px 0 2px;
+  }
+
+  .ahp-dots {
+    margin-top: 14px;
   }
 
   .ahp-card--chart { right: 2%; }
@@ -350,35 +355,107 @@
 
 @media (max-width: 540px) {
   .ahp-stage {
-    --ahp-phone-w: min(54vw, 210px);
-    min-height: 480px;
+    --ahp-phone-w: clamp(128px, 37vw, 162px);
+    min-height: auto;
+    padding: 2px 0;
+  }
+
+  .ahp-phone-rim {
+    padding: 6px;
+  }
+
+  .ahp-statusbar {
+    height: 22px;
+    padding: 0 10px 0 12px;
+  }
+
+  .ahp-time {
+    font-size: 9.5px;
+  }
+
+  .ahp-island {
+    top: 4px;
+    height: 13px;
+  }
+
+  .ahp-dots {
+    margin-top: 10px;
   }
 
   .ahp-card--chart {
-    width: 132px;
-    padding: 9px 9px 6px;
-    right: 0;
+    width: 114px;
+    padding: 8px 9px 6px;
+    border-radius: 13px;
+    right: 2px;
     top: 30%;
   }
 
-  .ahp-chart-head strong { font-size: 16px; }
-  .ahp-chart { height: 40px; }
+  .ahp-chart-head strong { font-size: 14.5px; }
+  .ahp-chart-icon { width: 17px; height: 17px; }
+  .ahp-card--chart small { font-size: 9px; margin: 2px 0 4px; }
+  .ahp-chart { height: 32px; }
 
   .ahp-card--rating {
-    left: 0;
-    bottom: 18%;
-    padding: 7px 10px;
+    left: 2px;
+    bottom: 16%;
+    padding: 6px 9px;
   }
 
   .ahp-card--rating span { display: none; }
 
   .ahp-card--alert {
-    left: 0;
-    top: 8%;
-    padding: 8px 10px 8px 8px;
+    left: 2px;
+    top: 11%;
+    gap: 7px;
+    padding: 6px 9px 6px 7px;
+    border-radius: 12px;
   }
 
+  .ahp-alert-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
+
+  .ahp-alert-text strong { font-size: 11px; }
   .ahp-alert-text small { display: none; }
+}
+
+@media (max-width: 360px) {
+  .ahp-stage {
+    --ahp-phone-w: 114px;
+    padding: 0;
+  }
+
+  .ahp-dots {
+    margin-top: 8px;
+  }
+
+  .ahp-card--alert {
+    padding: 5px 8px 5px 6px;
+  }
+
+  .ahp-alert-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .ahp-alert-text strong {
+    font-size: 10px;
+  }
+
+  .ahp-card--chart {
+    width: 102px;
+    padding: 6px 8px 5px;
+  }
+
+  .ahp-chart-head strong {
+    font-size: 13px;
+  }
+
+  .ahp-chart {
+    height: 26px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

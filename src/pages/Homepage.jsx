@@ -8,7 +8,6 @@ import HeroBanner from '../components/HeroBanner';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import PrincipalDashboard from '../components/PrincipalDashboard';
 import GoLiveTimeline from '../components/GoLiveTimeline';
-import TrustSecurity from '../components/TrustSecurity';
 import floatingGradcapImg from '../assets/images/floating-gradcap.png';
 import floatingBookImg from '../assets/images/floating-book.png';
 import floatingBackpackImg from '../assets/images/floating-backpack.png';
@@ -52,21 +51,26 @@ const Homepage = () => {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
+    // Trigger Impact animation only when section 2 enters the viewport
+    const el = impactRef.current;
+    if (!el) return;
 
-      // Section 2 (Impact)
-      if (scrollY > 50) {
-        setIsImpactVisible(true);
-      } else {
-        setIsImpactVisible(false);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+          setIsImpactVisible(true);
+        } else if (entry.boundingClientRect.top > window.innerHeight) {
+          setIsImpactVisible(false);
+        }
+      },
+      {
+        threshold: [0, 0.2, 0.4]
       }
-    };
+    );
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    observer.observe(el);
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
     };
   }, []);
 
@@ -159,8 +163,8 @@ const Homepage = () => {
       <HeroBanner onExplore={handleScrollDown} />
 
       {/* Section 2: Zomato-Style Impact & Mission Section */}
-      <section 
-        className={`zomato-impact-section ${isImpactVisible ? 'is-visible' : ''}`} 
+      <section
+        className={`zomato-impact-section ${isImpactVisible ? 'is-visible' : ''}`}
         id="impact"
         ref={impactRef}
       >
@@ -192,7 +196,7 @@ const Homepage = () => {
             strokeLinecap="round"
           />
           <path
-            d="M 1240,-25 C 1370,80 1470,205 1360,420 C 1260,630 1050,730 910,570 C 810,460 920,285 1110,235 C 1290,185 1420,380 1480,550"
+            d="M 1240,10 C 1370,80 1470,205 1360,420 C 1260,630 1050,730 910,570 C 810,460 920,285 1110,235 C 1290,185 1420,380 1480,550"
             stroke="url(#artCurveGrad2)"
             strokeWidth="1.5"
             strokeLinecap="round"
@@ -397,7 +401,7 @@ const Homepage = () => {
       {/* Ecosystem Section (Zomato Eternal 4-App Suite Architecture for EduCrop) */}
       <section className="zomato-ecosystem-section" id="ecosystem" ref={ecosystemRef}>
         <div className="zomato-ecosystem-container">
-          
+
           {/* Header */}
           <div className="zomato-ecosystem-header">
             <h2 className="zomato-ecosystem-title">Four modules. One campus.</h2>
@@ -408,7 +412,7 @@ const Homepage = () => {
 
           {/* 4-Card Symmetrical Grid */}
           <div className={`zomato-ecosystem-grid ${isEcosystemVisible ? 'is-visible' : ''}`}>
-            
+
             {/* VMS Card */}
             <TiltCard className="ecosystem-card card-vms" onClick={() => navigate('/product?module=vms')}>
               <div className="ecosystem-visual-canvas">
@@ -496,9 +500,6 @@ const Homepage = () => {
       {/* Onboarding: live in 7 days */}
       <GoLiveTimeline />
 
-      {/* Data security & reliability */}
-      <TrustSecurity />
-
       {/* Section 4: Download The App Banner (Zomato Exact Architecture for EduCrop) */}
       <section className="app-download-section" id="download-app" ref={appDownloadRef}>
         <div className="app-download-outer-card">
@@ -531,10 +532,10 @@ const Homepage = () => {
                 >
                   <div className="store-badge-icon">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                      <path d="M3.6 1.8L13.8 12 3.6 22.2C3.2 21.8 3 21.2 3 20.4V3.6C3 2.8 3.2 2.2 3.6 1.8Z" fill="#2196F3"/>
-                      <path d="M17.2 8.6L13.8 12 3.6 1.8C4.1 1.4 4.8 1.4 5.5 1.8L17.2 8.6Z" fill="#4CAF50"/>
-                      <path d="M17.2 15.4L5.5 22.2C4.8 22.6 4.1 22.6 3.6 22.2L13.8 12 17.2 15.4Z" fill="#F44336"/>
-                      <path d="M20.6 10.6L17.2 8.6 13.8 12 17.2 15.4 20.6 13.4C21.7 12.8 21.7 11.2 20.6 10.6Z" fill="#FFEB3B"/>
+                      <path d="M3.6 1.8L13.8 12 3.6 22.2C3.2 21.8 3 21.2 3 20.4V3.6C3 2.8 3.2 2.2 3.6 1.8Z" fill="#2196F3" />
+                      <path d="M17.2 8.6L13.8 12 3.6 1.8C4.1 1.4 4.8 1.4 5.5 1.8L17.2 8.6Z" fill="#4CAF50" />
+                      <path d="M17.2 15.4L5.5 22.2C4.8 22.6 4.1 22.6 3.6 22.2L13.8 12 17.2 15.4Z" fill="#F44336" />
+                      <path d="M20.6 10.6L17.2 8.6 13.8 12 17.2 15.4 20.6 13.4C21.7 12.8 21.7 11.2 20.6 10.6Z" fill="#FFEB3B" />
                     </svg>
                   </div>
                   <div className="store-badge-labels">

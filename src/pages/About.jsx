@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { Shield, Workflow, Plug, Users, Sliders, Leaf, Menu, X, CheckCircle, UserCheck, Code, ArrowRight, Layers, Clock, Bell, BookOpen, Receipt, Bus, ShieldCheck } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Shield, Workflow, Plug, Users, Sliders, Rocket, Globe, Leaf, ChevronDown, Menu, X, CheckCircle, UserCheck, Code, ArrowRight, Layers, Clock } from 'lucide-react';
 import './About.css';
 import educropLogoMark from '../assets/images/educrop-id-transparent.png';
 import devCreationsLogo from '../assets/images/dev-creations-id-transparent.png';
@@ -11,31 +10,7 @@ import AboutHeroPhones from '../components/AboutHeroPhones';
 // three.js is large, so the 3D lanyard loads on demand instead of in the main bundle
 const Lanyard = lazy(() => import('../components/Lanyard'));
 import TechStackSection from '../components/TechStackSection';
-import educropEmblem from '../assets/images/educrop-emblem.png';
-import icon3dAms from '../assets/images/icon-3d-ams.png';
-import icon3dRms from '../assets/images/icon-3d-rms.png';
-import icon3dTms from '../assets/images/icon-3d-tms.png';
-import icon3dVms from '../assets/images/icon-3d-vms.png';
-
-const HERO_STATS = [
-  { value: '7 days', label: 'To go live' },
-  { value: '4-in-1', label: 'Modules, one app' },
-  { value: '99.9%', label: 'Uptime' },
-];
-
-const HERO_MODULES = [
-  { code: 'AMS', name: 'Academics', icon: BookOpen },
-  { code: 'RMS', name: 'Fees', icon: Receipt },
-  { code: 'TMS', name: 'Transport', icon: Bus },
-  { code: 'VMS', name: 'Visitors', icon: ShieldCheck },
-];
-
-const VISION_MODULES = [
-  { label: 'Academics', icon: icon3dAms },
-  { label: 'Fees', icon: icon3dRms },
-  { label: 'Transport', icon: icon3dTms },
-  { label: 'Visitors', icon: icon3dVms },
-];
+import aboutCtaScreen from '../assets/images/phones/app-screen-teacher.png';
 
 const AnimatedNumber = ({ end, duration = 1500, delay = 0, suffix = "" }) => {
   const [count, setCount] = useState(0);
@@ -112,8 +87,27 @@ const AnimatedNumber = ({ end, duration = 1500, delay = 0, suffix = "" }) => {
   );
 };
 
+const VISION_ITEMS = [
+  {
+    title: 'The Autonomous Campus',
+    Icon: Rocket,
+    text: 'We envision a future where administrative tasks are invisible, powered by ethical AI that predicts needs before they become hurdles.',
+  },
+  {
+    title: 'Global Standards',
+    Icon: Globe,
+    text: 'Setting the benchmark for how educational data is stored and shared globally, ensuring student mobility is never hindered by red tape.',
+  },
+  {
+    title: 'Sustainability through Efficiency',
+    Icon: Leaf,
+    text: 'Reducing the physical footprint of institutions by digitizing every legacy paper trail, from visitor logs to academic transcripts.',
+  },
+];
+
 const About = () => {
   const [activeBrand, setActiveBrand] = useState('educrop');
+  const [activeVision, setActiveVision] = useState(0);
 
   useScrollReveal();
 
@@ -133,27 +127,18 @@ const About = () => {
         <div className="hero-container">
           <div className="hero-card reveal-on-scroll">
             <div className="hero-glass-panel">
-              <span className="ah-badge">
-                <span className="ah-badge-dot" aria-hidden="true" />
-                Made in Bengaluru for schools across India
-              </span>
-
               <h1 className="hero-heading stagger-1">
                 <span className="hero-heading-prefix">All-in-One</span> <span className="hero-highlight">Education</span><br />
                 <span className="hero-heading-main">Management Platform</span>
               </h1>
 
               <p className="hero-description stagger-2">
-                EduCrop brings academics, fees, transport and visitor safety into one easy app — so principals, teachers and parents finally work from the same page.
+                Bring academics, fee automation, visitor security, and transport tracking together into one seamless operating system designed to elevate institutional excellence.
               </p>
 
               <div className="hero-button-group stagger-3">
-                <Link to="/contact" className="btn-learn-more">
-                  Book a demo <ArrowRight size={18} />
-                </Link>
                 <button
-                  type="button"
-                  className="ah-btn-ghost"
+                  className="btn-learn-more"
                   onClick={() => {
                     const section = document.querySelector('.who-we-are-section');
                     if (section) {
@@ -161,31 +146,8 @@ const About = () => {
                     }
                   }}
                 >
-                  Who we are
+                  Who we are <ArrowRight size={18} />
                 </button>
-              </div>
-
-              <div className="ah-extras">
-                <dl className="ah-stats">
-                  {HERO_STATS.map((s) => (
-                    <div key={s.label} className="ah-stat">
-                      <dt>{s.label}</dt>
-                      <dd>{s.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <ul className="ah-modules" aria-label="EduCrop modules">
-                  {HERO_MODULES.map((m) => {
-                    const ModIcon = m.icon;
-                    return (
-                      <li key={m.code} className="ah-module">
-                        <ModIcon size={14} aria-hidden="true" />
-                        <span><b>{m.code}</b> {m.name}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
               </div>
             </div>
 
@@ -197,7 +159,7 @@ const About = () => {
       </section>
 
       {/* Who We Are Section */}
-      <section className={`who-we-are-section ${activeBrand === 'dev-creations' ? 'theme-dev-creations' : 'theme-educrop'}`}>
+      <section className={`who-we-are-section ${activeBrand === 'dev-creations' ? 'theme-dev-creations' : 'theme-educrop'}`} style={{ padding: '6.5rem 0 6rem' }}>
         {/* Hardware-accelerated dual gradient background crossfade layers */}
         <div className="who-we-are-bg-layer bg-blue" aria-hidden="true">
           <div className="who-we-are-orb orb-blue-1" />
@@ -211,18 +173,18 @@ const About = () => {
         <div className="who-we-are-container" style={{ gap: '5.5rem', maxWidth: '1360px' }}>
           <div className="who-we-are-text" style={{ maxWidth: '680px' }}>
             {/* Heading: Who We Are */}
-            <h2 className="who-we-are-heading reveal-on-scroll" style={{ marginBottom: '1.5rem' }}>
+            <h2 className="who-we-are-heading reveal-on-scroll" style={{ marginBottom: '2.2rem', lineHeight: 1.25 }}>
               Who <span className="who-we-are-blue">We Are</span>
             </h2>
 
             {/* Description Paragraph 1 */}
             <p className="who-we-are-desc reveal-on-scroll stagger-1" style={{ fontSize: '1.1rem', lineHeight: 1.85, marginBottom: '2rem' }}>
-              <strong className="brand-dev-creations">Dev Creations & Solutions</strong> is a Bengaluru technology company that builds websites, business software and digital brands — simple, reliable products for businesses that want to grow.
+              <strong className="brand-dev-creations">Dev Creations & Solutions</strong> is a technology company that builds websites, business software, and digital brands. We focus on creating simple and effective solutions for modern businesses.
             </p>
 
             {/* Description Paragraph 2 */}
             <p className="who-we-are-desc reveal-on-scroll stagger-2" style={{ fontSize: '1.1rem', lineHeight: 1.85, marginBottom: '2rem' }}>
-              <strong className="brand-educrop">EduCrop</strong> is our flagship product: a complete school management platform that helps schools and colleges run every department digitally, from the classroom to the front gate.
+              We are the proud parent company behind <strong className="brand-educrop">EduCrop</strong>, which is our flagship product. EduCrop is a powerful educational software designed specifically to help schools and colleges manage everything digitally.
             </p>
 
             {/* Single Line Minimalist Stats Row */}
@@ -281,7 +243,7 @@ const About = () => {
 
         <div className="vs-card reveal-on-scroll">
 
-          {/* ───── LEFT COLUMN ───── */}
+          {/* Vision content */}
           <div className="vs-left">
 
             {/* Heading + underline */}
@@ -290,93 +252,54 @@ const About = () => {
 
             {/* Feature cards */}
             <div className="vs-stack">
-
-              <div className="vs-feature reveal-on-scroll stagger-1">
-                <div className="vs-icon-circle">
-                  <Leaf size={20} />
-                </div>
-                <div className="vs-feature-body">
-                  <h3>A paperless campus</h3>
-                  <p>Registers, receipts and visitor logbooks become digital records — searchable in seconds and never lost.</p>
-                </div>
-              </div>
-
-              <div className="vs-feature reveal-on-scroll stagger-2">
-                <div className="vs-icon-circle">
-                  <Bell size={20} />
-                </div>
-                <div className="vs-feature-body">
-                  <h3>Every parent in the loop</h3>
-                  <p>Attendance, fees, bus locations and results reach parents the moment they happen — no missed notes, no phone chains.</p>
-                </div>
-              </div>
-
-              <div className="vs-feature reveal-on-scroll stagger-3">
-                <div className="vs-icon-circle">
-                  <Clock size={20} />
-                </div>
-                <div className="vs-feature-body">
-                  <h3>More time for teaching</h3>
-                  <p>When routine admin runs itself, teachers and office staff win back hours every week to spend on students.</p>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* ───── RIGHT COLUMN ───── */}
-          <div className="vs-right vs-right--orbit reveal-on-scroll stagger-2">
-            {/* Connected campus: every module orbiting one EduCrop core */}
-            <div className="vs-orbit-panel" role="img" aria-label="EduCrop connects academics, fees, transport and visitor safety in one platform">
-              <div className="vs-orbit-grid" aria-hidden="true" />
-              <div className="vs-orbit-glow" aria-hidden="true" />
-
-              <div className="vs-chip-row" aria-hidden="true">
-                <div className="vs-chip">
-                  <span className="vs-chip-icon vs-chip-icon--green"><CheckCircle size={15} /></span>
-                  <span><strong>100% paperless</strong><small>From admission to report card</small></span>
-                </div>
-                <div className="vs-chip vs-chip--late">
-                  <span className="vs-chip-icon vs-chip-icon--amber"><Bell size={15} /></span>
-                  <span><strong>Parents notified</strong><small>The moment it happens</small></span>
-                </div>
-              </div>
-
-              <div className="vs-orbit-stage" aria-hidden="true">
-                <div className="vs-ring vs-ring--inner">
-                  <span className="vs-ring-dot" />
-                </div>
-
-                <div className="vs-ring vs-ring--outer">
-                  {VISION_MODULES.map((m, i) => (
-                    <div key={m.label} className="vs-node" style={{ '--angle': `${i * 90 + 45}deg` }}>
-                      <div className="vs-node-inner">
-                        <div className="vs-node-bubble">
-                          <img src={m.icon} alt="" />
-                        </div>
-                        <span className="vs-node-label">{m.label}</span>
+              {VISION_ITEMS.map((item, i) => {
+                const Icon = item.Icon;
+                const isOpen = activeVision === i;
+                return (
+                  <div
+                    key={item.title}
+                    data-open={isOpen ? 'true' : 'false'}
+                    className={`vs-feature reveal-on-scroll stagger-${i + 1}`}
+                  >
+                    <button
+                      type="button"
+                      className="vs-feature-head"
+                      onClick={() => setActiveVision((prev) => (prev === i ? null : i))}
+                      aria-expanded={isOpen}
+                    >
+                      <span className="vs-icon-circle" aria-hidden="true">
+                        <Icon size={20} />
+                      </span>
+                      <span className="vs-feature-title">{item.title}</span>
+                      <ChevronDown size={18} className="vs-chevron" aria-hidden="true" />
+                    </button>
+                    <div className="vs-feature-body">
+                      <div className="vs-feature-collapse">
+                        <p>{item.text}</p>
                       </div>
                     </div>
-                  ))}
-                </div>
-
-                <div className="vs-core">
-                  <span className="vs-core-pulse" />
-                  <span className="vs-core-pulse vs-core-pulse--late" />
-                  <div className="vs-core-badge">
-                    <img src={educropEmblem} alt="" />
                   </div>
-                </div>
-              </div>
-
-              <p className="vs-orbit-caption">One platform. <span>Every corner of your campus.</span></p>
+                );
+              })}
             </div>
           </div>
 
+          {/* Reused mobile screen mockup from the About page CTA */}
+          <div className="vs-right">
+            <div className="vs-phone-wrap">
+              <div className="about-exact-phone-chassis">
+                <div className="about-exact-phone-screen">
+                  <img
+                    src={aboutCtaScreen}
+                    alt="EduCrop Mobile Application"
+                    className="about-phone-screenshot-img"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-
-
       {/* Footer */}
       <LandingFooter />
     </div>

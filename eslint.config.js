@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'chunks']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -27,8 +27,8 @@ export default defineConfig([
     },
   },
   {
-    // Build / tooling files run in Node, not the browser
-    files: ['vite.config.js', 'download-video.js', 'eslint.config.js'],
+    // Build / tooling / serverless files run in Node, not the browser
+    files: ['vite.config.js', 'download-video.js', 'eslint.config.js', 'netlify/functions/**/*.js'],
     languageOptions: {
       globals: globals.node,
     },

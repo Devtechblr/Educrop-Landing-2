@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import educropCenterLogo from '../assets/images/educrop-center-logo.png';
 
@@ -46,15 +46,6 @@ import './NetworkEcosystem.css';
  *   emerge from inside the tube badges as tiny dots (0.14) and expand (0.14 -> 1.18) with rich 3D product renders!
  */
 const NetworkEcosystem = () => {
-  // On narrow screens the diagram scrolls sideways; start it centred on the EduCrop hub
-  const canvasRef = useRef(null);
-  useEffect(() => {
-    const el = canvasRef.current;
-    if (el && el.scrollWidth > el.clientWidth) {
-      el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
-    }
-  }, []);
-
   const navigate = useNavigate();
 
   // Scroll to a system section smoothly
@@ -67,13 +58,26 @@ const NetworkEcosystem = () => {
     }
   };
 
+  const getBadgeInteractionProps = (id, label) => ({
+    role: 'button',
+    tabIndex: 0,
+    'aria-label': `Explore ${label} module`,
+    onClick: () => scrollToSystem(id),
+    onKeyDown: (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        scrollToSystem(id);
+      }
+    },
+  });
+
   // 1729 x 700 Canvas Dimensions
   // Center Card: x = 864.5, y = 350. Card Width: 270 (x: 729.5 to 999.5), Height: 124
 
   // ── 1. Full Conveyor Paths (Rails + Dashed conveyor streams) ──
   // Left 3 Unorganized Inputs
   const fullLeftTop = "M 0 203 L 520 203 C 625 203 665 335 729.5 335";
-  const fullLeftMid = "M 0 350 L 520 350 C 590 350 620 332 650 332 C 690 332 705 350 729.5 350";
+  const fullLeftMid = "M 0 350 L 729.5 350";
   const fullLeftBot = "M 0 497 L 520 497 C 625 497 665 365 729.5 365";
 
   // Right 4 Organized Outputs (AMS, RMS, VMS, TMS)
@@ -108,12 +112,11 @@ const NetworkEcosystem = () => {
           </div>
         </div>
 
-        {/* ── SVG Pipeline Canvas (1729 x 700 viewBox) ── */}
-        <p className="network-swipe-hint" aria-hidden="true">Swipe to explore →</p>
-        <div className="network-canvas-container" ref={canvasRef}>
+        {/* ── SVG Pipeline Canvas (Desktop Horizontal: 1729 x 700, Mobile/Tablet Vertical: 480 x 845) ── */}
+        <div className="network-canvas-container">
           <svg
             viewBox="0 0 1729 700"
-            className="network-svg-canvas"
+            className="network-svg-canvas network-svg-desktop"
             preserveAspectRatio="xMidYMid meet"
           >
             <defs>
@@ -136,19 +139,19 @@ const NetworkEcosystem = () => {
               </filter>
 
               {/* Left Unorganized Track Gradients (Slate/Rose warning tones) */}
-              <linearGradient id="gradTrackLeftTop" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id="gradTrackLeftTop" x1="0" y1="0" x2="730" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#f1f5f9" stopOpacity="0.3" />
                 <stop offset="60%" stopColor="#d5dceb" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#a9b7d0" stopOpacity="0.85" />
               </linearGradient>
 
-              <linearGradient id="gradTrackLeftMid" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id="gradTrackLeftMid" x1="0" y1="0" x2="730" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#f1f5f9" stopOpacity="0.3" />
                 <stop offset="60%" stopColor="#d5dceb" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#a9b7d0" stopOpacity="0.85" />
               </linearGradient>
 
-              <linearGradient id="gradTrackLeftBot" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id="gradTrackLeftBot" x1="0" y1="0" x2="730" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#f1f5f9" stopOpacity="0.3" />
                 <stop offset="60%" stopColor="#d5dceb" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#a9b7d0" stopOpacity="0.85" />
@@ -156,28 +159,28 @@ const NetworkEcosystem = () => {
 
               {/* Right Organized Track Gradients (Clean pastel themes) */}
               {/* AMS (Royal Sky) */}
-              <linearGradient id="gradTrackAms" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id="gradTrackAms" x1="1000" y1="0" x2="1729" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.9" />
                 <stop offset="50%" stopColor="#dbeafe" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#eff6ff" stopOpacity="0.25" />
               </linearGradient>
 
               {/* VMS (Emerald Green) */}
-              <linearGradient id="gradTrackVms" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id="gradTrackVms" x1="1000" y1="0" x2="1729" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#c7d7fe" stopOpacity="0.9" />
                 <stop offset="50%" stopColor="#dbe6ff" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#eef4ff" stopOpacity="0.25" />
               </linearGradient>
 
               {/* RMS (Pastel Peach/Coral) */}
-              <linearGradient id="gradTrackRms" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id="gradTrackRms" x1="1000" y1="0" x2="1729" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.9" />
                 <stop offset="50%" stopColor="#e0f2fe" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#f0f9ff" stopOpacity="0.25" />
               </linearGradient>
 
               {/* TMS (Warm Amber) */}
-              <linearGradient id="gradTrackTms" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id="gradTrackTms" x1="1000" y1="0" x2="1729" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#a5f3fc" stopOpacity="0.9" />
                 <stop offset="50%" stopColor="#cffafe" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#ecfeff" stopOpacity="0.25" />
@@ -629,7 +632,7 @@ const NetworkEcosystem = () => {
               transform="translate(1210, 128)"
               filter="url(#badgeShadow)"
               className="network-track-badge system-badge badge-ams"
-              onClick={() => scrollToSystem('ams')}
+              {...getBadgeInteractionProps('ams', 'AMS')}
             >
               <rect width="144" height="44" rx="22" fill="#eff6ff" stroke="#bfdbfe" strokeWidth="1.5" />
               <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#1e40af" letterSpacing="0.1em">
@@ -642,7 +645,7 @@ const NetworkEcosystem = () => {
               transform="translate(1210, 263)"
               filter="url(#badgeShadow)"
               className="network-track-badge system-badge badge-rms"
-              onClick={() => scrollToSystem('rms')}
+              {...getBadgeInteractionProps('rms', 'RMS')}
             >
               <rect width="144" height="44" rx="22" fill="#f0f9ff" stroke="#bae6fd" strokeWidth="1.5" />
               <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#075985" letterSpacing="0.1em">
@@ -655,7 +658,7 @@ const NetworkEcosystem = () => {
               transform="translate(1210, 393)"
               filter="url(#badgeShadow)"
               className="network-track-badge system-badge badge-vms"
-              onClick={() => scrollToSystem('vms')}
+              {...getBadgeInteractionProps('vms', 'VMS')}
             >
               <rect width="144" height="44" rx="22" fill="#eef4ff" stroke="#c7d7fe" strokeWidth="1.5" />
               <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#1e3a8a" letterSpacing="0.1em">
@@ -668,7 +671,7 @@ const NetworkEcosystem = () => {
               transform="translate(1210, 528)"
               filter="url(#badgeShadow)"
               className="network-track-badge system-badge badge-tms"
-              onClick={() => scrollToSystem('tms')}
+              {...getBadgeInteractionProps('tms', 'TMS')}
             >
               <rect width="144" height="44" rx="22" fill="#ecfeff" stroke="#a5f3fc" strokeWidth="1.5" />
               <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#155e75" letterSpacing="0.1em">
@@ -744,6 +747,191 @@ const NetworkEcosystem = () => {
               </foreignObject>
             </g>
 
+          </svg>
+
+          {/* ── Mobile & Tablet Vertical SVG Pipeline (480 x 845 viewBox) ── */}
+          <svg
+            viewBox="0 0 480 845"
+            className="network-svg-canvas network-svg-mobile"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <defs>
+              <filter id="hubCardGlowMob" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="14" stdDeviation="20" floodColor="#0f172a" floodOpacity="0.08" />
+                <feDropShadow dx="0" dy="4" stdDeviation="8" floodColor="#0f172a" floodOpacity="0.04" />
+              </filter>
+
+              <filter id="bubbleShadowMob" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="6" stdDeviation="10" floodColor="#0f172a" floodOpacity="0.09" />
+                <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#0f172a" floodOpacity="0.05" />
+              </filter>
+
+              <filter id="badgeShadowMob" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#0f172a" floodOpacity="0.08" />
+                <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#0f172a" floodOpacity="0.04" />
+              </filter>
+
+              <linearGradient id="gradVertLeft" x1="0" y1="0" x2="0" y2="358" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#f1f5f9" stopOpacity="0.3" />
+                <stop offset="60%" stopColor="#d5dceb" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#a9b7d0" stopOpacity="0.85" />
+              </linearGradient>
+
+              <linearGradient id="gradVertAms" x1="0" y1="462" x2="0" y2="845" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#dbeafe" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#eff6ff" stopOpacity="0.25" />
+              </linearGradient>
+
+              <linearGradient id="gradVertRms" x1="0" y1="462" x2="0" y2="845" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#e0f2fe" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#f0f9ff" stopOpacity="0.25" />
+              </linearGradient>
+
+              <linearGradient id="gradVertVms" x1="0" y1="462" x2="0" y2="845" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#c7d7fe" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#dbe6ff" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#eef4ff" stopOpacity="0.25" />
+              </linearGradient>
+
+              <linearGradient id="gradVertTms" x1="0" y1="462" x2="0" y2="845" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#a5f3fc" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#cffafe" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#ecfeff" stopOpacity="0.25" />
+              </linearGradient>
+            </defs>
+
+            {/* 1. VERTICAL CONVEYOR TRACKS */}
+            {[
+              { d: 'M 82 0 L 82 245 C 82 308 214 295 214 358', grad: 'url(#gradVertLeft)', dash: '#64748b', cls: 'track-dash-flow-left' },
+              { d: 'M 240 0 L 240 358', grad: 'url(#gradVertLeft)', dash: '#64748b', cls: 'track-dash-flow-left' },
+              { d: 'M 398 0 L 398 245 C 398 308 266 295 266 358', grad: 'url(#gradVertLeft)', dash: '#64748b', cls: 'track-dash-flow-left' },
+            ].map((t, i) => (
+              <g key={`v-in-${i}`}>
+                <path d={t.d} fill="none" stroke={t.grad} strokeWidth="18" strokeLinecap="round" />
+                <path d={t.d} fill="none" stroke={t.dash} strokeWidth="2.4" strokeDasharray="6 9" className={t.cls} />
+              </g>
+            ))}
+
+            {[
+              { d: 'M 218 462 C 218 525 63 515 63 582 L 63 845', grad: 'url(#gradVertAms)', dash: '#0061ec', cls: 'track-dash-flow-right' },
+              { d: 'M 233 462 C 233 525 181 515 181 582 L 181 845', grad: 'url(#gradVertRms)', dash: '#0284c7', cls: 'track-dash-flow-right' },
+              { d: 'M 247 462 C 247 525 299 515 299 582 L 299 845', grad: 'url(#gradVertVms)', dash: '#1d4ed8', cls: 'track-dash-flow-right' },
+              { d: 'M 262 462 C 262 525 417 515 417 582 L 417 845', grad: 'url(#gradVertTms)', dash: '#0891b2', cls: 'track-dash-flow-right' },
+            ].map((t, i) => (
+              <g key={`v-out-${i}`}>
+                <path d={t.d} fill="none" stroke={t.grad} strokeWidth="18" strokeLinecap="round" />
+                <path d={t.d} fill="none" stroke={t.dash} strokeWidth="2.4" strokeDasharray="6 9" className={t.cls} />
+              </g>
+            ))}
+
+            {/* 2. TOP GLIDING INPUT BUBBLES */}
+            {[
+              { path: 'M 82 -40 L 82 220', begin: '0s', img: unorganizedRegister, alt: 'Manual Register' },
+              { path: 'M 82 -40 L 82 220', begin: '-3.5s', img: unorganizedLogbook, alt: 'Paper Logbook' },
+              { path: 'M 240 -40 L 240 220', begin: '-1.2s', img: unorganizedCash, alt: 'Cash Receipts' },
+              { path: 'M 240 -40 L 240 220', begin: '-4.7s', img: unorganizedRegister, alt: 'Manual Grading' },
+              { path: 'M 398 -40 L 398 220', begin: '-2.2s', img: unorganizedBusCall, alt: 'Lost Bus Calls' },
+              { path: 'M 398 -40 L 398 220', begin: '-5.7s', img: unorganizedLogbook, alt: 'Visitor Paper Register' },
+            ].map((b, i) => (
+              <g key={`vb-in-${i}`} className="moving-bubble-group">
+                <animateMotion path={b.path} dur="7s" repeatCount="indefinite" begin={b.begin} keyPoints="0;1" keyTimes="0;1" />
+                <g>
+                  <animateTransform attributeName="transform" type="scale" values="1.06;0.9;0.68;0.4;0.14" keyTimes="0;0.35;0.65;0.88;1" dur="7s" repeatCount="indefinite" begin={b.begin} />
+                  <animate attributeName="opacity" values="1;1;0.92;0.55;0" keyTimes="0;0.35;0.65;0.88;1" dur="7s" repeatCount="indefinite" begin={b.begin} />
+                  <circle cx="0" cy="0" r="32" fill="#ffffff" stroke="#d5dceb" strokeWidth="1.5" filter="url(#bubbleShadowMob)" />
+                  <foreignObject x="-26" y="-26" width="52" height="52">
+                    <div className="svg-bubble-circle-content">
+                      <img src={b.img} alt={b.alt} className="bubble-3d-img" />
+                    </div>
+                  </foreignObject>
+                </g>
+              </g>
+            ))}
+
+            {/* 3. BOTTOM GLIDING MODULE BUBBLES */}
+            {[
+              { path: 'M 63 610 L 63 885', begin: '0s', stroke: '#bfdbfe', img: icon3dAms, alt: 'AMS 3D Suite' },
+              { path: 'M 63 610 L 63 885', begin: '-3.5s', stroke: '#bfdbfe', img: floatingDiploma, alt: 'Digital Certificates' },
+              { path: 'M 181 610 L 181 885', begin: '-0.9s', stroke: '#bae6fd', img: icon3dRms, alt: 'RMS 3D Suite' },
+              { path: 'M 181 610 L 181 885', begin: '-4.4s', stroke: '#bae6fd', img: tileCards, alt: 'Fee Management' },
+              { path: 'M 299 610 L 299 885', begin: '-1.8s', stroke: '#c7d7fe', img: icon3dVms, alt: 'VMS 3D Shield' },
+              { path: 'M 299 610 L 299 885', begin: '-5.3s', stroke: '#c7d7fe', img: vms3dBadge, alt: 'Instant ID Scanning' },
+              { path: 'M 417 610 L 417 885', begin: '-2.6s', stroke: '#a5f3fc', img: icon3dTms, alt: 'TMS 3D Bus' },
+              { path: 'M 417 610 L 417 885', begin: '-6.1s', stroke: '#a5f3fc', img: tms3dPin, alt: 'Live GPS Pin' },
+            ].map((b, i) => (
+              <g key={`vb-out-${i}`} className="moving-bubble-group">
+                <animateMotion path={b.path} dur="7s" repeatCount="indefinite" begin={b.begin} keyPoints="0;1" keyTimes="0;1" />
+                <g>
+                  <animateTransform attributeName="transform" type="scale" values="0.14;0.4;0.68;0.9;1.06" keyTimes="0;0.12;0.35;0.65;1" dur="7s" repeatCount="indefinite" begin={b.begin} />
+                  <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur="7s" repeatCount="indefinite" begin={b.begin} />
+                  <circle cx="0" cy="0" r="32" fill="#ffffff" stroke={b.stroke} strokeWidth="1.5" filter="url(#bubbleShadowMob)" />
+                  <foreignObject x="-26" y="-26" width="52" height="52">
+                    <div className="svg-bubble-circle-content">
+                      <img src={b.img} alt={b.alt} className="bubble-3d-img" />
+                    </div>
+                  </foreignObject>
+                </g>
+              </g>
+            ))}
+
+            {/* 4. TOP INPUT PILL BADGES */}
+            {[
+              { x: 8, lines: ['PAPER', 'RECORDS'] },
+              { x: 166, lines: ['SEPARATE', 'APPS'] },
+              { x: 324, lines: ['MANUAL', 'FOLLOW-UPS'] },
+            ].map((badge, i) => (
+              <g key={`vbadge-in-${i}`} transform={`translate(${badge.x}, 203)`} filter="url(#badgeShadowMob)" className="network-track-badge unorganized-badge">
+                <rect width="148" height="46" rx="23" fill="#f4f7fb" stroke="#a9b7d0" strokeWidth="1.5" />
+                <text x="74" y="20" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="11.5" fontWeight="800" fill="#334155" letterSpacing="0.06em">
+                  <tspan x="74" dy="0">{badge.lines[0]}</tspan>
+                  <tspan x="74" dy="14">{badge.lines[1]}</tspan>
+                </text>
+              </g>
+            ))}
+
+            {/* 5. BOTTOM MODULE PILL BADGES */}
+            {[
+              { id: 'ams', x: 11, label: 'AMS', fill: '#eff6ff', stroke: '#bfdbfe', color: '#1e40af', cls: 'badge-ams' },
+              { id: 'rms', x: 129, label: 'RMS', fill: '#f0f9ff', stroke: '#bae6fd', color: '#075985', cls: 'badge-rms' },
+              { id: 'vms', x: 247, label: 'VMS', fill: '#eef4ff', stroke: '#c7d7fe', color: '#1e3a8a', cls: 'badge-vms' },
+              { id: 'tms', x: 365, label: 'TMS', fill: '#ecfeff', stroke: '#a5f3fc', color: '#155e75', cls: 'badge-tms' },
+            ].map((mod) => (
+              <g
+                key={mod.id}
+                transform={`translate(${mod.x}, 582)`}
+                filter="url(#badgeShadowMob)"
+                className={`network-track-badge system-badge ${mod.cls}`}
+                {...getBadgeInteractionProps(mod.id, mod.label)}
+              >
+                <rect width="104" height="44" rx="22" fill={mod.fill} stroke={mod.stroke} strokeWidth="1.5" />
+                <text x="52" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill={mod.color} letterSpacing="0.1em">
+                  {mod.label}
+                </text>
+              </g>
+            ))}
+
+            {/* 6. CONCENTRIC PULSE RINGS */}
+            <g transform="translate(240, 410)">
+              <rect x="-167" y="-88" width="334" height="176" rx="42" fill="none" stroke="rgba(0, 97, 236, 0.16)" strokeWidth="1.5" className="hub-ripple-ring ring-3" />
+              <rect x="-147" y="-75" width="294" height="150" rx="36" fill="none" stroke="rgba(0, 97, 236, 0.28)" strokeWidth="1.5" className="hub-ripple-ring ring-2" />
+              <rect x="-129" y="-62" width="258" height="124" rx="30" fill="none" stroke="rgba(0, 97, 236, 0.45)" strokeWidth="1.5" className="hub-ripple-ring ring-1" />
+            </g>
+
+            {/* 7. CENTER HUB CARD */}
+            <g transform="translate(240, 410)" filter="url(#hubCardGlowMob)" className="hub-card-group">
+              <rect x="-118" y="-52" width="236" height="104" rx="24" fill="#ffffff" stroke="rgba(0, 97, 236, 0.35)" strokeWidth="1.5" />
+              <foreignObject x="-118" y="-52" width="236" height="104">
+                <div className="hub-card-content">
+                  <img
+                    src={educropCenterLogo}
+                    alt="EduCrop Education Management Software"
+                    className="hub-full-logo"
+                  />
+                </div>
+              </foreignObject>
+            </g>
           </svg>
         </div>
 

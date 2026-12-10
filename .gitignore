@@ -41,9 +41,11 @@ Thumbs.db
 
 # Environment variables (secrets ignored, template tracked)
 .env
-.env*.local
-.env.production
+.env.*
 !.env.example
+
+# Netlify local state/cache
+.netlify/
 
 # Python & Pytest cache / virtual environments
 __pycache__/

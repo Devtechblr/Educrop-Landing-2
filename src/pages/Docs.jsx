@@ -1,22 +1,18 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
 import {
-  Search, Building, Users, Bus, GraduationCap,
-  CreditCard, LayoutGrid, ChevronDown, Check, X,
-  Play, HelpCircle
+  Search, X, Play, HelpCircle, Globe, ChevronDown, Check
 } from 'lucide-react';
 import LandingFooter from '../components/LandingFooter';
 import './Docs.css';
 
-// All official YouTube videos & shorts from @Educropblr with rich search keywords
+// Official @Educropblr YouTube tutorials for Parents
 const YOUTUBE_VIDEOS = [
   {
     id: 'Z2mOs2LEP0E',
     step: 'Master Walkthrough',
     title: "Parent's Portal Complete Walkthrough",
     meta: 'Comprehensive Guide · 5 mins',
-    roles: ['all', 'parents', 'organization'],
-    keywords: ['parent', 'portal', 'walkthrough', 'dashboard', 'overview', 'complete', 'guide', 'school', 'journey', 'login', 'features', 'super admin', 'admin', 'operator', 'video'],
+    keywords: ['parent', 'portal', 'walkthrough', 'dashboard', 'overview', 'complete', 'guide', 'school', 'journey', 'login', 'features', 'video'],
     thumbnail: 'https://img.youtube.com/vi/Z2mOs2LEP0E/hqdefault.jpg',
     url: 'https://www.youtube.com/watch?v=Z2mOs2LEP0E'
   },
@@ -25,7 +21,6 @@ const YOUTUBE_VIDEOS = [
     step: 'Step 1/8',
     title: 'How to Register & Log In to Parent App',
     meta: 'Setup & Onboarding · 1 min',
-    roles: ['all', 'parents', 'organization'],
     keywords: ['register', 'registration', 'login', 'log in', 'parent', 'app', 'quick', 'setup', 'onboarding', 'account', 'password', 'sign in', 'signup', 'auth', 'mobile'],
     thumbnail: 'https://img.youtube.com/vi/9p8koLMgBo4/hqdefault.jpg',
     url: 'https://youtube.com/shorts/9p8koLMgBo4'
@@ -35,7 +30,6 @@ const YOUTUBE_VIDEOS = [
     step: 'Step 2/8',
     title: "Child's Entire School Day at a Glance",
     meta: 'Daily Dashboard · 1 min',
-    roles: ['all', 'parents', 'organization'],
     keywords: ['child', 'children', 'school', 'day', 'glance', 'dashboard', 'events', 'timetable', 'live', 'today', 'daily', 'overview', 'summary', 'home'],
     thumbnail: 'https://img.youtube.com/vi/GzcLxVdJO7A/hqdefault.jpg',
     url: 'https://youtube.com/shorts/GzcLxVdJO7A'
@@ -45,8 +39,7 @@ const YOUTUBE_VIDEOS = [
     step: 'Step 3/8',
     title: 'Track Attendance, Announcements & Results',
     meta: 'Academics & Roll Call · 1 min',
-    roles: ['all', 'parents', 'teachers'],
-    keywords: ['attendance', 'roll call', 'announcements', 'announcement', 'results', 'marks', 'grade', 'grades', 'notice', 'circular', 'absent', 'present', 'report card', 'exam', 'teacher', 'academics'],
+    keywords: ['attendance', 'roll call', 'announcements', 'announcement', 'results', 'marks', 'grade', 'grades', 'notice', 'circular', 'absent', 'present', 'report card', 'exam', 'academics'],
     thumbnail: 'https://img.youtube.com/vi/Xutksni1hA0/hqdefault.jpg',
     url: 'https://youtube.com/shorts/Xutksni1hA0'
   },
@@ -55,8 +48,7 @@ const YOUTUBE_VIDEOS = [
     step: 'Step 4/8',
     title: 'Track Assignments & School Fees Easily',
     meta: 'Fee Ledgers & Tasks · 1 min',
-    roles: ['all', 'parents', 'accountant', 'teachers'],
-    keywords: ['assignments', 'assignment', 'homework', 'fees', 'fee', 'school fees', 'accountant', 'pay', 'payment', 'tuition', 'receipt', 'due', 'dues', 'ledger', 'balance', 'tasks', 'online payment'],
+    keywords: ['assignments', 'assignment', 'homework', 'fees', 'fee', 'school fees', 'pay', 'payment', 'tuition', 'receipt', 'due', 'dues', 'ledger', 'balance', 'tasks', 'online payment'],
     thumbnail: 'https://img.youtube.com/vi/y6wJypEXN-I/hqdefault.jpg',
     url: 'https://youtube.com/shorts/y6wJypEXN-I'
   },
@@ -65,7 +57,6 @@ const YOUTUBE_VIDEOS = [
     step: 'Step 5/8',
     title: 'Calendar, Student Profile & Sibling Switcher',
     meta: 'Family Profiles · 1 min',
-    roles: ['all', 'parents', 'organization'],
     keywords: ['calendar', 'student', 'profile', 'sibling', 'switcher', 'switch', 'family', 'multiple children', 'holidays', 'events', 'academic calendar', 'settings', 'kids'],
     thumbnail: 'https://img.youtube.com/vi/6sAe0OJg5so/hqdefault.jpg',
     url: 'https://youtube.com/shorts/6sAe0OJg5so'
@@ -75,8 +66,7 @@ const YOUTUBE_VIDEOS = [
     step: 'Step 6/8',
     title: 'Apply for Student Leave in Seconds',
     meta: 'Leave Management · 1 min',
-    roles: ['all', 'parents', 'teachers'],
-    keywords: ['leave', 'apply', 'student leave', 'sick leave', 'absence', 'permission', 'holiday', 'teacher approval', 'request', 'status', 'apply leave'],
+    keywords: ['leave', 'apply', 'student leave', 'sick leave', 'absence', 'permission', 'holiday', 'approval', 'request', 'status', 'apply leave'],
     thumbnail: 'https://img.youtube.com/vi/VvYuYp55nwc/hqdefault.jpg',
     url: 'https://youtube.com/shorts/VvYuYp55nwc'
   },
@@ -85,7 +75,6 @@ const YOUTUBE_VIDEOS = [
     step: 'Step 7/8',
     title: 'Message Teachers & Track Query Replies',
     meta: 'Teacher Communication · 1 min',
-    roles: ['all', 'parents', 'teachers'],
     keywords: ['message', 'chat', 'messages', 'teachers', 'teacher', 'queries', 'query', 'replies', 'reply', 'communication', 'ask', 'inquiry', 'contact teacher', 'doubt'],
     thumbnail: 'https://img.youtube.com/vi/sgKhmSeYf8w/hqdefault.jpg',
     url: 'https://youtube.com/shorts/sgKhmSeYf8w'
@@ -95,40 +84,59 @@ const YOUTUBE_VIDEOS = [
     step: 'Step 8/8',
     title: 'Live School Bus GPS & Digital Gate Pass',
     meta: 'Fleet & Gate Security · 1 min',
-    roles: ['all', 'parents', 'transport-manager'],
-    keywords: ['bus', 'school bus', 'gps', 'live tracking', 'transport', 'transport manager', 'gate pass', 'visitor', 'security', 'pickup', 'drop', 'driver', 'route', 'stops', 'tms'],
+    keywords: ['bus', 'school bus', 'gps', 'live tracking', 'transport', 'gate pass', 'visitor', 'security', 'pickup', 'drop', 'driver', 'route', 'stops'],
     thumbnail: 'https://img.youtube.com/vi/AdzIDMSf0fo/hqdefault.jpg',
     url: 'https://youtube.com/shorts/AdzIDMSf0fo'
   }
 ];
 
-const Docs = () => {
-  const location = useLocation();
-  const searchInputRef = useRef(null);
+const TUTORIAL_LANGUAGES = [
+  { id: 'english', label: 'English', native: 'Default' },
+  { id: 'tamil', label: 'Tamil', native: 'தமிழ்' },
+  { id: 'kannada', label: 'Kannada', native: 'ಕನ್ನಡ' },
+  { id: 'hindi', label: 'Hindi', native: 'हिन्दी' },
+  { id: 'malayalam', label: 'Malayalam', native: 'മലയാളം' },
+];
 
-  const [activeTab, setActiveTab] = useState('all');
-  const [activeOrgTopic, setActiveOrgTopic] = useState('super-admin');
-  const [isOrgDropdownOpen, setIsOrgDropdownOpen] = useState(false);
+// Language-specific parent tutorial video lists; add regional YouTube entries under each key
+const TUTORIAL_VIDEOS_BY_LANGUAGE = {
+  english: YOUTUBE_VIDEOS,
+  tamil: [],
+  kannada: [],
+  hindi: [],
+  malayalam: [],
+};
+
+const Docs = () => {
+  const searchInputRef = useRef(null);
+  const langDropdownRef = useRef(null);
+
+  const [selectedLanguage, setSelectedLanguage] = useState('english');
+  const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [playingVideoId, setPlayingVideoId] = useState(null); // Inline active video
-  const orgDropdownRef = useRef(null);
 
-  // Close Organization dropdown when clicking outside
+  const activeLanguageMeta =
+    TUTORIAL_LANGUAGES.find((lang) => lang.id === selectedLanguage) || TUTORIAL_LANGUAGES[0];
+
+  // Close Language dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (orgDropdownRef.current && !orgDropdownRef.current.contains(e.target)) {
-        setIsOrgDropdownOpen(false);
+      if (langDropdownRef.current && !langDropdownRef.current.contains(e.target)) {
+        setIsLangDropdownOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Escape key to stop playing video or clear search
+  // Escape key to close dropdown, stop playing video, or clear search
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        if (playingVideoId) {
+        if (isLangDropdownOpen) {
+          setIsLangDropdownOpen(false);
+        } else if (playingVideoId) {
           setPlayingVideoId(null);
         } else if (searchQuery) {
           setSearchQuery('');
@@ -137,40 +145,26 @@ const Docs = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [playingVideoId, searchQuery]);
+  }, [isLangDropdownOpen, playingVideoId, searchQuery]);
 
-  // Synchronize URL hash with active section
-  useEffect(() => {
-    const hash = location.hash.replace('#', '');
-    if (hash && ['all', 'organization', 'accountant', 'transport-manager', 'teachers', 'parents'].includes(hash)) {
-      setActiveTab(hash);
-    }
-  }, [location.hash]);
+  // High-performance instant search scoped to the active language's parent tutorials
+  const languageVideos = useMemo(
+    () => TUTORIAL_VIDEOS_BY_LANGUAGE[selectedLanguage] || [],
+    [selectedLanguage]
+  );
 
-  // High-performance instant search matching even single letters (case-insensitive) across title, step, meta, roles, and keywords
   const filteredVideos = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    if (!q) return languageVideos;
 
-    // If search query is present, search across all videos immediately
-    if (q) {
-      return YOUTUBE_VIDEOS.filter((v) => {
-        const titleMatch = v.title.toLowerCase().includes(q);
-        const stepMatch = v.step.toLowerCase().includes(q);
-        const metaMatch = v.meta.toLowerCase().includes(q);
-        const roleMatch = v.roles.some((r) => r.toLowerCase().includes(q));
-        const keywordMatch = v.keywords.some((k) => k.toLowerCase().includes(q));
-        return titleMatch || stepMatch || metaMatch || roleMatch || keywordMatch;
-      });
-    }
-
-    // When not searching, filter by active tab
-    if (activeTab !== 'all') {
-      const tabList = YOUTUBE_VIDEOS.filter((v) => v.roles.includes(activeTab));
-      return tabList.length > 0 ? tabList : YOUTUBE_VIDEOS.filter((v) => v.id === 'Z2mOs2LEP0E');
-    }
-
-    return YOUTUBE_VIDEOS;
-  }, [activeTab, searchQuery]);
+    return languageVideos.filter((v) => {
+      const titleMatch = v.title.toLowerCase().includes(q);
+      const stepMatch = v.step.toLowerCase().includes(q);
+      const metaMatch = v.meta.toLowerCase().includes(q);
+      const keywordMatch = v.keywords?.some((k) => k.toLowerCase().includes(q));
+      return titleMatch || stepMatch || metaMatch || keywordMatch;
+    });
+  }, [languageVideos, searchQuery]);
 
   return (
     <div className="tut-page">
@@ -190,126 +184,72 @@ const Docs = () => {
             </span>
           </h1>
 
-          {/* Minimalist Instant Search Bar (No slash button, instant 1-letter filtering) */}
-          <div className="tut-search-bar">
-            <Search size={18} className="tut-search-icon" />
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search tutorials, setup steps, fees, bus tracking, or FAQs..."
-              aria-label="Search tutorials and guides"
-            />
-            {searchQuery && (
+          {/* Search Bar + Language Selector Row */}
+          <div className="tut-controls-row">
+            <div className="tut-search-bar">
+              <Search size={18} className="tut-search-icon" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search parent guides: login, attendance, fees, leave, or bus GPS..."
+                aria-label="Search parent tutorials"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="tut-search-clear"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search query"
+                >
+                  <X size={16} />
+                </button>
+              )}
+            </div>
+
+            <div className="tut-lang-dropdown-wrapper" ref={langDropdownRef}>
               <button
                 type="button"
-                className="tut-search-clear"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search query"
+                className={`tut-lang-trigger ${isLangDropdownOpen ? 'open' : ''}`}
+                onClick={() => setIsLangDropdownOpen((prev) => !prev)}
+                aria-haspopup="listbox"
+                aria-expanded={isLangDropdownOpen}
+                aria-label={`Select tutorial language (current: ${activeLanguageMeta.label})`}
               >
-                <X size={16} />
-              </button>
-            )}
-          </div>
-
-          {/* Minimalist Aesthetic Role Segmented Switcher with All + Dropdown */}
-          <div className="tut-role-bar" role="tablist" aria-label="Role filters">
-            {/* 1. All Button */}
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'all' && !searchQuery}
-              className={`tut-role-pill ${activeTab === 'all' && !searchQuery ? 'active' : ''}`}
-              onClick={() => {
-                setActiveTab('all');
-                setIsOrgDropdownOpen(false);
-                setSearchQuery('');
-              }}
-            >
-              <LayoutGrid size={15} className="tut-role-icon" />
-              <span>All</span>
-            </button>
-
-            {/* 2. Organization with Sub-topics Dropdown */}
-            <div className="tut-role-dropdown-wrapper" ref={orgDropdownRef}>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'organization' && !searchQuery}
-                aria-expanded={isOrgDropdownOpen}
-                className={`tut-role-pill ${activeTab === 'organization' && !searchQuery ? 'active' : ''}`}
-                onClick={() => {
-                  setActiveTab('organization');
-                  setSearchQuery('');
-                  setIsOrgDropdownOpen((prev) => !prev);
-                }}
-              >
-                <Building size={16} className="tut-role-icon" />
-                <span>Organization</span>
-                <ChevronDown size={14} className={`tut-chevron ${isOrgDropdownOpen ? 'open' : ''}`} />
+                <Globe size={16} className="tut-lang-icon" aria-hidden="true" />
+                <span className="tut-lang-label">{activeLanguageMeta.label}</span>
+                <ChevronDown size={14} className={`tut-chevron ${isLangDropdownOpen ? 'open' : ''}`} aria-hidden="true" />
               </button>
 
-              {isOrgDropdownOpen && (
-                <div className="tut-subtopic-dropdown" role="menu">
-                  {[
-                    { id: 'super-admin', label: 'Super admin', role: 'Trustees & Directors' },
-                    { id: 'admin', label: 'Admin', role: 'Campus Leadership' },
-                    { id: 'operator', label: 'Operator', role: 'Front-Desk Staff' }
-                  ].map((sub) => {
-                    const isSubActive = activeTab === 'organization' && activeOrgTopic === sub.id;
+              {isLangDropdownOpen && (
+                <div className="tut-subtopic-dropdown tut-lang-menu" role="listbox" aria-label="Tutorial languages">
+                  {TUTORIAL_LANGUAGES.map((lang) => {
+                    const isSelected = selectedLanguage === lang.id;
                     return (
                       <button
                         type="button"
-                        key={sub.id}
-                        role="menuitem"
-                        className={`tut-dropdown-item ${isSubActive ? 'active' : ''}`}
+                        key={lang.id}
+                        role="option"
+                        aria-selected={isSelected}
+                        className={`tut-dropdown-item ${isSelected ? 'active' : ''}`}
                         onClick={() => {
-                          setActiveTab('organization');
-                          setActiveOrgTopic(sub.id);
-                          setIsOrgDropdownOpen(false);
-                          setSearchQuery('');
+                          setSelectedLanguage(lang.id);
+                          setPlayingVideoId(null);
+                          setIsLangDropdownOpen(false);
                         }}
                       >
                         <div className="tut-dropdown-text">
-                          <span className="tut-dropdown-label">{sub.label}</span>
-                          <small className="tut-dropdown-desc">{sub.role}</small>
+                          <span className="tut-dropdown-label">{lang.label}</span>
+                          <small className="tut-dropdown-desc">{lang.native}</small>
                         </div>
-                        {isSubActive && <Check size={14} className="tut-dropdown-check" />}
+                        {isSelected && <Check size={14} className="tut-dropdown-check" />}
                       </button>
                     );
                   })}
                 </div>
               )}
             </div>
-
-            {/* Other 4 roles */}
-            {[
-              { id: 'accountant', label: 'Accountant', icon: CreditCard },
-              { id: 'transport-manager', label: 'Transport manager', icon: Bus },
-              { id: 'teachers', label: 'Teacher', icon: GraduationCap },
-              { id: 'parents', label: 'Parent', icon: Users }
-            ].map((role) => {
-              const RoleIcon = role.icon;
-              const isActive = activeTab === role.id && !searchQuery;
-              return (
-                <button
-                  type="button"
-                  key={role.id}
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`tut-role-pill ${isActive ? 'active' : ''}`}
-                  onClick={() => {
-                    setActiveTab(role.id);
-                    setIsOrgDropdownOpen(false);
-                    setSearchQuery('');
-                  }}
-                >
-                  <RoleIcon size={16} className="tut-role-icon" />
-                  <span>{role.label}</span>
-                </button>
-              );
-            })}
           </div>
         </div>
       </section>
@@ -332,17 +272,36 @@ const Docs = () => {
             </div>
           )}
 
-          {filteredVideos.length === 0 ? (
+          {languageVideos.length === 0 ? (
+            <div className="tut-no-results-box">
+              <Globe size={40} className="tut-no-results-icon" />
+              <h3>{activeLanguageMeta.label} Parent Tutorials Coming Soon</h3>
+              <p>
+                Walkthrough videos in {activeLanguageMeta.label} ({activeLanguageMeta.native}) are being prepared.
+                You can watch all parent guides in English right away.
+              </p>
+              <button
+                type="button"
+                className="tut-reset-filter-btn"
+                onClick={() => {
+                  setSelectedLanguage('english');
+                  setSearchQuery('');
+                }}
+              >
+                Switch to English Tutorials
+              </button>
+            </div>
+          ) : filteredVideos.length === 0 ? (
             <div className="tut-no-results-box">
               <HelpCircle size={40} className="tut-no-results-icon" />
               <h3>No matching tutorials found for "{searchQuery}"</h3>
-              <p>Try searching for terms like "fee", "attendance", "bus", "leave", "teacher", or "login".</p>
+              <p>Try searching for terms like "fee", "attendance", "bus", "leave", "message", or "login".</p>
               <button
                 type="button"
                 className="tut-reset-filter-btn"
                 onClick={() => setSearchQuery('')}
               >
-                Show All Videos
+                Show All Parent Tutorials
               </button>
             </div>
           ) : (

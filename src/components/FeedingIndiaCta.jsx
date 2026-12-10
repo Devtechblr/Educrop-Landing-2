@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, ExternalLink, CheckCircle2, Presentation, Globe } from 'lucide-react';
-import classroomPhoto from '../assets/images/school-hero-indian.png';
+import { X, ExternalLink, Globe } from 'lucide-react';
+import ctaStudentsPhoneImg from '../assets/images/cta-students-phone.png';
 import feedingIndiaAurora from '../assets/images/feedingindia-aurora.svg';
 import educropAppQr from '../assets/images/educrop-app-qr.png';
 import educropLogoMark from '../assets/images/educrop-logo-mark.png';
@@ -105,28 +105,12 @@ const FeedingIndiaCta = () => {
           {/* Right Column: 3D Phone with Children Mockup */}
           <div className="fi-cta-right">
             <div className="fi-journey-img-wrap">
-              <span className="fi-journey-disc" aria-hidden="true" />
-              <span className="fi-journey-ring" aria-hidden="true" />
-              {/* Teacher at the smart board, cropped from the classroom photo */}
-              <div className="fi-teacher-photo">
-                <img src={classroomPhoto} alt="Teacher leading a class at a smart board" loading="lazy" />
-              </div>
-
-              {/* Floating cards */}
-              <div className="fi-float fi-float--class" aria-hidden="true">
-                <span className="fi-float-icon"><Presentation size={15} /></span>
-                <span className="fi-float-text">
-                  <strong>Class Teacher</strong>
-                  <small>Live · Class 7-B Science</small>
-                </span>
-              </div>
-              <div className="fi-float fi-float--attendance" aria-hidden="true">
-                <span className="fi-float-icon fi-float-icon--ok"><CheckCircle2 size={15} /></span>
-                <span className="fi-float-text">
-                  <strong>Attendance marked</strong>
-                  <small>38 of 40 present</small>
-                </span>
-              </div>
+              <img
+                src={ctaStudentsPhoneImg}
+                alt="EduCrop App on Mobile with School Students"
+                className="fi-journey-img"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>

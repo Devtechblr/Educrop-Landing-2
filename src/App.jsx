@@ -63,7 +63,8 @@ function AppContent() {
           <Route path="/privacy" element={<Privacy onLoginClick={handleLoginClick} />} />
           <Route path="/terms" element={<Terms onLoginClick={handleLoginClick} />} />
           <Route path="/accessibility" element={<Accessibility onLoginClick={handleLoginClick} />} />
-          <Route path="/docs" element={<Docs onLoginClick={handleLoginClick} />} />
+          <Route path="/tutorials" element={<Docs onLoginClick={handleLoginClick} />} />
+          <Route path="/docs" element={<Navigate to="/tutorials" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>

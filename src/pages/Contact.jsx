@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { MapPin, Send, CheckCircle, Phone, Mail, MessageCircle, ChevronDown } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 import './Contact.css';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import LandingFooter from '../components/LandingFooter';
@@ -10,6 +10,13 @@ import contactGmailIcon from '../assets/images/contact-gmail.png';
 import contactYoutubeIcon from '../assets/images/contact-youtube.png';
 import contactMapsIcon from '../assets/images/contact-maps.png';
 import contactInstagramIcon from '../assets/images/contact-instagram.png';
+
+import contactPhoneBlack from '../assets/images/contact-phone-black.png';
+import contactWhatsappBlack from '../assets/images/contact-whatsapp-black.png';
+import contactEmailBlack from '../assets/images/contact-email-black.png';
+import contactYoutubeBlack from '../assets/images/contact-youtube-black.png';
+import contactInstagramBlack from '../assets/images/contact-instagram-black.png';
+import contactAddressBlack from '../assets/images/contact-address-black.png';
 
 const YouTubeIcon = ({ size = 19 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -76,9 +83,17 @@ const Contact = () => {
   });
 
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [openFaq, setOpenFaq] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
+  const resetTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    };
+  }, []);
 
   const toggleFaq = (index) => {
     setOpenFaq((prev) => (prev === index ? null : index));
@@ -111,58 +126,54 @@ const Contact = () => {
 
     setFormData(prev => ({ ...prev, [name]: newValue }));
     if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
+    if (submitError) setSubmitError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     let valid = true;
     let newErrors = {};
 
-    // Validate Email (must contain @)
-    if (!formData.mailId.includes('@')) {
-      newErrors.mailId = 'Email must contain an "@" symbol.';
+    // Validate Email format
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.mailId.trim())) {
+      newErrors.mailId = 'Please enter a valid email address.';
       valid = false;
     }
 
     if (valid) {
+      setSubmitError('');
       setIsSubmitting(true);
-      const data = new FormData();
-      data.append("access_key", "3349808f-3514-47c2-bf3e-a76869d002a2");
-      data.append("Organization Name", formData.organizationName);
-      data.append("Mail ID", formData.mailId);
-      data.append("Contact Person", formData.contactPerson);
-      data.append("Contact No", formData.contactNo);
-      data.append("Student Count", formData.studentCount);
-      data.append("Message", formData.message);
-
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: data
-      })
-        .then(res => res.json())
-        .then(resData => {
-          setIsSubmitting(false);
-          if (resData.success) {
-            setIsSubmitted(true);
-            setTimeout(() => {
-              setIsSubmitted(false);
-              setFormData({
-                organizationName: '',
-                mailId: '',
-                contactPerson: '',
-                contactNo: '',
-                studentCount: '',
-                message: ''
-              });
-            }, 6000);
-          } else {
-            console.error("Submission failed:", resData);
-          }
-        })
-        .catch(err => {
-          setIsSubmitting(false);
-          console.error("Form submission error:", err);
+      try {
+        const res = await fetch('/.netlify/functions/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
         });
+        const resData = await res.json().catch(() => ({}));
+        setIsSubmitting(false);
+
+        if (res.ok && resData.success) {
+          setIsSubmitted(true);
+          if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+          resetTimerRef.current = setTimeout(() => {
+            setIsSubmitted(false);
+            setFormData({
+              organizationName: '',
+              mailId: '',
+              contactPerson: '',
+              contactNo: '',
+              studentCount: '',
+              message: ''
+            });
+          }, 6000);
+        } else {
+          setSubmitError(resData.error || 'Unable to send email right now. Please try again.');
+        }
+      } catch (err) {
+        setIsSubmitting(false);
+        setSubmitError('Network error while sending email. Please try again.');
+        console.error('Form submission error:', err);
+      }
     } else {
       setErrors(newErrors);
     }
@@ -200,9 +211,9 @@ const Contact = () => {
 
         <div className="contact-unified-container">
           <div className="contact-page-intro reveal-on-scroll">
-            <span className="contact-eyebrow">GET IN TOUCH</span>
+            <span className="contact-eyebrow">LET&apos;S TALK</span>
             <h1 className="contact-title">
-              LET&apos;S <span className="contact-title-accent">TALK.</span>
+              GET <span className="contact-title-accent">IN TOUCH.</span>
             </h1>
           </div>
 
@@ -324,7 +335,7 @@ const Contact = () => {
                     title="Instagram Profile"
                     aria-label="Instagram"
                   >
-                    <img src={contactInstagramIcon} alt="Instagram" className="contact-social-img" />
+                    <img src={contactInstagramBlack} alt="Instagram" className="contact-social-img" />
                   </a>
 
                   <a
@@ -335,7 +346,7 @@ const Contact = () => {
                     title="YouTube Channel"
                     aria-label="YouTube"
                   >
-                    <img src={contactYoutubeIcon} alt="YouTube" className="contact-social-img" />
+                    <img src={contactYoutubeBlack} alt="YouTube" className="contact-social-img" />
                   </a>
 
                   <a
@@ -346,7 +357,7 @@ const Contact = () => {
                     title="WhatsApp Support"
                     aria-label="WhatsApp"
                   >
-                    <img src={contactWhatsappIcon} alt="WhatsApp" className="contact-social-img" />
+                    <img src={contactWhatsappBlack} alt="WhatsApp" className="contact-social-img" />
                   </a>
 
                   <a
@@ -355,7 +366,7 @@ const Contact = () => {
                     title="Email Us"
                     aria-label="Email"
                   >
-                    <img src={contactGmailIcon} alt="Email" className="contact-social-img" />
+                    <img src={contactEmailBlack} alt="Email" className="contact-social-img" />
                   </a>
 
                   <a
@@ -364,7 +375,7 @@ const Contact = () => {
                     title="Call Us"
                     aria-label="Phone"
                   >
-                    <img src={contactPhoneIcon} alt="Phone" className="contact-social-img" />
+                    <img src={contactPhoneBlack} alt="Phone" className="contact-social-img" />
                   </a>
 
                   <a
@@ -375,7 +386,7 @@ const Contact = () => {
                     title="Our Campus Location"
                     aria-label="Google Maps"
                   >
-                    <img src={contactMapsIcon} alt="Location" className="contact-social-img" />
+                    <img src={contactAddressBlack} alt="Location" className="contact-social-img" />
                   </a>
                 </div>
               </div>
@@ -502,6 +513,11 @@ const Contact = () => {
                   </div>
 
                   {/* Form Action Buttons: Symmetrical Send Email + Send WhatsApp */}
+                  {submitError && (
+                    <div className="contact-submit-error" role="alert">
+                      {submitError}
+                    </div>
+                  )}
                   <div className="contact-form-actions">
                     <button
                       type="submit"
@@ -546,28 +562,45 @@ const Contact = () => {
       </section>
 
       {/* ── Frequently Asked Questions Section ── */}
-      <section className="contact-faq-section">
+      <section className="contact-faq-section" id="faq">
         <div className="contact-faq-container reveal-on-scroll">
           <h2 className="contact-faq-title">Frequently asked questions</h2>
-          <div className="contact-faq-card">
+
+          <div className="contact-faq-list" role="region" aria-label="Frequently Asked Questions">
             {FAQ_DATA.map((faq, index) => {
               const isOpen = openFaq === index;
+              const itemNum = String(index + 1).padStart(2, '0');
+              const panelId = `faq-panel-${index}`;
+              const btnId = `faq-btn-${index}`;
+
               return (
                 <div key={index} className={`contact-faq-item ${isOpen ? 'open' : ''}`}>
                   <button
+                    id={btnId}
                     type="button"
                     className="contact-faq-question-btn"
                     onClick={() => toggleFaq(index)}
                     aria-expanded={isOpen}
+                    aria-controls={panelId}
                   >
-                    <span className="contact-faq-question-text">{faq.question}</span>
-                    <ChevronDown
-                      size={18}
-                      className={`contact-faq-chevron ${isOpen ? 'rotated' : ''}`}
-                    />
+                    <span className="contact-faq-q-left">
+                      <span className="contact-faq-index" aria-hidden="true">{itemNum}</span>
+                      <span className="contact-faq-question-text">{faq.question}</span>
+                    </span>
+                    <span className="contact-faq-toggle-icon" aria-hidden="true">
+                      <span className="faq-bar faq-bar-h" />
+                      <span className="faq-bar faq-bar-v" />
+                    </span>
                   </button>
-                  <div className={`contact-faq-answer-collapse ${isOpen ? 'open' : ''}`}>
+
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={btnId}
+                    className={`contact-faq-answer-collapse ${isOpen ? 'open' : ''}`}
+                  >
                     <div className="contact-faq-answer-inner">
+                      <div className="contact-faq-answer-divider" aria-hidden="true" />
                       <p className="contact-faq-answer-text">{faq.answer}</p>
                     </div>
                   </div>

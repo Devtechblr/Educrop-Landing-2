@@ -152,20 +152,32 @@
 
 .ms-benefits li {
   display: flex;
-  gap: 12px;
-  align-items: flex-start;
+  flex-direction: column;
 }
 
-.ms-benefits svg {
+.ms-benefit-trigger {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 0;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: inherit;
+  cursor: default;
+  pointer-events: none;
+}
+
+.ms-benefit-check {
   flex-shrink: 0;
   margin-top: 1px;
   color: #0061ec;
 }
 
-.ms-benefits span {
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: #475569;
+.ms-benefit-content {
+  flex: 1;
+  min-width: 0;
 }
 
 .ms-benefits strong {
@@ -173,6 +185,21 @@
   font-size: 15.5px;
   color: #0f1b3d;
   margin-bottom: 1px;
+}
+
+.ms-benefit-chevron {
+  display: none;
+}
+
+.ms-benefit-body {
+  padding-left: 32px;
+}
+
+.ms-benefit-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #475569;
 }
 
 /* Dashboard preview */
@@ -326,9 +353,17 @@
   color: #ffffff;
 }
 
-.ms-kpi.tone-blue .ms-kpi-icon { background: linear-gradient(135deg, #0061ec, #1d4ed8); }
-.ms-kpi.tone-sky .ms-kpi-icon { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
-.ms-kpi.tone-navy .ms-kpi-icon { background: linear-gradient(135deg, #1e3a8a, #001f5c); }
+.ms-kpi.tone-blue .ms-kpi-icon {
+  background: linear-gradient(135deg, #0061ec, #1d4ed8);
+}
+
+.ms-kpi.tone-sky .ms-kpi-icon {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+}
+
+.ms-kpi.tone-navy .ms-kpi-icon {
+  background: linear-gradient(135deg, #1e3a8a, #001f5c);
+}
 
 .ms-kpi-label {
   font-size: 10px;
@@ -416,7 +451,9 @@
 }
 
 @keyframes ms-grow {
-  to { transform: scaleY(1); }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 .ms-panel--fees {
@@ -454,10 +491,12 @@
 }
 
 @keyframes ms-donut {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.ms-donut > span {
+.ms-donut>span {
   position: absolute;
   inset: 0;
   display: grid;
@@ -497,8 +536,13 @@
   border-radius: 50%;
 }
 
-.ms-legend .is-paid { background: #0061ec; }
-.ms-legend .is-due { background: #e0ebff; }
+.ms-legend .is-paid {
+  background: #0061ec;
+}
+
+.ms-legend .is-due {
+  background: #e0ebff;
+}
 
 .ms-panel--buses ul {
   list-style: none;
@@ -519,7 +563,7 @@
   color: #475569;
 }
 
-.ms-panel--buses li > svg {
+.ms-panel--buses li>svg {
   color: #1d4ed8;
 }
 
@@ -538,8 +582,13 @@
   white-space: nowrap;
 }
 
-.ms-panel--buses .is-ok { color: #0061ec; }
-.ms-panel--buses .is-late { color: #b45309; }
+.ms-panel--buses .is-ok {
+  color: #0061ec;
+}
+
+.ms-panel--buses .is-late {
+  color: #b45309;
+}
 
 .ms-live {
   display: inline-flex;
@@ -556,110 +605,262 @@
 }
 
 @keyframes ms-ping {
-  0% { box-shadow: 0 0 0 0 rgba(0, 97, 236, 0.6); }
-  100% { box-shadow: 0 0 0 7px rgba(0, 97, 236, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 97, 236, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 0 7px rgba(0, 97, 236, 0);
+  }
 }
 
-/* ════════════════ Go-live timeline ════════════════ */
-.ms-timeline {
-  background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%);
+/* ════════════════ Go-live timeline — Ascending Editorial Curve ════════════════ */
+.ms-curve-section {
+  background: #ffffff;
+  overflow: visible;
+  padding-bottom: 120px;
 }
 
-.ms-steps {
+.ms-curve-canvas {
   position: relative;
-  list-style: none;
-  margin: 0 0 48px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  counter-reset: ms-step;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  aspect-ratio: 1200 / 560;
 }
 
-/* Connecting dashed line behind the step icons */
-.ms-steps::before {
-  content: '';
+/* Soft translucent circle anchoring top-right Step 4 */
+.ms-curve-orb {
   position: absolute;
-  top: 32px;
-  left: 12%;
-  right: 12%;
-  height: 2px;
-  background-image: linear-gradient(90deg, #93c5fd 50%, transparent 50%);
-  background-size: 12px 2px;
+  top: 7%;
+  right: 1%;
+  width: 28%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #eef3ff 0%, #f5f8ff 70%, rgba(245, 248, 255, 0) 100%);
+  pointer-events: none;
   z-index: 0;
 }
 
-.ms-step {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  padding: 0 8px;
-}
-
-.ms-step-num {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 18px;
-  border-radius: 20px;
-  color: #ffffff;
-  background: linear-gradient(135deg, #0061ec 0%, #1d4ed8 100%);
-  box-shadow: 0 14px 28px -12px rgba(0, 97, 236, 0.7), 0 0 0 8px #ffffff;
-  counter-increment: ms-step;
-}
-
-.ms-step-num::after {
-  content: counter(ms-step);
+/* Top-Left Editorial Copy & Pill CTA */
+.ms-curve-head {
   position: absolute;
-  top: -8px;
-  right: -8px;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #001f5c;
-  border: 2px solid #ffffff;
-  font-size: 11px;
-  font-weight: 700;
+  top: 2%;
+  left: 0;
+  width: 40%;
+  max-width: 450px;
+  z-index: 3;
 }
 
-.ms-step:last-child .ms-step-num {
-  background: linear-gradient(135deg, #38bdf8 0%, #0061ec 100%);
-}
-
-.ms-step-when {
+.ms-curve-eyebrow {
   display: inline-block;
-  margin-bottom: 8px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #eaf2ff;
-  color: #0061ec;
+  margin-bottom: 10px;
   font-size: 11.5px;
   font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0061ec;
 }
 
-.ms-step h3 {
-  margin: 0 0 8px;
-  font-size: 18px;
+.ms-curve-title {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3.1vw, 42px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #0f1b3d;
+  text-wrap: balance;
+}
+
+.ms-curve-title span {
+  color: #0061ec;
+}
+
+.ms-curve-desc {
+  margin: 0 0 22px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #64748b;
+  max-width: 390px;
+}
+
+.ms-curve-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ms-curve-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  border: none;
+  background: linear-gradient(135deg, #0061ec 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -10px rgba(0, 97, 236, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.ms-curve-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -10px rgba(0, 97, 236, 0.65);
+}
+
+.ms-curve-wa {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.ms-curve-wa:hover {
+  color: #0061ec;
+  background: #f1f6ff;
+}
+
+/* Ascending SVG Curve */
+.ms-curve-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Milestone List Positioned on the Curve */
+.ms-curve-steps {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+}
+
+.ms-curve-rail-bg {
+  display: none;
+}
+
+.ms-curve-step {
+  position: absolute;
+  left: var(--node-left);
+  top: var(--node-top);
+}
+
+/* Floating White Rounded-Square Dot Node */
+.ms-curve-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid rgba(219, 230, 251, 0.9);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 12px 26px -6px rgba(15, 27, 61, 0.14),
+    0 2px 6px rgba(15, 27, 61, 0.05);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.ms-curve-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #94a3b8;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ms-curve-step.is-hovered .ms-curve-node {
+  transform: translate(-50%, -54%) scale(1.06);
+  border-color: rgba(0, 97, 236, 0.35);
+  box-shadow:
+    0 16px 32px -6px rgba(0, 97, 236, 0.22),
+    0 4px 10px rgba(15, 27, 61, 0.06);
+}
+
+.ms-curve-step.is-hovered .ms-curve-dot {
+  background: #0061ec;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px rgba(0, 97, 236, 0.14);
+}
+
+/* Step Text Block & Watermark Number below each node */
+.ms-curve-card {
+  position: relative;
+  margin-top: 34px;
+  margin-left: -26px;
+  width: clamp(180px, 17.8vw, 224px);
+}
+
+.ms-curve-watermark {
+  position: absolute;
+  top: -16px;
+  right: -4px;
+  font-family: 'Lexend', sans-serif;
+  font-size: clamp(92px, 8.8vw, 122px);
+  font-weight: 800;
+  line-height: 0.9;
+  color: rgba(15, 27, 61, 0.045);
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+  transition: color 0.35s ease;
+}
+
+.ms-curve-step.is-hovered .ms-curve-watermark {
+  color: rgba(0, 97, 236, 0.08);
+}
+
+.ms-curve-when {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-bottom: 5px;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0061ec;
+}
+
+.ms-curve-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 6px;
+  font-size: clamp(15.5px, 1.35vw, 17.5px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
   color: #0f1b3d;
 }
 
-.ms-step p {
+.ms-curve-card p {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
   color: #64748b;
-}
-
-.ms-timeline-cta {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
 }
 
 /* ════════════════ Data security ════════════════ */
@@ -747,7 +948,7 @@
 @media (max-width: 1100px) {
   .ms-principal-grid {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 40px;
   }
 
   .ms-copy {
@@ -757,10 +958,89 @@
   }
 
   .ms-benefits {
-    max-width: 480px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: 560px;
     margin-left: auto;
     margin-right: auto;
     text-align: left;
+  }
+
+  .ms-benefits li {
+    border-radius: 15px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px -10px rgba(15, 27, 61, 0.08);
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .ms-benefits li.is-open {
+    border-color: #bfdbfe;
+    background: linear-gradient(180deg, #f8fbff 0%, #ffffff 60%);
+    box-shadow: 0 10px 24px -12px rgba(0, 97, 236, 0.16);
+  }
+
+  .ms-benefit-trigger {
+    align-items: center;
+    padding: 14px 16px;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ms-benefit-check {
+    margin-top: 0;
+  }
+
+  .ms-benefits li.is-open strong {
+    color: #0061ec;
+  }
+
+  .ms-benefit-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #475569;
+    flex-shrink: 0;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.22s ease,
+      color 0.22s ease;
+  }
+
+  .ms-benefits li.is-open .ms-benefit-chevron {
+    transform: rotate(180deg);
+    background: #dbeafe;
+    color: #0061ec;
+  }
+
+  .ms-benefit-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    padding-left: 48px;
+    padding-right: 16px;
+    transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+  }
+
+  .ms-benefits li.is-open .ms-benefit-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .ms-benefit-body-inner {
+    overflow: hidden;
+  }
+
+  .ms-benefit-text {
+    padding-bottom: 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #64748b;
   }
 
   .ms-dash-wrap {
@@ -770,16 +1050,130 @@
   }
 }
 
-@media (max-width: 900px) {
-  .ms-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 40px;
+@media (max-width: 960px) {
+  .ms-curve-section {
+    padding-bottom: 80px;
+    overflow: hidden;
   }
 
-  .ms-steps::before {
+  .ms-curve-canvas {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  .ms-curve-orb {
+    top: -40px;
+    right: -60px;
+    width: 260px;
+  }
+
+  .ms-curve-head {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 560px;
+    margin-bottom: 44px;
+  }
+
+  .ms-curve-svg {
     display: none;
   }
 
+  .ms-curve-steps {
+    position: relative;
+    inset: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-left: 48px;
+  }
+
+  /* Scroll-linked vertical rail: subtle muted track + dynamic blue progress fill */
+  .ms-curve-rail-bg {
+    display: block;
+    position: absolute;
+    left: 20px;
+    width: 3px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ms-curve-rail-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    transform-origin: top center;
+    background: linear-gradient(180deg, #1d4ed8 0%, #0061ec 60%, #38bdf8 100%);
+    box-shadow: 0 0 12px rgba(0, 97, 236, 0.35);
+    will-change: transform;
+  }
+
+  .ms-curve-step {
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+
+  .ms-curve-node {
+    left: -28px;
+    top: 20px;
+    z-index: 2;
+  }
+
+  .ms-curve-dot {
+    background: #cbd5e1;
+  }
+
+  .ms-curve-when {
+    color: #94a3b8;
+    transition: color 0.3s ease;
+  }
+
+  /* Illuminate each node & label cleanly as the animated line reaches it */
+  .ms-curve-step.is-reached .ms-curve-node {
+    border-color: rgba(0, 97, 236, 0.32);
+    box-shadow:
+      0 12px 26px -6px rgba(0, 97, 236, 0.22),
+      0 2px 6px rgba(15, 27, 61, 0.06);
+  }
+
+  .ms-curve-step.is-reached .ms-curve-dot {
+    background: #0061ec;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 5px rgba(0, 97, 236, 0.16);
+  }
+
+  .ms-curve-step.is-reached .ms-curve-when {
+    color: #0061ec;
+  }
+
+  .ms-curve-step.is-reached .ms-curve-watermark {
+    color: rgba(0, 97, 236, 0.08);
+  }
+
+  .ms-curve-card {
+    margin-top: 0;
+    margin-left: 0;
+    width: 100%;
+    max-width: 520px;
+    padding-right: 48px;
+  }
+
+  .ms-curve-watermark {
+    top: -6px;
+    right: 0;
+    font-size: 84px;
+  }
+}
+
+@media (max-width: 900px) {
   .ms-trust-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -824,55 +1218,15 @@
     height: 80px;
   }
 
-  /* Vertical timeline: icon on the left, text on the right, dashed line linking them */
-  .ms-steps {
-    grid-template-columns: 1fr;
-    row-gap: 26px;
-    margin-bottom: 36px;
+  /* Curve steps on small phones */
+  .ms-curve-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .ms-steps::before {
-    display: block;
-    top: 28px;
-    bottom: 28px;
-    left: 27px;
-    right: auto;
-    width: 2px;
-    height: auto;
-    background-image: linear-gradient(180deg, #93c5fd 50%, transparent 50%);
-    background-size: 2px 12px;
-  }
-
-  .ms-step {
-    display: grid;
-    grid-template-columns: 56px 1fr;
-    column-gap: 16px;
-    align-items: start;
-    text-align: left;
-    padding: 0;
-  }
-
-  .ms-step-num {
-    grid-row: span 3;
-    width: 56px;
-    height: 56px;
-    margin: 0;
-    border-radius: 17px;
-    box-shadow: 0 12px 24px -12px rgba(0, 97, 236, 0.7), 0 0 0 6px #ffffff;
-  }
-
-  .ms-step-when {
-    justify-self: start;
-    margin-bottom: 4px;
-  }
-
-  .ms-step h3 {
-    margin-bottom: 4px;
-    font-size: 16.5px;
-  }
-
-  .ms-step p {
-    font-size: 13.5px;
+  .ms-curve-btn,
+  .ms-curve-wa {
+    justify-content: center;
   }
 
   /* Security: compact rows with the icon beside the text */
@@ -910,19 +1264,100 @@
     text-align: left;
   }
 
-  .ms-copy .ms-btn,
-  .ms-timeline-cta .ms-btn {
-    width: 100%;
+  .ms-copy .ms-eyebrow {
+    font-size: 10.5px;
+    padding: 5px 11px;
+    margin-bottom: 10px;
+  }
+
+  .ms-copy .ms-title {
+    font-size: clamp(24px, 6.8vw, 30px);
+    margin-bottom: 10px;
+  }
+
+  .ms-copy .ms-desc {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: #64748b;
+    max-width: 340px;
+    margin: 0 auto 20px;
+  }
+
+  .ms-benefits {
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+
+  .ms-benefits li {
+    border-radius: 14px;
+  }
+
+  .ms-benefit-trigger {
+    padding: 13px 14px;
+    gap: 10px;
+  }
+
+  .ms-benefit-check {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ms-benefits strong {
+    font-size: 14px;
+    line-height: 1.3;
+    margin-bottom: 0;
+  }
+
+  .ms-benefit-chevron {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ms-benefit-body {
+    padding-left: 42px;
+    padding-right: 14px;
+  }
+
+  .ms-benefit-text {
+    padding-bottom: 13px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .ms-copy .ms-btn {
+    width: auto;
+    min-width: 230px;
+    padding: 12px 22px;
+    font-size: 13.5px;
+  }
+
+  .ms-principal-grid {
+    gap: 32px;
+  }
+
+  .ms-dash-glow {
+    opacity: 0.12;
+    filter: blur(42px);
+  }
+
+  .ms-dash {
+    box-shadow: 0 22px 48px -22px rgba(0, 31, 92, 0.3), 0 0 0 5px rgba(255, 255, 255, 0.72);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .ms-bar,
   .ms-donut-fill,
   .ms-live i {
     animation: none;
   }
 
-  .ms-bar { transform: none; }
-  .ms-donut-fill { stroke-dashoffset: 0; }
+  .ms-bar {
+    transform: none;
+  }
+
+  .ms-donut-fill {
+    stroke-dashoffset: 0;
+  }
 }
