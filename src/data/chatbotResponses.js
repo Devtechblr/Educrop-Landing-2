@@ -17,6 +17,7 @@ export const ROLES = [
   {
     id: 'school_leader',
     label: 'School owner / Principal',
+    flow: 'lead', // goes through the 6 guided questions (ChatBot/leadFlow.js)
     reply: "I'm a school owner or principal",
     intro:
       "Great, thanks! EduCrop runs academics, fees, transport and visitor safety for your school in **one app**, and most schools go live in about **7 days**.\n\nWhat would you like to know?",
@@ -30,6 +31,7 @@ export const ROLES = [
   {
     id: 'school_admin',
     label: 'School admin / Office staff',
+    flow: 'lead',
     reply: "I work in the school office",
     intro:
       "Nice to meet you! EduCrop takes care of the daily office work: **fee receipts, attendance, transport and gate passes**, all from one dashboard.\n\nWhat can I help you with?",
@@ -76,7 +78,7 @@ export const ROLES = [
       'What is EduCrop?',
       'What modules does EduCrop have?',
       'How much does EduCrop cost?',
-      'How do I book a free demo?',
+      'Get a price for my school',
     ],
   },
 ];
@@ -93,7 +95,7 @@ export function createWelcomeMessage() {
   return {
     id: 'welcome',
     role: 'bot',
-    text: "Hi there! 👋 I'm **EduBot**, EduCrop's assistant.\n\nTo help you better, may I know who you are?",
+    text: "Hi there! 👋 I'm **EduBot** from EduCrop. **How can we help you today?**\n\nFirst, tell me who you are:",
     suggestions: ROLES.map((r) => r.label),
     suggestionsLabel: ROLE_PROMPT_LABEL,
     timestamp: new Date(),

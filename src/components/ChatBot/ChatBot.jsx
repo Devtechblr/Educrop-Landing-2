@@ -10,6 +10,22 @@ import {
 } from '../../data/chatbotResponses';
 import { sendChatMessage, fetchChatTTS } from '../../services/chatApi';
 import { renderMarkdown } from '../../utils/markdownRenderer';
+import { MODULES } from '../../utils/chatEstimate';
+import {
+  LEAD_STEPS,
+  SKIP_LABEL,
+  START_LEAD_LABEL,
+  startLead,
+  answerLead,
+  repeatQuestion,
+  looksLikeQuestion,
+  moduleNames,
+  summaryRows,
+  sendLead,
+  whatsappLink,
+  thankYouMessage,
+  skippedMessage,
+} from './leadFlow';
 import './ChatBot.css';
 
 // ── Particle canvas background ──────────────────
@@ -166,6 +182,9 @@ function MessageBubble({
   isLoadingSpeech,
   onToggleSpeak,
   onPrefetch,
+  isLatest = true,
+  onModulesSubmit,
+  onLeadAction,
 }) {
   const isBot = msg.role === 'bot';
   const isError = Boolean(msg.isError);
@@ -186,7 +205,7 @@ function MessageBubble({
         } ${isError ? 'error-bubble' : ''}`}
       >
         {/* Read aloud speaker button - only on bot messages when speech is supported */}
-        {isBot && isSpeechSupported && (
+        {isBot && isSpeechSupported && !msg.noSpeech && (
           <button
             type="button"
             className={`bubble-speech-btn ${isSpeaking ? 'speaking' : ''} ${isLoadingSpeech ? 'loading' : ''}`}
@@ -256,10 +275,20 @@ function MessageBubble({
           </div>
         )}
 
-        {/* Render Suggestions */}
-        {isBot && Array.isArray(msg.suggestions) && msg.suggestions.length > 0 && (
+        {/* Guided questions: module picker and the summary card */}
+        {isBot && msg.kind === 'modules' && isLatest && onModulesSubmit && (
+          <ModulePicker onSubmit={onModulesSubmit} />
+        )}
+        {isBot && msg.kind === 'lead-summary' && (
+          <LeadSummary msg={msg} onAction={onLeadAction} />
+        )}
+
+        {/* Render Suggestions (only on the latest message, so old buttons can't be re-used) */}
+        {isBot && isLatest && Array.isArray(msg.suggestions) && msg.suggestions.length > 0 && (
           <div className="msg-suggestions">
-            <p className="quick-replies-label">{msg.suggestionsLabel || 'Suggested topics:'}</p>
+            {msg.suggestionsLabel !== '' && (
+              <p className="quick-replies-label">{msg.suggestionsLabel || 'Suggested topics:'}</p>
+            )}
             <div className="quick-replies-grid">
               {msg.suggestions.map((sug, idx) => (
                 <button
@@ -290,6 +319,23 @@ const FAB_SIZES = {
   large: { size: 68, iconSize: 28, label: 'L', name: 'Large' },
 };
 const DEFAULT_FAB_SIZE = 'small';
+const TEASER_KEY = 'educrop_chat_teaser_seen';
+const TEASER_DELAY_MS = 4000;
+
+/* Where the "How can we help you?" bubble sits: just above the chat button */
+function getTeaserStyle(buttonPos, diameter) {
+  // Button not moved yet: it sits 24px from the bottom-right corner (ChatBot.css)
+  if (!buttonPos || typeof window === 'undefined') {
+    return { right: '24px', bottom: `${24 + diameter + 12}px` };
+  }
+  const style = { bottom: `${Math.round(window.innerHeight - buttonPos.y + 12)}px` };
+  if (buttonPos.x + diameter / 2 > window.innerWidth / 2) {
+    style.right = `${Math.max(8, Math.round(window.innerWidth - (buttonPos.x + diameter)))}px`;
+  } else {
+    style.left = `${Math.max(8, Math.round(buttonPos.x))}px`;
+  }
+  return style;
+}
 const EDGE_MARGIN = 12;
 const DRAG_THRESHOLD = 6;
 const STORAGE_POS_KEY = 'educrop_chatbot_fab_position_v2';
@@ -426,6 +472,10 @@ export default function ChatBot({ fullPage = false }) {
   const [messages, setMessages] = useState(() => [createWelcomeMessage()]);
   // Who the visitor said they are (parent, teacher, ...). Sent with each question.
   const [visitorRole, setVisitorRole] = useState(null);
+  // Guided questions for schools: { step, answers } while running, else null
+  const [lead, setLead] = useState(null);
+  // "How can we help you?" bubble shown next to the chat button
+  const [showTeaser, setShowTeaser] = useState(false);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [unread, setUnread] = useState(0);
@@ -467,6 +517,17 @@ export default function ChatBot({ fullPage = false }) {
         .catch(() => {});
     }
   }, [isOpen]);
+
+  // Show "How can we help you?" next to the chat button a few seconds after
+  // the visitor arrives (once per browser session, never while chat is open)
+  useEffect(() => {
+    if (fullPage || isOpen) return undefined;
+    try {
+      if (window.sessionStorage.getItem(TEASER_KEY) === '1') return undefined;
+    } catch { /* best-effort: safe to ignore */ }
+    const timer = setTimeout(() => setShowTeaser(true), TEASER_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [fullPage, isOpen]);
 
   const handlePrefetch = useCallback((msg) => {
     const cleanText = cleanTextForSpeech(msg.text);
@@ -894,12 +955,25 @@ export default function ChatBot({ fullPage = false }) {
     }
   };
 
+  const markTeaserSeen = () => {
+    setShowTeaser(false);
+    try {
+      window.sessionStorage.setItem(TEASER_KEY, '1');
+    } catch { /* best-effort: safe to ignore */ }
+  };
+
+  const openFromTeaser = () => {
+    markTeaserSeen();
+    setIsOpen(true);
+  };
+
   const handleFabClick = (e) => {
     if (hasDraggedRef.current) {
       e.preventDefault();
       e.stopPropagation();
       return;
     }
+    markTeaserSeen();
     setIsOpen((v) => !v);
   };
 
@@ -983,18 +1057,39 @@ export default function ChatBot({ fullPage = false }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    sendMessage(input);
+    routeInput(input);
   };
 
-  // Visitor answered "who are you?": reply instantly with questions for that role
+  const addUserMessage = (text) =>
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${Date.now()}-${prev.length}`, role: 'user', text, timestamp: new Date() },
+    ]);
+
+  const updateMessage = (id, patch) =>
+    setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, ...patch } : m)));
+
+  // Start the 6 guided questions (name, school, students, modules, phone, email)
+  const startLeadFlow = (roleLabel) => {
+    const { lead: first, messages: botMsgs } = startLead(roleLabel);
+    setIsTyping(true);
+    setTimeout(() => {
+      setLead(first);
+      setMessages((prev) => [...prev, ...botMsgs]);
+      setIsTyping(false);
+    }, 600);
+  };
+
+  // Visitor answered "who are you?"
   const pickRole = (role) => {
     if (isTyping) return;
     stopSpeaking();
     setVisitorRole(role.id);
-    setMessages((prev) => [
-      ...prev,
-      { id: Date.now(), role: 'user', text: role.reply, timestamp: new Date() },
-    ]);
+    addUserMessage(role.reply);
+    if (role.flow === 'lead') {
+      startLeadFlow(role.label);
+      return;
+    }
     setIsTyping(true);
     setTimeout(() => {
       setMessages((prev) => [...prev, createRoleIntroMessage(role)]);
@@ -1002,14 +1097,88 @@ export default function ChatBot({ fullPage = false }) {
     }, 600);
   };
 
+  const leadActive = Boolean(lead && LEAD_STEPS.includes(lead.step));
+
+  // An answer to the current guided question
+  const handleLeadInput = async (rawText) => {
+    const text = rawText.trim();
+    if (!text || isTyping || !leadActive) return;
+
+    // A real question in the middle: answer it, then ask the same question again
+    if (looksLikeQuestion(text, lead.step)) {
+      const current = lead;
+      await sendMessage(text, 'text');
+      setMessages((prev) => [...prev, repeatQuestion(current)]);
+      return;
+    }
+
+    stopSpeaking();
+    addUserMessage(text);
+    setInput('');
+    setIsVoiceTranscript(false);
+    setIsTyping(true);
+    const [result] = await Promise.all([
+      answerLead(lead, text),
+      new Promise((r) => setTimeout(r, 500)),
+    ]);
+    setLead(result.lead);
+    setMessages((prev) => [...prev, ...result.messages]);
+    setIsTyping(false);
+  };
+
+  const skipLead = () => {
+    addUserMessage(SKIP_LABEL);
+    setLead(null);
+    setMessages((prev) => [...prev, skippedMessage()]);
+  };
+
+  // Buttons on the summary card
+  const handleLeadAction = async (msg, action) => {
+    if (action === 'edit') {
+      const again = { step: 'name', answers: { role: msg.lead.role } };
+      setLead(again);
+      updateMessage(msg.id, { status: 'replaced' });
+      setMessages((prev) => [...prev, repeatQuestion(again)]);
+      return;
+    }
+    if (action === 'send') {
+      updateMessage(msg.id, { status: 'sending' });
+      const ok = await sendLead(msg.lead);
+      updateMessage(msg.id, { status: ok ? 'sent' : 'error' });
+      if (ok) {
+        setLead(null);
+        setMessages((prev) => [...prev, thankYouMessage(msg.lead)]);
+      }
+    }
+  };
+
+  // Typed messages go to the guided questions while they run, otherwise to EduBot
+  const routeInput = (text) => (leadActive ? handleLeadInput(text) : sendMessage(text));
+
   const handleSuggestionClick = (sugText) => {
+    if (isTyping) return;
     const role = findRoleByLabel(sugText);
     if (role) {
       pickRole(role);
       return;
     }
+    if (sugText === SKIP_LABEL) {
+      skipLead();
+      return;
+    }
+    if (sugText === START_LEAD_LABEL) {
+      addUserMessage(sugText);
+      startLeadFlow(lead?.answers?.role || 'Visitor');
+      return;
+    }
+    if (leadActive) {
+      handleLeadInput(sugText);
+      return;
+    }
     sendMessage(sugText, 'text');
   };
+
+  const handleModulesSubmit = (codes) => handleLeadInput(moduleNames(codes).join(', '));
 
   const handleNavigate = (url) => {
     setIsOpen(false);
@@ -1020,7 +1189,7 @@ export default function ChatBot({ fullPage = false }) {
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      sendMessage(input);
+      routeInput(input);
     }
   };
 
@@ -1028,6 +1197,7 @@ export default function ChatBot({ fullPage = false }) {
     stopSpeaking();
     setMessages([createWelcomeMessage()]);
     setVisitorRole(null);
+    setLead(null);
     setUnread(0);
     setIsVoiceTranscript(false);
   };
@@ -1049,6 +1219,8 @@ export default function ChatBot({ fullPage = false }) {
             speechLoadingId={speechLoadingId}
             onToggleSpeak={handleToggleSpeak}
             onPrefetch={handlePrefetch}
+            onModulesSubmit={handleModulesSubmit}
+            onLeadAction={handleLeadAction}
           />
           <ChatInput
             input={input}
@@ -1068,6 +1240,22 @@ export default function ChatBot({ fullPage = false }) {
   // ── Floating widget layout ─────────────────────
   return (
     <>
+      {/* "How can we help you?" invitation */}
+      {showTeaser && !isOpen && (
+        <div className="chat-teaser" style={getTeaserStyle(position, currentDiameter)}>
+          <button type="button" className="chat-teaser-body" onClick={openFromTeaser}>
+            <span className="chat-teaser-title">👋 Hi! How can we help you today?</span>
+            <span className="chat-teaser-sub">Get a price for your school or ask us anything.</span>
+            <span className="chat-teaser-cta">
+              Chat now <ArrowRight size={14} aria-hidden="true" />
+            </span>
+          </button>
+          <button type="button" className="chat-teaser-close" onClick={markTeaserSeen} aria-label="Close chat invitation">
+            <X size={14} />
+          </button>
+        </div>
+      )}
+
       {/* Floating bubble button */}
       <button
         id="chatbot-fab"
@@ -1176,6 +1364,8 @@ export default function ChatBot({ fullPage = false }) {
           speechLoadingId={speechLoadingId}
           onToggleSpeak={handleToggleSpeak}
           onPrefetch={handlePrefetch}
+          onModulesSubmit={handleModulesSubmit}
+          onLeadAction={handleLeadAction}
         />
         <ChatInput
           input={input}
@@ -1193,6 +1383,94 @@ export default function ChatBot({ fullPage = false }) {
 }
 
 // ── Sub-components ────────────────────────────────
+
+/* Guided question 4: which modules (tick boxes + Continue) */
+function ModulePicker({ onSubmit }) {
+  const [picked, setPicked] = useState(MODULES.map((m) => m.code));
+  const toggle = (code) =>
+    setPicked((p) => (p.includes(code) ? p.filter((c) => c !== code) : [...p, code]));
+
+  return (
+    <div className="lead-modules">
+      {MODULES.map((m) => {
+        const on = picked.includes(m.code);
+        return (
+          <label key={m.code} className={`lead-module ${on ? 'on' : ''}`}>
+            <input type="checkbox" checked={on} onChange={() => toggle(m.code)} />
+            <span className="lead-module-name">{m.name}</span>
+            <span className="lead-module-code">{m.code}</span>
+          </label>
+        );
+      })}
+      <button
+        type="button"
+        className="lead-primary"
+        disabled={picked.length === 0}
+        onClick={() => onSubmit(picked)}
+      >
+        Continue
+      </button>
+    </div>
+  );
+}
+
+/* End of the guided questions: summary + send */
+function LeadSummary({ msg, onAction }) {
+  const { status, lead } = msg;
+  if (status === 'replaced') return null;
+
+  return (
+    <div className="lead-summary">
+      <dl className="lead-rows">
+        {summaryRows(lead).map(([label, value]) => (
+          <div key={label} className="lead-row">
+            <dt>{label}</dt>
+            <dd>{value || '—'}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {status === 'sent' ? (
+        <p className="lead-status lead-status--ok">✓ Sent to the EduCrop team</p>
+      ) : (
+        <>
+          {status === 'error' && (
+            <p className="lead-status lead-status--err">
+              Sorry, that didn't go through. Please try again, or send it on WhatsApp.
+            </p>
+          )}
+          <div className="lead-actions">
+            <button
+              type="button"
+              className="lead-primary"
+              disabled={status === 'sending'}
+              onClick={() => onAction && onAction(msg, 'send')}
+            >
+              {status === 'sending' ? (
+                <>
+                  <Loader2 size={14} className="spin-icon" /> Sending…
+                </>
+              ) : (
+                'Send to EduCrop team'
+              )}
+            </button>
+            <a className="lead-secondary" href={whatsappLink(lead)} target="_blank" rel="noopener noreferrer">
+              WhatsApp us instead
+            </a>
+            <button
+              type="button"
+              className="lead-link"
+              disabled={status === 'sending'}
+              onClick={() => onAction && onAction(msg, 'edit')}
+            >
+              Change my details
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 function ChatHeader({
   onClear,
@@ -1352,13 +1630,18 @@ function ChatMessages({
   speechLoadingId,
   onToggleSpeak,
   onPrefetch,
+  onModulesSubmit,
+  onLeadAction,
 }) {
   return (
     <div className="chatbot-messages" role="log" aria-live="polite" aria-label="Chat messages">
-      {messages.map((msg) => (
+      {messages.map((msg, i) => (
         <MessageBubble
           key={msg.id}
           msg={msg}
+          isLatest={i === messages.length - 1}
+          onModulesSubmit={onModulesSubmit}
+          onLeadAction={onLeadAction}
           onSuggestionClick={onSuggestionClick}
           onNavigate={onNavigate}
           isSpeaking={speakingMessageId === msg.id}
