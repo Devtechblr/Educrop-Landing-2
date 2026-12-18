@@ -8,15 +8,6 @@ import './Docs.css';
 // Official @Educropblr YouTube tutorials for Parents
 const YOUTUBE_VIDEOS = [
   {
-    id: 'Z2mOs2LEP0E',
-    step: 'Master Walkthrough',
-    title: "Parent's Portal Complete Walkthrough",
-    meta: 'Comprehensive Guide · 5 mins',
-    keywords: ['parent', 'portal', 'walkthrough', 'dashboard', 'overview', 'complete', 'guide', 'school', 'journey', 'login', 'features', 'video'],
-    thumbnail: 'https://img.youtube.com/vi/Z2mOs2LEP0E/hqdefault.jpg',
-    url: 'https://www.youtube.com/watch?v=Z2mOs2LEP0E'
-  },
-  {
     id: '9p8koLMgBo4',
     step: 'Step 1/8',
     title: 'How to Register & Log In to Parent App',
@@ -98,11 +89,87 @@ const TUTORIAL_LANGUAGES = [
   { id: 'malayalam', label: 'Malayalam', native: 'മലയാളം' },
 ];
 
+// Official @Educropblr Kannada YouTube tutorials for Parents (Playlist: PLJ5x1Mn7QQbc)
+const KANNADA_YOUTUBE_VIDEOS = [
+  {
+    id: '3Jfddsur8vM',
+    step: 'Step 1/8',
+    title: "Parent's Portal Login",
+    meta: 'Kannada · Setup & Onboarding',
+    keywords: ['register', 'registration', 'login', 'log in', 'parent', 'portal', 'app', 'setup', 'onboarding', 'kannada'],
+    thumbnail: 'https://img.youtube.com/vi/3Jfddsur8vM/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=3Jfddsur8vM&list=PLJ5x1Mn7QQbc'
+  },
+  {
+    id: '4jJshBgfvFg',
+    step: 'Step 2/8',
+    title: "Parent's Dashboard",
+    meta: 'Kannada · Daily Dashboard',
+    keywords: ['child', 'school', 'day', 'dashboard', 'timetable', 'overview', 'home', 'kannada'],
+    thumbnail: 'https://img.youtube.com/vi/4jJshBgfvFg/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=4jJshBgfvFg&list=PLJ5x1Mn7QQbc'
+  },
+  {
+    id: '9bXDm6lWqek',
+    step: 'Step 3/8',
+    title: "Parent's Attendance, Announcements, Results",
+    meta: 'Kannada · Academics & Roll Call',
+    keywords: ['attendance', 'announcements', 'results', 'marks', 'grade', 'exam', 'academics', 'kannada'],
+    thumbnail: 'https://img.youtube.com/vi/9bXDm6lWqek/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=9bXDm6lWqek&list=PLJ5x1Mn7QQbc'
+  },
+  {
+    id: 'LZI9Qd07lzo',
+    step: 'Step 4/8',
+    title: "Parent's Assignments, Fees",
+    meta: 'Kannada · Fee Ledgers & Tasks',
+    keywords: ['assignments', 'homework', 'fees', 'fee', 'payment', 'receipt', 'due', 'ledger', 'kannada'],
+    thumbnail: 'https://img.youtube.com/vi/LZI9Qd07lzo/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=LZI9Qd07lzo&list=PLJ5x1Mn7QQbc'
+  },
+  {
+    id: 'eM7dvV76qBs',
+    step: 'Step 5/8',
+    title: "Parent's Calendar, Profile",
+    meta: 'Kannada · Family Profiles',
+    keywords: ['calendar', 'student', 'profile', 'sibling', 'holidays', 'events', 'kannada'],
+    thumbnail: 'https://img.youtube.com/vi/eM7dvV76qBs/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=eM7dvV76qBs&list=PLJ5x1Mn7QQbc'
+  },
+  {
+    id: 'P5P4wZJs-Ck',
+    step: 'Step 6/8',
+    title: "Parent's Leaves",
+    meta: 'Kannada · Leave Management',
+    keywords: ['leave', 'apply', 'student leave', 'sick leave', 'absence', 'approval', 'kannada'],
+    thumbnail: 'https://img.youtube.com/vi/P5P4wZJs-Ck/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=P5P4wZJs-Ck&list=PLJ5x1Mn7QQbc'
+  },
+  {
+    id: 'AYS75WhTrSw',
+    step: 'Step 7/8',
+    title: "Parent's Queries",
+    meta: 'Kannada · Teacher Communication',
+    keywords: ['message', 'chat', 'teachers', 'queries', 'query', 'replies', 'communication', 'kannada'],
+    thumbnail: 'https://img.youtube.com/vi/AYS75WhTrSw/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=AYS75WhTrSw&list=PLJ5x1Mn7QQbc'
+  },
+  {
+    id: 'U2uzcjoJ6C0',
+    step: 'Step 8/8',
+    title: "Parent's Gate Pass, Transport",
+    meta: 'Kannada · Fleet & Gate Security',
+    keywords: ['bus', 'school bus', 'gps', 'transport', 'gate pass', 'visitor', 'security', 'kannada'],
+    thumbnail: 'https://img.youtube.com/vi/U2uzcjoJ6C0/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=U2uzcjoJ6C0&list=PLJ5x1Mn7QQbc'
+  }
+];
+
 // Language-specific parent tutorial video lists; add regional YouTube entries under each key
 const TUTORIAL_VIDEOS_BY_LANGUAGE = {
   english: YOUTUBE_VIDEOS,
   tamil: [],
-  kannada: [],
+  kannada: KANNADA_YOUTUBE_VIDEOS,
   hindi: [],
   malayalam: [],
 };
