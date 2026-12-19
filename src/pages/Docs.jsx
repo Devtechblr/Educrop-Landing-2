@@ -165,12 +165,88 @@ const KANNADA_YOUTUBE_VIDEOS = [
   }
 ];
 
+// Official @Educropblr Hindi YouTube tutorials for Parents (Playlist: PLPDs63aYB0mY)
+const HINDI_YOUTUBE_VIDEOS = [
+  {
+    id: 'UASXmCWv1jg',
+    step: 'Step 1/8',
+    title: "Parent's Portal Login",
+    meta: 'Hindi · Setup & Onboarding',
+    keywords: ['register', 'registration', 'login', 'log in', 'parent', 'portal', 'app', 'setup', 'onboarding', 'hindi'],
+    thumbnail: 'https://img.youtube.com/vi/UASXmCWv1jg/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=UASXmCWv1jg&list=PLPDs63aYB0mY'
+  },
+  {
+    id: 'BI5wHqKvAvI',
+    step: 'Step 2/8',
+    title: "Parent's Dashboard",
+    meta: 'Hindi · Daily Dashboard',
+    keywords: ['child', 'school', 'day', 'dashboard', 'timetable', 'overview', 'home', 'hindi'],
+    thumbnail: 'https://img.youtube.com/vi/BI5wHqKvAvI/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=BI5wHqKvAvI&list=PLPDs63aYB0mY'
+  },
+  {
+    id: 'nyFYCWH6nCA',
+    step: 'Step 3/8',
+    title: "Parent's Attendance, Announcements, Results",
+    meta: 'Hindi · Academics & Roll Call',
+    keywords: ['attendance', 'announcements', 'results', 'marks', 'grade', 'exam', 'academics', 'hindi'],
+    thumbnail: 'https://img.youtube.com/vi/nyFYCWH6nCA/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=nyFYCWH6nCA&list=PLPDs63aYB0mY'
+  },
+  {
+    id: 'N39QSJf9Q74',
+    step: 'Step 4/8',
+    title: "Parent's Assignments, Fees",
+    meta: 'Hindi · Fee Ledgers & Tasks',
+    keywords: ['assignments', 'homework', 'fees', 'fee', 'payment', 'receipt', 'due', 'ledger', 'hindi'],
+    thumbnail: 'https://img.youtube.com/vi/N39QSJf9Q74/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=N39QSJf9Q74&list=PLPDs63aYB0mY'
+  },
+  {
+    id: 'jqJe7e-BJYw',
+    step: 'Step 5/8',
+    title: "Parent's Calendar, Profile",
+    meta: 'Hindi · Family Profiles',
+    keywords: ['calendar', 'student', 'profile', 'sibling', 'holidays', 'events', 'hindi'],
+    thumbnail: 'https://img.youtube.com/vi/jqJe7e-BJYw/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=jqJe7e-BJYw&list=PLPDs63aYB0mY'
+  },
+  {
+    id: 'jqfLiNOKW2M',
+    step: 'Step 6/8',
+    title: "Parent's Leaves",
+    meta: 'Hindi · Leave Management',
+    keywords: ['leave', 'apply', 'student leave', 'sick leave', 'absence', 'approval', 'hindi'],
+    thumbnail: 'https://img.youtube.com/vi/jqfLiNOKW2M/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=jqfLiNOKW2M&list=PLPDs63aYB0mY'
+  },
+  {
+    id: 'bRqUQpJx-Ro',
+    step: 'Step 7/8',
+    title: "Parent's Queries",
+    meta: 'Hindi · Teacher Communication',
+    keywords: ['message', 'chat', 'teachers', 'queries', 'query', 'replies', 'communication', 'hindi'],
+    thumbnail: 'https://img.youtube.com/vi/bRqUQpJx-Ro/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=bRqUQpJx-Ro&list=PLPDs63aYB0mY'
+  },
+  {
+    id: 'rqYl20sjbgQ',
+    step: 'Step 8/8',
+    title: "Parent's Gate Pass, Transport",
+    meta: 'Hindi · Fleet & Gate Security',
+    keywords: ['bus', 'school bus', 'gps', 'transport', 'gate pass', 'visitor', 'security', 'hindi'],
+    thumbnail: 'https://img.youtube.com/vi/rqYl20sjbgQ/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=rqYl20sjbgQ&list=PLPDs63aYB0mY'
+  }
+];
+
 // Language-specific parent tutorial video lists; add regional YouTube entries under each key
 const TUTORIAL_VIDEOS_BY_LANGUAGE = {
   english: YOUTUBE_VIDEOS,
   tamil: [],
   kannada: KANNADA_YOUTUBE_VIDEOS,
-  hindi: [],
+  hindi: HINDI_YOUTUBE_VIDEOS,
   malayalam: [],
 };
 
