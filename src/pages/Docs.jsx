@@ -241,10 +241,86 @@ const HINDI_YOUTUBE_VIDEOS = [
   }
 ];
 
+// Official @Educropblr Tamil YouTube tutorials for Parents (Playlist: PLBAIdDHBtVZs)
+const TAMIL_YOUTUBE_VIDEOS = [
+  {
+    id: 'Tz6SG9GA3GE',
+    step: 'Step 1/8',
+    title: "Parent's Login Portal",
+    meta: 'Tamil · Setup & Onboarding',
+    keywords: ['register', 'registration', 'login', 'log in', 'parent', 'portal', 'app', 'setup', 'onboarding', 'tamil'],
+    thumbnail: 'https://img.youtube.com/vi/Tz6SG9GA3GE/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=Tz6SG9GA3GE&list=PLBAIdDHBtVZs'
+  },
+  {
+    id: 'nnMbTis_f5A',
+    step: 'Step 2/8',
+    title: 'Parents Dashboard',
+    meta: 'Tamil · Daily Dashboard',
+    keywords: ['child', 'school', 'day', 'dashboard', 'timetable', 'overview', 'home', 'tamil'],
+    thumbnail: 'https://img.youtube.com/vi/nnMbTis_f5A/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=nnMbTis_f5A&list=PLBAIdDHBtVZs'
+  },
+  {
+    id: '9Eng5grCeeM',
+    step: 'Step 3/8',
+    title: "Parent's Attendance, Announcements, Results",
+    meta: 'Tamil · Academics & Roll Call',
+    keywords: ['attendance', 'announcements', 'results', 'marks', 'grade', 'exam', 'academics', 'tamil'],
+    thumbnail: 'https://img.youtube.com/vi/9Eng5grCeeM/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=9Eng5grCeeM&list=PLBAIdDHBtVZs'
+  },
+  {
+    id: 'IcAXO7YuRKw',
+    step: 'Step 4/8',
+    title: "Parent's Assignments, Fees",
+    meta: 'Tamil · Fee Ledgers & Tasks',
+    keywords: ['assignments', 'homework', 'fees', 'fee', 'payment', 'receipt', 'due', 'ledger', 'tamil'],
+    thumbnail: 'https://img.youtube.com/vi/IcAXO7YuRKw/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=IcAXO7YuRKw&list=PLBAIdDHBtVZs'
+  },
+  {
+    id: 'xXHUhHg8XVk',
+    step: 'Step 5/8',
+    title: "Parent's Calendar, Profile",
+    meta: 'Tamil · Family Profiles',
+    keywords: ['calendar', 'student', 'profile', 'sibling', 'holidays', 'events', 'tamil'],
+    thumbnail: 'https://img.youtube.com/vi/xXHUhHg8XVk/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=xXHUhHg8XVk&list=PLBAIdDHBtVZs'
+  },
+  {
+    id: 'avS4h-_qiLM',
+    step: 'Step 6/8',
+    title: "Parent's Leaves",
+    meta: 'Tamil · Leave Management',
+    keywords: ['leave', 'apply', 'student leave', 'sick leave', 'absence', 'approval', 'tamil'],
+    thumbnail: 'https://img.youtube.com/vi/avS4h-_qiLM/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=avS4h-_qiLM&list=PLBAIdDHBtVZs'
+  },
+  {
+    id: 'qQ-h7kXDItI',
+    step: 'Step 7/8',
+    title: "Parent's Queries",
+    meta: 'Tamil · Teacher Communication',
+    keywords: ['message', 'chat', 'teachers', 'queries', 'query', 'replies', 'communication', 'tamil'],
+    thumbnail: 'https://img.youtube.com/vi/qQ-h7kXDItI/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=qQ-h7kXDItI&list=PLBAIdDHBtVZs'
+  },
+  {
+    id: 'mfZHoSOzPsM',
+    step: 'Step 8/8',
+    title: "Parent's Gate Pass, Transport",
+    meta: 'Tamil · Fleet & Gate Security',
+    keywords: ['bus', 'school bus', 'gps', 'transport', 'gate pass', 'visitor', 'security', 'tamil'],
+    thumbnail: 'https://img.youtube.com/vi/mfZHoSOzPsM/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=mfZHoSOzPsM&list=PLBAIdDHBtVZs'
+  }
+];
+
 // Language-specific parent tutorial video lists; add regional YouTube entries under each key
 const TUTORIAL_VIDEOS_BY_LANGUAGE = {
   english: YOUTUBE_VIDEOS,
-  tamil: [],
+  tamil: TAMIL_YOUTUBE_VIDEOS,
   kannada: KANNADA_YOUTUBE_VIDEOS,
   hindi: HINDI_YOUTUBE_VIDEOS,
   malayalam: [],
