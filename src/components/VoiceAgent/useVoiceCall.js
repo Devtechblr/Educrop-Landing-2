@@ -16,6 +16,7 @@ const MAX_MESSAGE = 480; // the server accepts 500 characters
 const ANSWER_TIMEOUT = 22000;
 const INTERRUPTION_TIMEOUT = 9000; // a question asked in the middle of ours
 const SILENCE_MS = 9000; // nothing said at all
+const AUDIO_START_MS = 5000; // a clip that hasn't started by now won't
 
 // How long a pause means "finished". Numbers and wishes are spoken with gaps.
 const PAUSE_MS = { name: 1200, phone: 2200, school: 1600, place: 1300, needs: 1800, chat: 1400, default: 1000 };
@@ -71,22 +72,34 @@ export default function useVoiceCall(language) {
   /** Play one URL to the end. Rejects if it can't play. */
   const playUrl = useCallback((url) => new Promise((resolve, reject) => {
     const audio = audioRef.current;
+    let finished = false;
+    let loading = null;
+    // The same player is reused, so a late error from an interrupted clip must not
+    // touch the handlers of the clip that replaced it: each clip finishes only once.
     const done = (fn, value) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(loading);
+      audio.onplaying = null;
       audio.onended = null;
       audio.onerror = null;
       stopPlaybackRef.current = null;
       fn(value);
     };
+    audio.onplaying = () => clearTimeout(loading);
     audio.onended = () => done(resolve);
     audio.onerror = () => done(reject, new Error('audio'));
     stopPlaybackRef.current = () => {
       audio.pause();
       done(resolve);
     };
+    // On a bad connection, carry on without the recording rather than going silent
+    loading = setTimeout(() => {
+      audio.pause();
+      done(reject, new Error('slow audio'));
+    }, AUDIO_START_MS);
     audio.src = url;
-    audio.play().catch((err) => {
-      if (stopPlaybackRef.current) done(reject, err);
-    });
+    audio.play().catch((err) => done(reject, err));
   }), []);
 
   /** Speak with the device's own voice when the server voice is unavailable. */
