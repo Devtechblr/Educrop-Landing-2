@@ -3,7 +3,6 @@ import { CheckCircle, MessageCircle, Mic, Phone, PhoneOff, X } from 'lucide-reac
 import useVoiceCall, { isVoiceSupported } from './useVoiceCall';
 import AnswerInput from './AnswerInput';
 import { ROLES } from './intake';
-import { leadMessage } from './lead';
 import { LANGUAGES, getLanguage, whatsappLink } from './voiceCopy';
 import './VoiceAgent.css';
 
@@ -12,9 +11,10 @@ const LANG_KEY = 'educrop_voice_language';
 const WHATSAPP_HREF = whatsappLink('Hello EduCrop, I would like to talk to your team.');
 
 const ERRORS = {
-  mic: 'The microphone is blocked. Allow it in your browser settings, then tap the microphone.',
-  'no-mic': 'No microphone was found on this device.',
-  speech: 'Voice isn’t working in this browser right now. You can reach us on WhatsApp instead.',
+  mic: 'The microphone is blocked. Allow it in your browser settings, then tap the microphone. You can also type.',
+  'no-mic': 'No microphone was found, or another app is using it. You can type your answer.',
+  speech: 'Voice isn’t working in this browser right now. Tap the microphone to try again, or type your answer.',
+  silent: 'We couldn’t hear you. Check that your microphone is on, or type your answer.',
 };
 
 function savedLanguage() {
@@ -30,7 +30,7 @@ export default function VoiceAgent() {
   const [open, setOpen] = useState(false);
   const [langId, setLangId] = useState(savedLanguage);
   const language = getLanguage(langId);
-  const { status, caption, error, lead, leadStatus, step, start, answerByHand, hold, end, tapMic } = useVoiceCall(language);
+  const { status, caption, error, leadStatus, step, start, answerByHand, hold, end, tapMic } = useVoiceCall(language);
   const supported = isVoiceSupported();
   const inCall = status !== 'idle';
 
@@ -83,10 +83,7 @@ export default function VoiceAgent() {
             </p>
           )}
           {leadStatus === 'failed' && (
-            <div className="va-lead va-lead--failed" role="alert">
-              <span>We couldn’t send your details.</span>
-              <a href={whatsappLink(leadMessage(lead))} target="_blank" rel="noopener noreferrer">Send them on WhatsApp</a>
-            </div>
+            <p className="va-lead va-lead--failed" role="alert">We couldn’t send your details. Please try again later.</p>
           )}
 
           {!inCall && (
@@ -142,9 +139,6 @@ export default function VoiceAgent() {
               {status === 'speaking' && !step && <p className="va-hint" lang={language.id}>{language.interrupt}</p>}
               {error && <p className="va-form-error" role="alert">{ERRORS[error]}</p>}
               <div className="va-call-actions">
-                <a className="va-secondary va-whatsapp" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" onClick={end}>
-                  <MessageCircle size={16} aria-hidden="true" /> WhatsApp
-                </a>
                 <button type="button" className="va-end" onClick={end}>
                   <PhoneOff size={16} aria-hidden="true" /> <span lang={language.id}>{language.end}</span>
                 </button>

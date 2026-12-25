@@ -2,8 +2,8 @@
  * The opening questions, asked one at a time. They run in the browser with recorded
  * voices, so the next question starts at once and never waits for the AI server.
  */
-const SCHOOL_STEPS = ['role', 'name', 'phone', 'school', 'place', 'students', 'needs'];
-const PARENT_STEPS = ['role', 'name', 'phone', 'needs'];
+const SCHOOL_STEPS = ['role', 'name', 'phone', 'school', 'students'];
+const PARENT_STEPS = ['role', 'name', 'phone'];
 
 export const ROLES = ['owner', 'principal', 'teacher', 'parent'];
 
@@ -81,6 +81,37 @@ export const isPlainRefusal = (heard) => isRefusal(heard) && heard.trim().split(
 const QUESTIONS = /\?|^(?:what|how|why|when|where|which|who|can (?:you|i|we)|do you|does|is (?:it|there|this)|are you|will|tell me|explain)\b|\b(?:price|pricing|cost|how much)\b|ಬೆಲೆ|ಎಷ್ಟು|ಹೇಗೆ|ಏನು|ಯಾಕೆ|कीमत|कितन|कैसे|क्या|क्यों|விலை|எவ்வளவு|எப்படி|(?:^|\s)(?:என்ன|ஏன்)(?=\s|$)/i;
 export const isQuestion = (heard) => QUESTIONS.test(heard.trim());
 
+// Common questions with recorded answers, so they are answered at once
+const PRICE = /\b(?:price|prices|pricing|cost|costs|charges?|how much)\b|ಬೆಲೆ|ದರ|ಪ್ರೈಸ್|ಖರ್ಚು|कीमत|दाम|प्राइस|खर्च|कितने का|விலை|பிரைஸ்|செலவு/i;
+const DEMO = /\bdemo\b|\btrial\b|ಡೆಮೊ|ಡೆಮೋ|डेमो|டெமோ/i;
+const MODULES = /\bmodules?\b|\bfeatures?\b|what (?:is|does) (?:edu\s?crop|this app)|ಮಾಡ್ಯೂಲ್|ಫೀಚರ್|मॉड्यूल|फीचर|மாட்யூல்|ஃபீச்சர்|தொகுதி/i;
+
+/** "400 students" to 400; 0 if there is no number. */
+export const studentCount = (heard) => Number(toAsciiDigits(heard || '').replace(/,/g, '').match(/\d+/)?.[0]) || 0;
+
+/** No school is this small: the browser probably heard "4" for "400". */
+export const isUnlikelyCount = (count) => count > 0 && count < 20;
+
+/** The browser's guesses, best first: skip a "4 students" when "400 students" is also there. */
+export function pickStudents(guesses) {
+  if (!isUnlikelyCount(studentCount(guesses[0]))) return guesses[0];
+  return guesses.find((guess) => studentCount(guess) && !isUnlikelyCount(studentCount(guess))) || guesses[0];
+}
+
+/** The recorded line that answers this question, or null if the AI should. */
+export function commonAnswer(heard, students) {
+  if (PRICE.test(heard)) {
+    const count = studentCount(students);
+    if (!count || isUnlikelyCount(count)) return 'price';
+    if (count <= 200) return 'price250';
+    if (count <= 500) return 'price220';
+    return count <= 1000 ? 'price150' : 'price130';
+  }
+  if (DEMO.test(heard)) return 'demo';
+  // A longer question is about one module in particular
+  return MODULES.test(heard) && heard.trim().split(/\s+/).length <= 8 ? 'modules' : null;
+}
+
 const NAME_FILLER = [
   /^(?:(?:hi|hello|yes|yeah|okay|ok|sir|madam)[\s,.]+)*(?:my name is|my name's|the name is|this is|myself|i am|i'm|it's|it is)\s+/i,
   /^(?:ನಾನು\s+|ನನ್ನ\s+)?ಹೆಸರು\s+/, /^ನಾನು\s+/,
@@ -88,21 +119,21 @@ const NAME_FILLER = [
   /^(?:என்\s+|என்னுடைய\s+)?பெயர்\s+/, /^நான்\s+/,
 ];
 
-const PLACE_FILLER = [
+const SCHOOL_FILLER = [
   /^(?:(?:hi|hello|yes|yeah|okay|ok|no|sir|madam)[\s,.]+)+/i,
   /^(?:it is|it's|its|this is|that is|we are|i am|i'm)\s+/i,
   /^(?:(?:the|my|our|your)\s+)?name\s+of\s+(?:the|my|our|your)\s+(?:school|college|institution)(?:\s+is\b)?\s*/i,
   /^(?:the|my|our)\s+(?:school|college|institution)(?:'s)?(?:\s+name)?(?:\s+is\b)?\s*/i,
   /^(?:(?:school|college)\s+)?name\s+is\s+/i,
-  /^(?:located\s+)?(?:in|at|from)\s+/i,
+  /^from\s+/i,
   /^(?:ನನ್ನ|ನಮ್ಮ)\s+(?:ಶಾಲೆ|ಕಾಲೇಜ|ಸ್ಕೂಲ)\S*\s*(?:ಹೆಸರು\s*)?/,
   /^(?:मेरे|मेरा|हमारे|हमारा)\s+(?:स्कूल|कॉलेज|विद्यालय)\s*(?:का\s+नाम\s*)?/,
-  /(?:\s+में)?\s+(?:है|हैं)[।.]?$/,
+  /\s+(?:है|हैं)[।.]?$/,
   /^(?:என்\S*|எங்கள்|எங்க)\s+(?:பள்ளி|கல்லூரி|ஸ்கூல்|காலேஜ்)\S*\s*(?:பெயர்\s*|பேர்\s*)?/,
 ];
 
 /** "Our college name is City College" to "City College"; "" if they only got that far. */
-export const cleanPlace = (heard) => PLACE_FILLER.reduce((text, filler) => text.replace(filler, ''), heard.trim())
+export const cleanSchool = (heard) => SCHOOL_FILLER.reduce((text, filler) => text.replace(filler, ''), heard.trim())
   .replace(/[.।]+$/, '').trim();
 
 const words = (text) => text.toLowerCase().normalize('NFC').split(/[\s,.?!।]+/).filter(Boolean);

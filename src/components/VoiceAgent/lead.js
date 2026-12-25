@@ -1,6 +1,6 @@
 /** Customer details the agent collected: kept in memory only, and sent only with their agreement. */
 
-const FIELDS = ['name', 'phone', 'role', 'school', 'place', 'students', 'needs'];
+const FIELDS = ['name', 'phone', 'role', 'school', 'students', 'needs'];
 
 /** Add details the AI heard later. It never replaces the number the visitor gave us. */
 export function mergeLead(current, incoming) {
@@ -18,8 +18,10 @@ export function mergeLead(current, incoming) {
 
 export const canSendLead = (lead) => Boolean(lead.consent && lead.phone);
 
-/** Email the details to the EduCrop team. Resolves to true if it was sent. */
-export async function sendLead(lead, languageId, isUpdate) {
+const RETRY_AFTER_MS = [1500, 4000];
+
+/** Email the details to the EduCrop team, trying again if it fails. Resolves to true if sent. */
+export async function sendLead(lead, languageId, isUpdate, attempt = 0) {
   try {
     const res = await fetch('/.netlify/functions/contact', {
       method: 'POST',
@@ -28,21 +30,9 @@ export async function sendLead(lead, languageId, isUpdate) {
       keepalive: true, // still goes out if the visitor closes the page
     });
     const json = await res.json().catch(() => ({}));
-    return Boolean(res.ok && json.success);
-  } catch {
-    return false;
-  }
-}
-
-/** The same details as a WhatsApp message, for when the email can't be sent. */
-export function leadMessage(lead) {
-  return [
-    'Hello EduCrop, please contact me.',
-    lead.name && `Name: ${lead.name}`,
-    `Phone: +91 ${lead.phone}`,
-    lead.school && `School: ${lead.school}`,
-    lead.place && `Place: ${lead.place}`,
-    lead.students && `Students: ${lead.students}`,
-    lead.needs && `Looking for: ${lead.needs}`,
-  ].filter(Boolean).join('\n');
+    if (res.ok && json.success) return true;
+  } catch { /* offline: try again below */ }
+  if (attempt >= RETRY_AFTER_MS.length) return false;
+  await new Promise((resolve) => setTimeout(resolve, RETRY_AFTER_MS[attempt]));
+  return sendLead(lead, languageId, isUpdate, attempt + 1);
 }

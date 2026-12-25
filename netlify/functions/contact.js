@@ -43,9 +43,8 @@ function buildVoiceLeadMail(data) {
     ['Phone', `+91 ${phone}`],
     ['Role', field('role', 60) || missing],
     ['School', field('school', 200) || missing],
-    ['Place', field('place', 120) || missing],
     ['Students', field('students', 30) || missing],
-    ['Looking for', field('needs', 1000) || missing],
+    ...(field('needs', 1000) ? [['Also asked about', field('needs', 1000)]] : []),
     ['Language', LANGUAGES[data.language] || 'English'],
     ['Agreed to be contacted', `Yes, ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} (IST)`],
   ];
