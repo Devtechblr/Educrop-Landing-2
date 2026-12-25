@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle, MessageCircle, Mic, Phone, PhoneOff, X } from 'lucide-react';
 import useVoiceCall, { isVoiceSupported } from './useVoiceCall';
-import PhoneInput from './PhoneInput';
+import AnswerInput from './AnswerInput';
 import { ROLES } from './intake';
 import { leadMessage } from './lead';
 import { LANGUAGES, getLanguage, whatsappLink } from './voiceCopy';
@@ -30,7 +30,7 @@ export default function VoiceAgent() {
   const [open, setOpen] = useState(false);
   const [langId, setLangId] = useState(savedLanguage);
   const language = getLanguage(langId);
-  const { status, caption, error, lead, leadStatus, step, start, answerByHand, end, tapMic } = useVoiceCall(language);
+  const { status, caption, error, lead, leadStatus, step, start, answerByHand, hold, end, tapMic } = useVoiceCall(language);
   const supported = isVoiceSupported();
   const inCall = status !== 'idle';
 
@@ -136,8 +136,8 @@ export default function VoiceAgent() {
                   ))}
                 </div>
               )}
-              {step === 'phone' && (
-                <PhoneInput label={language.typePhone} lang={language.id} onSubmit={(phone) => answerByHand({ phone, consent: true })} />
+              {step && step !== 'role' && (
+                <AnswerInput key={step} step={step} label={language.typeAnswer} lang={language.id} onFocus={hold} onSubmit={answerByHand} />
               )}
               {status === 'speaking' && !step && <p className="va-hint" lang={language.id}>{language.interrupt}</p>}
               {error && <p className="va-form-error" role="alert">{ERRORS[error]}</p>}

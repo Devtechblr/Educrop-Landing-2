@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { sendChatMessage, fetchChatTTS, wakeServer } from '../../services/chatApi';
 import {
-  cleanName, isQuestion, isRefusal, nextStep, parseRole, spokenDigits, toAsciiDigits, toMobile,
+  cleanName, cleanPlace, isEcho, isPlainRefusal, isQuestion, isRefusal, joinTranscripts, nextStep, parseRole,
+  spokenDigits, toAsciiDigits, toMobile,
 } from './intake';
 import { canSendLead, mergeLead, sendLead } from './lead';
 import { splitForSpeech, toPlainSpeech } from './speechText';
@@ -13,9 +14,11 @@ export const isVoiceSupported = () => Boolean(getRecognition());
 
 const MAX_MESSAGE = 480; // the server accepts 500 characters
 const ANSWER_TIMEOUT = 22000;
+const INTERRUPTION_TIMEOUT = 9000; // a question asked in the middle of ours
+const SILENCE_MS = 9000; // nothing said at all
 
 // How long a pause means "finished". Numbers and wishes are spoken with gaps.
-const PAUSE_MS = { phone: 2200, needs: 1700, chat: 1300, default: 900 };
+const PAUSE_MS = { name: 1200, phone: 2200, school: 1600, place: 1300, needs: 1800, chat: 1400, default: 1000 };
 
 const lineUrl = (languageId, lineId) => `/assets/voice/${languageId}/${lineId}.mp3`;
 
@@ -52,6 +55,7 @@ export default function useVoiceCall(language) {
     const rec = recognitionRef.current;
     recognitionRef.current = null;
     if (rec) {
+      rec.onaudiostart = null;
       rec.onresult = null;
       rec.onend = null;
       rec.onerror = null;
@@ -158,7 +162,7 @@ export default function useVoiceCall(language) {
       inputMode: 'voice',
       language: language.id,
       caller: { name, role, school, place, students, needs, has_phone: Boolean(phone), asking: Boolean(stepRef.current) },
-      timeoutMs: ANSWER_TIMEOUT,
+      timeoutMs: stepRef.current ? INTERRUPTION_TIMEOUT : ANSWER_TIMEOUT,
     });
     if (callRef.current !== call) return;
     if (!result.success) {
@@ -205,6 +209,13 @@ export default function useVoiceCall(language) {
 
     triesRef.current += 1;
     const lastTry = triesRef.current >= 3;
+    // Only the first reply can be a question of theirs, so nobody gets stuck on a step
+    const asksUs = triesRef.current === 1 && isQuestion(heard);
+
+    if (current !== 'role' && !lastTry && isEcho(heard, language.lines[current])) {
+      listenRef.current?.(call);
+      return;
+    }
 
     if (current === 'phone') {
       const digits = spokenDigits(heard);
@@ -214,7 +225,7 @@ export default function useVoiceCall(language) {
         save({ phone, consent: true }, call);
         return;
       }
-      if (digits || !isQuestion(heard)) {
+      if (digits || !asksUs) {
         partialPhoneRef.current = digits.length < 10 ? digits : '';
         if (isRefusal(heard) || lastTry) save({}, call);
         else retry('phoneAgain', call);
@@ -226,20 +237,29 @@ export default function useVoiceCall(language) {
         save({ role: role || '' }, call);
         return;
       }
-      if (!isQuestion(heard)) {
+      if (!asksUs) {
         retry('role', call);
         return;
       }
-    } else if (current === 'needs' || !isQuestion(heard)) {
-      const text = toAsciiDigits(heard);
-      save({ [current]: isRefusal(heard) ? '' : (current === 'name' ? cleanName(text) : text) }, call);
+    } else if (current === 'needs' || !asksUs) {
+      let text = toAsciiDigits(heard);
+      if (current === 'name') text = cleanName(text);
+      if (current === 'school' || current === 'place') {
+        text = cleanPlace(text);
+        // "The name of my college is…" and a pause: let them finish
+        if (!text && !lastTry) {
+          listenRef.current?.(call);
+          return;
+        }
+      }
+      save({ [current]: isPlainRefusal(heard) ? '' : text }, call);
       return;
     }
 
     // They asked something of their own: answer it, then return to our question
     await askAI(heard, call);
     if (callRef.current === call) retry(current, call);
-  }, [askAI, retry, save]);
+  }, [askAI, language, retry, save]);
 
   /** The visitor said nothing: ask once more, then wait for the microphone button. */
   const nudge = useCallback(async (call) => {
@@ -257,24 +277,34 @@ export default function useVoiceCall(language) {
     const rec = new Recognition();
     rec.lang = language.speech;
     rec.interimResults = true;
-    rec.continuous = false;
+    rec.continuous = true; // we decide when they have finished, so short answers aren't cut off
     rec.maxAlternatives = 1;
 
     let heard = '';
     let blocked = '';
+    // If nothing at all is said, stop and ask again
     let pause = null;
+    const stopAfter = (ms) => {
+      clearTimeout(pause);
+      pause = setTimeout(() => {
+        try { rec.stop(); } catch { /* already stopped */ }
+      }, ms);
+    };
     const pauseMs = PAUSE_MS[stepRef.current || 'chat'] || PAUSE_MS.default;
     rec.onresult = (e) => {
-      heard = Array.from(e.results).map((r) => r[0].transcript).join(' ').trim();
-      if (!heard) return;
+      const text = joinTranscripts(Array.from(e.results, (r) => r[0].transcript));
+      if (!text) return; // some browsers finish with an empty result: keep what we have
+      heard = text;
       setCaption({ who: 'you', text: heard });
       // Don't wait for the browser to decide they have finished: it can take seconds
       const hasNumber = stepRef.current === 'phone'
         && toMobile(partialPhoneRef.current + spokenDigits(heard));
-      clearTimeout(pause);
-      pause = setTimeout(() => {
-        try { rec.stop(); } catch { /* already stopped */ }
-      }, hasNumber ? 600 : pauseMs);
+      stopAfter(hasNumber ? 600 : pauseMs);
+    };
+    // Say "listening" only once the microphone is really on, or the first word is lost
+    rec.onaudiostart = () => {
+      if (callRef.current === call) setStatus('listening');
+      stopAfter(SILENCE_MS);
     };
     rec.onerror = (e) => {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') blocked = 'mic';
@@ -300,7 +330,7 @@ export default function useVoiceCall(language) {
 
     recognitionRef.current = rec;
     setError('');
-    setStatus('listening');
+    setStatus('connecting');
     try {
       rec.start();
     } catch {
@@ -338,6 +368,14 @@ export default function useVoiceCall(language) {
     preload();
     goTo('role', callRef.current);
   }, [goTo, preload]);
+
+  /** Stop talking and listening while the visitor types. The microphone button resumes. */
+  const hold = useCallback(() => {
+    callRef.current += 1;
+    stopListening();
+    stopPlayback();
+    setStatus('paused');
+  }, [stopListening, stopPlayback]);
 
   /** Answer the current question by tapping or typing instead of speaking. */
   const answerByHand = useCallback((details) => {
@@ -381,5 +419,5 @@ export default function useVoiceCall(language) {
     stopPlayback();
   }, [stopListening, stopPlayback]);
 
-  return { status, caption, error, lead, leadStatus, step, start, answerByHand, end, tapMic };
+  return { status, caption, error, lead, leadStatus, step, start, answerByHand, hold, end, tapMic };
 }
