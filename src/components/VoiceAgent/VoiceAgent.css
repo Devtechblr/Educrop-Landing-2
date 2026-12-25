@@ -141,8 +141,7 @@ body:has(.mobile-drawer.open) .va-root { visibility: hidden; }
   line-height: 1.45;
 }
 
-.va-lead--failed { flex-wrap: wrap; justify-content: space-between; background: #fff4e5; color: #7a4100; }
-.va-lead--failed a { color: #0b6b42; text-decoration: underline; }
+.va-lead--failed { background: #fff4e5; color: #7a4100; }
 
 /* Talking */
 .va-call { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -233,7 +232,7 @@ body:has(.mobile-drawer.open) .va-root { visibility: hidden; }
 .va-caption--you { color: var(--va-muted); }
 .va-hint { margin: 6px 0 0; font-size: 13px; color: var(--va-muted); }
 
-.va-call-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 18px; }
+.va-call-actions { display: grid; width: 100%; margin-top: 18px; }
 .va-end { border: 0; background: #c62828; color: #fff; }
 .va-end:hover { background: #a61f1f; }
 

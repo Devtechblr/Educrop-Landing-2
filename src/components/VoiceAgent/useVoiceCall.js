@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { sendChatMessage, fetchChatTTS, wakeServer } from '../../services/chatApi';
 import {
-  cleanName, cleanPlace, isEcho, isPlainRefusal, isQuestion, isRefusal, joinTranscripts, nextStep, parseRole,
-  spokenDigits, toAsciiDigits, toMobile,
+  cleanName, cleanSchool, commonAnswer, isEcho, isPlainRefusal, isQuestion, isRefusal, isUnlikelyCount, joinTranscripts,
+  nextStep, parseRole, spokenDigits, studentCount, toAsciiDigits, toMobile,
 } from './intake';
 import { canSendLead, mergeLead, sendLead } from './lead';
 import { splitForSpeech, toPlainSpeech } from './speechText';
@@ -13,13 +13,16 @@ const getRecognition = () =>
 export const isVoiceSupported = () => Boolean(getRecognition());
 
 const MAX_MESSAGE = 480; // the server accepts 500 characters
-const ANSWER_TIMEOUT = 22000;
+const ANSWER_TIMEOUT = 15000;
 const INTERRUPTION_TIMEOUT = 9000; // a question asked in the middle of ours
 const SILENCE_MS = 9000; // nothing said at all
+const MIC_START_MS = 4000; // the recogniser should be listening by now
+const MIC_STOP_MS = 1500; // and should have finished this long after being told to stop
+const MAX_RESTARTS = 2;
 const AUDIO_START_MS = 5000; // a clip that hasn't started by now won't
 
 // How long a pause means "finished". Numbers and wishes are spoken with gaps.
-const PAUSE_MS = { name: 1200, phone: 2200, school: 1600, place: 1300, needs: 1800, chat: 1400, default: 1000 };
+const PAUSE_MS = { name: 1200, phone: 2200, school: 1600, chat: 1400, default: 1000 };
 
 const lineUrl = (languageId, lineId) => `/assets/voice/${languageId}/${lineId}.mp3`;
 
@@ -36,7 +39,6 @@ export default function useVoiceCall(language) {
   const [caption, setCaption] = useState({ who: 'agent', text: '' });
   const [error, setError] = useState('');
   const [leadStatus, setLeadStatus] = useState(''); // '' | sent | failed
-  const [lead, setLead] = useState({});
   const [step, setStep] = useState(null);
 
   const callRef = useRef(0);
@@ -49,6 +51,8 @@ export default function useVoiceCall(language) {
   const triesRef = useRef(0);
   const clipsRef = useRef({}); // recorded lines, downloaded ahead: { [url]: blob URL }
   const listenRef = useRef(null);
+  const micRef = useRef(null); // promise: true once the visitor has allowed the microphone
+  const restartsRef = useRef(0);
   const leadRef = useRef({});
   const sentLeadRef = useRef(''); // the details as last sent, so nothing is emailed twice
 
@@ -57,6 +61,7 @@ export default function useVoiceCall(language) {
     recognitionRef.current = null;
     if (rec) {
       rec.onaudiostart = null;
+      rec.onspeechstart = null;
       rec.onresult = null;
       rec.onend = null;
       rec.onerror = null;
@@ -161,20 +166,25 @@ export default function useVoiceCall(language) {
     const isUpdate = Boolean(sentLeadRef.current);
     sentLeadRef.current = key;
     const sent = await sendLead(details, language.id, isUpdate);
-    setLead(details);
+    if (!sent && sentLeadRef.current === key) sentLeadRef.current = ''; // try again when they hang up
     setLeadStatus(sent ? 'sent' : 'failed');
   }, [language]);
 
-  /** Ask the AI and speak its reply. */
+  /** Answer the visitor's own question: recorded if it is a common one, otherwise by the AI. */
   const askAI = useCallback(async (question, call) => {
+    const known = commonAnswer(question, leadRef.current.students);
+    if (known) {
+      await say(known, call);
+      return;
+    }
     setStatus('thinking');
     setCaption({ who: 'you', text: question });
-    const { name, role, school, place, students, needs, phone } = leadRef.current;
+    const { name, role, school, students, needs, phone } = leadRef.current;
     const result = await sendChatMessage({
       message: question.slice(0, MAX_MESSAGE),
       inputMode: 'voice',
       language: language.id,
-      caller: { name, role, school, place, students, needs, has_phone: Boolean(phone), asking: Boolean(stepRef.current) },
+      caller: { name, role, school, students, needs, has_phone: Boolean(phone), asking: Boolean(stepRef.current) },
       timeoutMs: stepRef.current ? INTERRUPTION_TIMEOUT : ANSWER_TIMEOUT,
     });
     if (callRef.current !== call) return;
@@ -254,16 +264,20 @@ export default function useVoiceCall(language) {
         retry('role', call);
         return;
       }
-    } else if (current === 'needs' || !asksUs) {
+    } else if (!asksUs) {
       let text = toAsciiDigits(heard);
       if (current === 'name') text = cleanName(text);
-      if (current === 'school' || current === 'place') {
-        text = cleanPlace(text);
+      if (current === 'school') {
+        text = cleanSchool(text);
         // "The name of my college is…" and a pause: let them finish
         if (!text && !lastTry) {
           listenRef.current?.(call);
           return;
         }
+      }
+      if (current === 'students' && triesRef.current === 1 && isUnlikelyCount(studentCount(text))) {
+        retry('students', call);
+        return;
       }
       save({ [current]: isPlainRefusal(heard) ? '' : text }, call);
       return;
@@ -281,11 +295,24 @@ export default function useVoiceCall(language) {
     await say(again ? stepRef.current || 'stillThere' : 'waiting', call);
     if (callRef.current !== call) return;
     if (again) listenRef.current?.(call);
-    else setStatus('paused');
+    else {
+      setError('silent');
+      setStatus('paused');
+    }
   }, [say]);
 
-  const listen = useCallback((call) => {
+  const listen = useCallback(async (call) => {
     stopListening();
+    setError('');
+    setStatus('connecting');
+    const allowed = await micRef.current;
+    if (callRef.current !== call) return;
+    if (allowed !== true) {
+      setError(allowed);
+      setStatus('paused');
+      return;
+    }
+
     const Recognition = getRecognition();
     const rec = new Recognition();
     rec.lang = language.speech;
@@ -294,20 +321,52 @@ export default function useVoiceCall(language) {
     rec.maxAlternatives = 1;
 
     let heard = '';
-    let blocked = '';
-    // If nothing at all is said, stop and ask again
-    let pause = null;
-    const stopAfter = (ms) => {
-      clearTimeout(pause);
-      pause = setTimeout(() => {
-        try { rec.stop(); } catch { /* already stopped */ }
-      }, ms);
+    let problem = '';
+    let finished = false;
+    let timer = null;
+
+    // Runs exactly once, whether the browser ends properly, fails, or just hangs
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      if (recognitionRef.current === rec) stopListening();
+      if (callRef.current !== call) return;
+      if (heard) {
+        silentTurnsRef.current = 0;
+        restartsRef.current = 0;
+        hearAnswer(heard, call);
+      } else if (problem === 'restart' && restartsRef.current < MAX_RESTARTS) {
+        restartsRef.current += 1;
+        setTimeout(() => callRef.current === call && listenRef.current?.(call), 250);
+      } else if (problem) {
+        restartsRef.current = 0;
+        setError(problem === 'restart' ? 'speech' : problem);
+        setStatus('paused');
+      } else {
+        nudge(call);
+      }
     };
+    const after = (ms, run) => {
+      clearTimeout(timer);
+      timer = setTimeout(run, ms);
+    };
+    const stopAfter = (ms) => after(ms, () => {
+      try { rec.stop(); } catch { /* already stopped */ }
+      after(MIC_STOP_MS, finish);
+    });
+    const giveUp = () => {
+      problem = 'restart';
+      finish();
+    };
+
     const pauseMs = PAUSE_MS[stepRef.current || 'chat'] || PAUSE_MS.default;
     rec.onresult = (e) => {
       const text = joinTranscripts(Array.from(e.results, (r) => r[0].transcript));
-      if (!text) return; // some browsers finish with an empty result: keep what we have
+      if (!text || finished) return; // some browsers finish with an empty result: keep what we have
+      const changed = text !== heard;
       heard = text;
+      if (!changed) return; // the same words confirmed: don't start the wait again
       setCaption({ who: 'you', text: heard });
       // Don't wait for the browser to decide they have finished: it can take seconds
       const hasNumber = stepRef.current === 'phone'
@@ -319,36 +378,24 @@ export default function useVoiceCall(language) {
       if (callRef.current === call) setStatus('listening');
       stopAfter(SILENCE_MS);
     };
+    // They are speaking, but the words haven't arrived yet: give it longer
+    rec.onspeechstart = () => {
+      if (!heard) stopAfter(SILENCE_MS);
+    };
     rec.onerror = (e) => {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') blocked = 'mic';
-      else if (e.error === 'audio-capture') blocked = 'no-mic';
-      else if (e.error === 'network' || e.error === 'language-not-supported') blocked = 'speech';
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') problem = 'mic';
+      else if (e.error === 'audio-capture') problem = 'no-mic';
+      else if (e.error === 'language-not-supported') problem = 'speech';
+      else if (e.error !== 'no-speech') problem = 'restart';
     };
-    rec.onend = () => {
-      clearTimeout(pause);
-      recognitionRef.current = null;
-      if (callRef.current !== call) return;
-      if (heard) {
-        silentTurnsRef.current = 0;
-        hearAnswer(heard, call);
-        return;
-      }
-      if (blocked) {
-        setError(blocked);
-        setStatus('paused');
-        return;
-      }
-      nudge(call);
-    };
+    rec.onend = finish;
 
     recognitionRef.current = rec;
-    setError('');
-    setStatus('connecting');
+    after(MIC_START_MS, giveUp);
     try {
       rec.start();
     } catch {
-      recognitionRef.current = null;
-      setStatus('paused');
+      giveUp();
     }
   }, [hearAnswer, language, nudge, stopListening]);
 
@@ -369,6 +416,18 @@ export default function useVoiceCall(language) {
     });
   }, [language]);
 
+  /** Ask for the microphone once, up front, so the prompt never swallows an answer. */
+  const askForMic = useCallback(() => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      micRef.current = Promise.resolve(true); // the recogniser will ask by itself
+      return;
+    }
+    micRef.current = navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+      stream.getTracks().forEach((track) => track.stop()); // the recogniser opens its own
+      return true;
+    }).catch((err) => (err.name === 'NotFoundError' || err.name === 'NotReadableError' ? 'no-mic' : 'mic'));
+  }, []);
+
   /** Must run inside a tap: phones only allow audio that starts from one. */
   const start = useCallback(() => {
     if (!audioRef.current) audioRef.current = new Audio();
@@ -378,9 +437,11 @@ export default function useVoiceCall(language) {
     partialPhoneRef.current = '';
     setLeadStatus('');
     setError('');
+    restartsRef.current = 0;
+    askForMic();
     preload();
     goTo('role', callRef.current);
-  }, [goTo, preload]);
+  }, [askForMic, goTo, preload]);
 
   /** Stop talking and listening while the visitor types. The microphone button resumes. */
   const hold = useCallback(() => {
@@ -414,10 +475,12 @@ export default function useVoiceCall(language) {
     if (status !== 'speaking' && status !== 'paused') return;
     callRef.current += 1;
     silentTurnsRef.current = 0;
+    restartsRef.current = 0;
+    if (error) askForMic(); // they may have just allowed or plugged in the microphone
     stopPlayback();
     if (status === 'paused' && stepRef.current) setCaption({ who: 'agent', text: language.lines[stepRef.current] });
     listenRef.current?.(callRef.current);
-  }, [language, status, stopPlayback]);
+  }, [askForMic, error, language, status, stopPlayback]);
 
   // Don't lose the details of someone who closes the page before the last question
   useEffect(() => {
@@ -432,5 +495,5 @@ export default function useVoiceCall(language) {
     stopPlayback();
   }, [stopListening, stopPlayback]);
 
-  return { status, caption, error, lead, leadStatus, step, start, answerByHand, hold, end, tapMic };
+  return { status, caption, error, leadStatus, step, start, answerByHand, hold, end, tapMic };
 }
