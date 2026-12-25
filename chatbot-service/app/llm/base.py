@@ -4,6 +4,8 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import List, Optional
 
+from app.leads import Lead
+
 
 @dataclass
 class LLMMessage:
@@ -23,6 +25,7 @@ class LLMResponse:
     suggestion_keys: Optional[List[str]] = None
     input_tokens: int = 0
     output_tokens: int = 0
+    lead: Optional[Lead] = None
 
 
 class LLMClient(ABC):

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { sendChatMessage, fetchChatTTS } from '../../services/chatApi';
+import { canSendLead, mergeLead, sendLead } from './lead';
 import { splitForSpeech, toPlainSpeech } from './speechText';
 
 const getRecognition = () =>
@@ -7,11 +8,11 @@ const getRecognition = () =>
 
 export const isVoiceSupported = () => Boolean(getRecognition());
 
-const MAX_SILENT_TURNS = 2;
 const MAX_MESSAGE = 480; // the server accepts 500 characters
 
 /**
  * Hands-free conversation: greet → listen → answer aloud → listen again.
+ * If the visitor stays silent, the agent speaks up with the next `nudges` line.
  *
  * status: idle | connecting | listening | thinking | speaking | paused
  * Every async step checks `callRef`, so anything still in flight after the
@@ -21,13 +22,19 @@ export default function useVoiceCall(language) {
   const [status, setStatus] = useState('idle');
   const [caption, setCaption] = useState({ who: 'agent', text: '' });
   const [error, setError] = useState('');
+  const [leadStatus, setLeadStatus] = useState(''); // '' | sent | failed
+  const [lead, setLead] = useState({});
 
   const callRef = useRef(0);
   const audioRef = useRef(null);
   const recognitionRef = useRef(null);
   const stopPlaybackRef = useRef(null);
   const silentTurnsRef = useRef(0);
+  const hasSpokenRef = useRef(false);
+  const agentLineRef = useRef(null); // scripted line the visitor is replying to
   const listenRef = useRef(null);
+  const leadRef = useRef({});
+  const sentLeadRef = useRef(''); // the details as last sent, so nothing is emailed twice
 
   const stopListening = useCallback(() => {
     const rec = recognitionRef.current;
@@ -105,19 +112,53 @@ export default function useVoiceCall(language) {
     clips.forEach((clip) => clip.then((url) => url && URL.revokeObjectURL(url)));
   }, [playUrl, speakOnDevice]);
 
+  /** Email the details once the visitor has agreed, if they changed since last time. */
+  const submitLead = useCallback(async () => {
+    const details = leadRef.current;
+    const key = JSON.stringify(details);
+    if (!canSendLead(details) || sentLeadRef.current === key) return;
+    const isUpdate = Boolean(sentLeadRef.current);
+    sentLeadRef.current = key;
+    const sent = await sendLead(details, language.id, isUpdate);
+    setLead(details);
+    setLeadStatus(sent ? 'sent' : 'failed');
+  }, [language]);
+
   const answer = useCallback(async (question, call) => {
     setStatus('thinking');
     setCaption({ who: 'you', text: question });
+    const agentLine = agentLineRef.current;
+    agentLineRef.current = null;
     const result = await sendChatMessage({
       message: question.slice(0, MAX_MESSAGE),
       inputMode: 'voice',
       language: language.id,
+      agentLine,
     });
+    if (result.success) leadRef.current = mergeLead(leadRef.current, result.data.lead);
+    // First send as soon as they agree; later changes go out when the call ends
+    if (!sentLeadRef.current) submitLead();
     if (callRef.current !== call) return;
     const text = result.success ? toPlainSpeech(result.data.answer) : language.trouble;
     setCaption({ who: 'agent', text });
     await speak(text, call);
     if (callRef.current === call) listenRef.current?.(call);
+  }, [language, speak, submitLead]);
+
+  /** The visitor said nothing: speak up, then listen again (or wait, after the last line). */
+  const nudge = useCallback(async (call) => {
+    // Once they are talking, don't repeat the opening questions
+    const lines = hasSpokenRef.current ? [{ text: language.stillThere }] : language.nudges;
+    const line = lines[silentTurnsRef.current];
+    silentTurnsRef.current += 1;
+    if (line?.id) agentLineRef.current = line.id;
+    const text = line ? line.text : language.waiting;
+    setStatus('thinking');
+    setCaption({ who: 'agent', text });
+    await speak(text, call);
+    if (callRef.current !== call) return;
+    if (line) listenRef.current?.(call);
+    else setStatus('paused');
   }, [language, speak]);
 
   const listen = useCallback((call) => {
@@ -145,6 +186,7 @@ export default function useVoiceCall(language) {
       if (callRef.current !== call) return;
       if (heard) {
         silentTurnsRef.current = 0;
+        hasSpokenRef.current = true;
         answer(heard, call);
         return;
       }
@@ -153,9 +195,7 @@ export default function useVoiceCall(language) {
         setStatus('paused');
         return;
       }
-      silentTurnsRef.current += 1;
-      if (silentTurnsRef.current > MAX_SILENT_TURNS) setStatus('paused');
-      else listenRef.current?.(call);
+      nudge(call);
     };
 
     recognitionRef.current = rec;
@@ -167,7 +207,7 @@ export default function useVoiceCall(language) {
       recognitionRef.current = null;
       setStatus('paused');
     }
-  }, [answer, language, stopListening]);
+  }, [answer, language, nudge, stopListening]);
 
   useEffect(() => {
     listenRef.current = listen;
@@ -179,6 +219,8 @@ export default function useVoiceCall(language) {
     callRef.current += 1;
     const call = callRef.current;
     silentTurnsRef.current = 0;
+    hasSpokenRef.current = false;
+    agentLineRef.current = 'greeting';
     setError('');
     setStatus('connecting');
     setCaption({ who: 'agent', text: language.greeting });
@@ -198,7 +240,8 @@ export default function useVoiceCall(language) {
     stopPlayback();
     setStatus('idle');
     setError('');
-  }, [stopListening, stopPlayback]);
+    submitLead();
+  }, [stopListening, stopPlayback, submitLead]);
 
   /** Microphone button: interrupt the agent, or start listening again. */
   const tapMic = useCallback(() => {
@@ -216,5 +259,5 @@ export default function useVoiceCall(language) {
     stopPlayback();
   }, [stopListening, stopPlayback]);
 
-  return { status, caption, error, start, end, tapMic };
+  return { status, caption, error, lead, leadStatus, start, end, tapMic };
 }

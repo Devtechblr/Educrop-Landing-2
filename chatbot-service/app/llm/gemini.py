@@ -8,6 +8,7 @@ from google import genai
 from google.genai import types
 
 from app.config import get_settings
+from app.leads import parse_lead
 from app.llm.base import LLMClient, LLMMessage, LLMResponse
 from app.logging_config import logger
 
@@ -27,6 +28,14 @@ class GeminiResponseSchema(BaseModel):
     suggestion_keys: Optional[List[str]] = Field(
         description="List of up to 3 keys chosen from: benefits, about, product, contact, tutorials, pricing, demo",
     )
+    # Flat strings on purpose: the Gemini schema format does not support defaults
+    lead_name: str = Field(description="Caller's name if they said it, else empty")
+    lead_phone: str = Field(description="Caller's phone number in digits if they said it, else empty")
+    lead_role: str = Field(description="Caller's role, e.g. principal, owner, parent, teacher, else empty")
+    lead_school: str = Field(description="Name and place of the caller's school if they said it, else empty")
+    lead_students: str = Field(description="Number of students in digits if they said it, else empty")
+    lead_needs: str = Field(description="Short English summary of what the caller wants, their problems, questions and price discussed, else empty")
+    lead_consent: bool = Field(description="True only if the caller clearly agreed that the team may contact them on their number")
 
 
 class GeminiLLMClient(LLMClient):
@@ -156,6 +165,7 @@ class GeminiLLMClient(LLMClient):
                 page_key: Optional[str] = None
                 answer_type: str = "answered"
                 suggestion_keys: Optional[List[str]] = None
+                lead = None
 
                 try:
                     data = json.loads(raw_text)
@@ -170,6 +180,7 @@ class GeminiLLMClient(LLMClient):
                         raw_sug = data.get("suggestion_keys")
                         if isinstance(raw_sug, list):
                             suggestion_keys = [str(k).strip() for k in raw_sug if isinstance(k, str) and k.strip()]
+                        lead = parse_lead(data)
                 except Exception as parse_err:
                     logger.warning(f"Failed to parse JSON response from Gemini: {parse_err}")
                     answer_text = raw_text.strip()
@@ -187,6 +198,7 @@ class GeminiLLMClient(LLMClient):
                     suggestion_keys=suggestion_keys,
                     input_tokens=input_tokens,
                     output_tokens=output_tokens,
+                    lead=lead,
                 )
 
             except Exception as exc:

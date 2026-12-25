@@ -44,13 +44,13 @@ class Settings(BaseSettings):
 
     # Rate limiting & session rules
     RATE_LIMIT_IP_PER_MINUTE: int = Field(
-        default=10, description="Max requests allowed per IP per minute"
+        default=20, description="Max requests allowed per IP per minute"
     )
     RATE_LIMIT_IP_PER_DAY: int = Field(
         default=100, description="Max requests allowed per IP per day"
     )
     RATE_LIMIT_SESSION_MAX: int = Field(
-        default=40, description="Max messages allowed per session_id"
+        default=80, description="Max messages allowed per session_id"
     )
 
     # Cost tracking & spend cap

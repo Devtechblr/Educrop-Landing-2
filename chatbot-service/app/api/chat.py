@@ -2,6 +2,7 @@
 
 import asyncio
 import time
+from dataclasses import asdict
 from typing import Optional
 from fastapi import APIRouter, Depends, Request, Response, status
 from fastapi.responses import JSONResponse
@@ -10,6 +11,7 @@ from app.api.schemas import (
     ActionItem,
     ChatRequest,
     ChatResponse,
+    LeadResponse,
     ErrorResponse,
     PageResponse,
     TTSRequest,
@@ -33,7 +35,7 @@ from app.knowledge import get_page_by_key
 from app.llm.base import LLMClient
 from app.llm.gemini import GeminiLLMClient
 from app.logging_config import logger
-from app.prompts import build_system_prompt
+from app.prompts import add_agent_line, build_system_prompt, keep_one_question
 
 router = APIRouter(tags=["Chat"])
 
@@ -249,13 +251,17 @@ async def chat_endpoint(
             language=request.language,
         )
         history = await history_store.get_history(request.session_id)
+        llm_message = add_agent_line(clean_message, request.agent_line)
 
         # 5. Call LLM Client
         llm_resp = await llm_client.generate_response(
             system_prompt=system_prompt,
             history=history,
-            user_message=clean_message,
+            user_message=llm_message,
         )
+
+        if request.input_mode == "voice":
+            llm_resp.answer = keep_one_question(llm_resp.answer)
 
         # 6. Record Token Usage Cost
         turn_cost = await cost_tracker.record_usage(
@@ -344,7 +350,7 @@ async def chat_endpoint(
         # 8. Save turn to history
         await history_store.add_turn(
             session_id=request.session_id,
-            user_message=clean_message,
+            user_message=llm_message,
             assistant_message=llm_resp.answer,
         )
 
@@ -363,6 +369,11 @@ async def chat_endpoint(
             answer_type=answer_type,
             actions=actions,
             suggestions=suggestions,
+            lead=(
+                LeadResponse(**asdict(llm_resp.lead))
+                if llm_resp.lead and request.input_mode == "voice"
+                else None
+            ),
         )
 
     except Exception as exc:

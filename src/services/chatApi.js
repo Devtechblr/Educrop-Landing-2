@@ -40,13 +40,14 @@ const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
  * @param {string} params.message - Message text
  * @param {string} [params.inputMode='text'] - Input mode ('text' or 'voice')
  * @param {string|null} [params.language] - Language to reply in (en, hi, kn or ta)
+ * @param {string|null} [params.agentLine] - Scripted line the visitor is answering (greeting or name)
  * @returns {Promise<{
  *   success: boolean,
  *   data?: { answer: string, answer_type: string, page: object|null, actions: Array, suggestions: Array },
  *   error?: { code: string, message: string }
  * }>}
  */
-export async function sendChatMessage({ message, inputMode = 'text', language = null }) {
+export async function sendChatMessage({ message, inputMode = 'text', language = null, agentLine = null }) {
   const sessionId = getSessionId();
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 45000);
@@ -62,6 +63,7 @@ export async function sendChatMessage({ message, inputMode = 'text', language = 
         message: message,
         input_mode: inputMode,
         ...(language ? { language } : {}),
+        ...(agentLine ? { agent_line: agentLine } : {}),
       }),
       signal: controller.signal,
     });
@@ -79,6 +81,7 @@ export async function sendChatMessage({ message, inputMode = 'text', language = 
           answer_type: payload.answer_type || 'answered',
           actions: Array.isArray(payload.actions) ? payload.actions : [],
           suggestions: Array.isArray(payload.suggestions) ? payload.suggestions : [],
+          lead: payload.lead || null,
         },
       };
     } else {

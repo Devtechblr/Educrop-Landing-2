@@ -27,35 +27,36 @@ function stripHeaderBreaks(value = '') {
 
 const LANGUAGES = { en: 'English', hi: 'Hindi', kn: 'Kannada', ta: 'Tamil' };
 
-/** "Ask for a call back" from the voice agent. Returns { error } or { mail }. */
-function buildCallbackMail(data) {
-  const name = stripHeaderBreaks(data.contactPerson || '').slice(0, 120);
-  const phone = stripHeaderBreaks(data.contactNo || '').slice(0, 30);
-  const school = stripHeaderBreaks(data.organizationName || '').slice(0, 200);
-  const time = stripHeaderBreaks(data.preferredTime || '').slice(0, 60);
+/** Customer details collected by the voice agent. Returns { error } or { mail }. */
+function buildVoiceLeadMail(data) {
+  const field = (key, max) => stripHeaderBreaks(data[key] || '').slice(0, max);
+  const name = field('name', 120);
+  const phone = field('phone', 10);
 
-  if (!name || !/^\+91 [6-9]\d{9}$/.test(phone)) {
-    return { error: 'Please enter your name and a 10-digit mobile number.' };
-  }
-  if (data.callConsent !== true) {
-    return { error: 'Please agree to receive a call.' };
+  if (!/^[6-9]\d{9}$/.test(phone) || data.consent !== true) {
+    return { error: 'A mobile number and permission to contact are required.' };
   }
 
+  const missing = '(Not given)';
   const rows = [
-    ['Name', name],
-    ['Phone', phone],
-    ['School or college', school || '(Not given)'],
-    ['Best time to call', time || 'Any time'],
+    ['Name', name || missing],
+    ['Phone', `+91 ${phone}`],
+    ['Role', field('role', 60) || missing],
+    ['School', field('school', 200) || missing],
+    ['Students', field('students', 30) || missing],
+    ['Looking for', field('needs', 1000) || missing],
     ['Language', LANGUAGES[data.language] || 'English'],
-    ['Agreed to be called', `Yes, on ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} (IST)`],
+    ['Agreed to be contacted', `Yes, ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} (IST)`],
   ];
+  const title = data.isUpdate === true ? 'Updated voice agent enquiry' : 'New voice agent enquiry';
+  const cell = 'padding: 8px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top;';
   return {
     mail: {
-      subject: `EduCrop call back request: ${name} (${phone})`,
-      text: ['New EduCrop call back request', '', ...rows.map(([k, v]) => `${k}: ${v}`)].join('\n'),
-      html: `<div style="font-family: Arial, sans-serif; color: #0f172a; max-width: 600px;"><h2 style="color: #0061ec;">New EduCrop call back request</h2><table style="width: 100%; border-collapse: collapse; font-size: 14px;">${rows
-        .map(([k, v]) => `<tr><td style="padding: 8px 12px; font-weight: 600; border-bottom: 1px solid #e2e8f0;">${k}</td><td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">${escapeHtml(v)}</td></tr>`)
-        .join('')}</table></div>`,
+      subject: `EduCrop: ${title} from ${name || `+91 ${phone}`}`,
+      text: [title, '', ...rows.map(([k, v]) => `${k}: ${v}`), '', 'Heard by voice, so please check the spelling.'].join('\n'),
+      html: `<div style="font-family: Arial, sans-serif; color: #0f172a; max-width: 600px;"><h2 style="color: #0061ec;">${title}</h2><table style="width: 100%; border-collapse: collapse; font-size: 14px;">${rows
+        .map(([k, v]) => `<tr><td style="${cell} font-weight: 600;">${k}</td><td style="${cell}">${escapeHtml(v)}</td></tr>`)
+        .join('')}</table><p style="font-size: 13px; color: #475569;">Heard by voice, so please check the spelling.</p></div>`,
     },
   };
 }
@@ -75,9 +76,9 @@ export const handler = async (event) => {
     return jsonResponse(400, { success: false, error: 'Invalid request payload' });
   }
 
-  const callback = data?.requestType === 'callback' ? buildCallbackMail(data) : null;
-  if (callback?.error) {
-    return jsonResponse(400, { success: false, error: callback.error });
+  const voiceLead = data?.requestType === 'voice-lead' ? buildVoiceLeadMail(data) : null;
+  if (voiceLead?.error) {
+    return jsonResponse(400, { success: false, error: voiceLead.error });
   }
 
   const organizationName = String(data.organizationName || '').trim().slice(0, 200);
@@ -87,11 +88,11 @@ export const handler = async (event) => {
   const studentCount = String(data.studentCount || '').trim().slice(0, 30);
   const message = String(data.message || '').trim().slice(0, 4000);
 
-  if (!callback && (!organizationName || !mailId || !contactPerson || !contactNo || !studentCount)) {
+  if (!voiceLead && (!organizationName || !mailId || !contactPerson || !contactNo || !studentCount)) {
     return jsonResponse(400, { success: false, error: 'Please fill in all required fields.' });
   }
 
-  if (!callback && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailId)) {
+  if (!voiceLead && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailId)) {
     return jsonResponse(400, { success: false, error: 'Please enter a valid email address.' });
   }
 
@@ -101,6 +102,7 @@ export const handler = async (event) => {
     SMTP_USER,
     SMTP_PASS,
     MAIL_TO,
+    VOICE_LEAD_TO = 'Educropblr@gmail.com', // customer details from the voice agent
   } = process.env;
 
   if (!SMTP_USER || !SMTP_PASS) {
@@ -152,8 +154,8 @@ export const handler = async (event) => {
   try {
     await transporter.sendMail({
       from: `"EduCrop Website" <${SMTP_USER}>`,
-      to: MAIL_TO || SMTP_USER,
-      ...(callback?.mail || {
+      to: voiceLead ? VOICE_LEAD_TO : MAIL_TO || SMTP_USER,
+      ...(voiceLead?.mail || {
         replyTo: mailId,
         subject: `EduCrop Inquiry: ${safeSubjectOrg} (${safePerson})`,
         text: textBody,

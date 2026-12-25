@@ -10,7 +10,7 @@
 }
 
 .va-root button { font-family: inherit; cursor: pointer; }
-.va-root :is(button, a, input, select):focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.va-root :is(button, a):focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 
 .va-launcher {
   position: fixed;
@@ -84,7 +84,7 @@ body:has(.mobile-drawer.open) .va-root { visibility: hidden; }
 
 .va-close:hover { background: rgba(255, 255, 255, 0.26); }
 
-.va-home, .va-call, .va-form, .va-done { padding: 20px; }
+.va-home, .va-call { padding: 20px; }
 .va-home { display: grid; gap: 16px; }
 
 .va-langs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -122,10 +122,27 @@ body:has(.mobile-drawer.open) .va-root { visibility: hidden; }
 
 .va-secondary { border: 1.5px solid var(--va-line); background: #fff; color: var(--va-navy); }
 .va-secondary:hover { border-color: var(--va-blue); }
-.va-other { display: grid; gap: 8px; }
+.va-whatsapp { border-color: #0b7a4b; color: #0b6b42; }
+.va-whatsapp:hover { border-color: #0b7a4b; background: #effaf4; }
 
-.va-note, .va-privacy { margin: 0; font-size: 14px; line-height: 1.55; color: var(--va-muted); }
-.va-privacy { font-size: 12.5px; }
+.va-note { margin: 0; font-size: 14px; line-height: 1.55; color: var(--va-muted); }
+
+.va-lead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 20px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #effaf4;
+  color: #0b6b42;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.va-lead--failed { flex-wrap: wrap; justify-content: space-between; background: #fff4e5; color: #7a4100; }
+.va-lead--failed a { color: #0b6b42; text-decoration: underline; }
 
 /* Talking */
 .va-call { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -190,51 +207,7 @@ body:has(.mobile-drawer.open) .va-root { visibility: hidden; }
 .va-end { border: 0; background: #c62828; color: #fff; }
 .va-end:hover { background: #a61f1f; }
 
-/* Call back form */
-.va-form { display: grid; gap: 14px; }
-
-.va-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  justify-self: start;
-  min-height: 32px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #0050c4;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.va-field { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; }
-
-.va-field :is(input, select) {
-  width: 100%;
-  box-sizing: border-box;
-  height: 46px;
-  padding: 0 12px;
-  border: 1.5px solid #c3d3f0;
-  border-radius: 12px;
-  background: #fff;
-  color: var(--va-ink);
-  font-family: inherit;
-  font-size: 16px; /* below 16px, iPhones zoom the page on focus */
-}
-
-.va-field input[aria-invalid='true'] { border-color: #c62828; }
-.va-field em, .va-form-error { margin: 0; font-size: 13px; font-style: normal; font-weight: 500; line-height: 1.5; color: #b71c1c; }
-
-.va-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--va-muted); }
-.va-consent input { flex-shrink: 0; width: 20px; height: 20px; margin: 0; accent-color: var(--va-blue); }
-
-.va-done { display: grid; justify-items: center; gap: 8px; text-align: center; }
-.va-done > svg { color: #0a8f5b; }
-.va-done h3 { margin: 0; font-size: 18px; }
-.va-done p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.55; color: var(--va-muted); }
-
-.va-spin { animation: va-spin 0.9s linear infinite; }
-@keyframes va-spin { to { transform: rotate(360deg); } }
+.va-form-error { margin: 8px 0 0; font-size: 13px; font-weight: 500; line-height: 1.5; color: #b71c1c; }
 
 @media (max-width: 480px) {
   .va-launcher { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
