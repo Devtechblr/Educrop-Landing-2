@@ -35,7 +35,7 @@ from app.knowledge import get_page_by_key
 from app.llm.base import LLMClient
 from app.llm.gemini import GeminiLLMClient
 from app.logging_config import logger
-from app.prompts import add_agent_line, build_system_prompt, keep_one_question
+from app.prompts import build_system_prompt, keep_one_question
 
 router = APIRouter(tags=["Chat"])
 
@@ -249,15 +249,15 @@ async def chat_endpoint(
             input_mode=request.input_mode,
             visitor_role=request.visitor_role,
             language=request.language,
+            caller=request.caller.model_dump() if request.caller else None,
         )
         history = await history_store.get_history(request.session_id)
-        llm_message = add_agent_line(clean_message, request.agent_line)
 
         # 5. Call LLM Client
         llm_resp = await llm_client.generate_response(
             system_prompt=system_prompt,
             history=history,
-            user_message=llm_message,
+            user_message=clean_message,
         )
 
         if request.input_mode == "voice":
@@ -350,7 +350,7 @@ async def chat_endpoint(
         # 8. Save turn to history
         await history_store.add_turn(
             session_id=request.session_id,
-            user_message=llm_message,
+            user_message=clean_message,
             assistant_message=llm_resp.answer,
         )
 

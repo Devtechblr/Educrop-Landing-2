@@ -1,0 +1,92 @@
+/**
+ * The opening questions, asked one at a time. They run in the browser with recorded
+ * voices, so the next question starts at once and never waits for the AI server.
+ */
+const SCHOOL_STEPS = ['role', 'name', 'phone', 'school', 'place', 'students', 'needs'];
+const PARENT_STEPS = ['role', 'name', 'phone', 'needs'];
+
+export const ROLES = ['owner', 'principal', 'teacher', 'parent'];
+
+export function nextStep(step, role) {
+  const steps = role === 'parent' ? PARENT_STEPS : SCHOOL_STEPS;
+  return steps[steps.indexOf(step) + 1] || null;
+}
+
+// "Head teacher" must match principal before teacher
+const ROLE_WORDS = [
+  ['principal', /principal|head\s?master|head\s?mistress|head teacher|vice.?principal|ಪ್ರಿನ್ಸಿಪಾಲ್|ಪ್ರಿನ್ಸಿಪಲ್|ಪ್ರಾಂಶುಪಾಲ|ಮುಖ್ಯ\s?(?:ಶಿಕ್ಷಕ|ೋಪಾಧ್ಯಾಯ)|ಮುಖ್ಯೋಪಾಧ್ಯಾಯ|प्रिंसिपल|प्रिंसीपल|प्रधानाचार्य|प्रधानाध्यापक|हेड\s?मास्टर|பிரின்சிபால்|பிரின்சிபல்|முதல்வர்|தலைமை\s?ஆசிரிய/i],
+  ['owner', /owner|own (?:a|the|this)|chairman|chairperson|founder|director|management|trustee|correspondent|run a (?:school|college)|ಮಾಲೀಕ|ಮಾಲಿಕ|ಓನರ್|ಸಂಸ್ಥಾಪಕ|ಅಧ್ಯಕ್ಷ|मालिक|ओनर|संस्थापक|चेयरमैन|डायरेक्टर|உரிமையாளர்|ஓனர்|நிறுவனர்|தாளாளர்/i],
+  ['teacher', /teacher|lecturer|professor|ಶಿಕ್ಷಕ|ಟೀಚರ್|ಅಧ್ಯಾಪಕ|ಉಪನ್ಯಾಸಕ|शिक्षक|शिक्षिका|टीचर|अध्यापक|अध्यापिका|ஆசிரிய|டீச்சர்/i],
+  ['parent', /parent|father|mother|\b(?:dad|mom|mum)\b|guardian|my (?:son|daughter|child|kid)|ಪೋಷಕ|ಪಾಲಕ|ತಂದೆ|ತಾಯಿ|ಪೇರೆಂಟ್|अभिभावक|माता|पिता|पापा|मम्मी|पेरेंट|பெற்றோர்|அப்பா|அம்மா|பேரண்ட்/i],
+];
+
+export const parseRole = (heard) => ROLE_WORDS.find(([, words]) => words.test(heard))?.[0] || null;
+
+const DIGIT_WORDS = [
+  ['0', 'zero oh o ಸೊನ್ನೆ ಶೂನ್ಯ ಝೀರೋ ಜೀರೋ ಜೀರೊ शून्य ज़ीरो जीरो பூஜ்ஜியம் பூஜ்யம் ஜீரோ சைபர்'],
+  ['1', 'one ಒಂದು ಒನ್ ವನ್ एक वन ஒன்று ஒண்ணு ஒன்னு ஒன்'],
+  ['2', 'two to too ಎರಡು ಟೂ ಟು दो टू இரண்டு ரெண்டு டூ'],
+  ['3', 'three ಮೂರು ತ್ರೀ ಥ್ರೀ तीन थ्री மூன்று மூணு த்ரீ'],
+  ['4', 'four for ನಾಲ್ಕು ಫೋರ್ चार फोर நான்கு நாலு ஃபோர் போர்'],
+  ['5', 'five ಐದು ಫೈವ್ पांच पाँच फाइव ஐந்து அஞ்சு ஃபைவ் பைவ்'],
+  ['6', 'six ಆರು ಸಿಕ್ಸ್ छह छः छे सिक्स ஆறு சிக்ஸ்'],
+  ['7', 'seven ಏಳು ಸೆವೆನ್ ಸೆವನ್ सात सेवन ஏழு செவன்'],
+  ['8', 'eight ate ಎಂಟು ಎಯ್ಟ್ ಏಟ್ आठ एट எட்டு எயிட் எய்ட்'],
+  ['9', 'nine ಒಂಬತ್ತು ನೈನ್ नौ नाइन ஒன்பது நைன்'],
+];
+const WORD_TO_DIGIT = new Map(DIGIT_WORDS.flatMap(([d, words]) => words.split(' ').map((w) => [w.normalize('NFC'), d])));
+const REPEATS = new Map([
+  ...['double', 'ಡಬಲ್', 'डबल', 'டபுள்'].map((w) => [w, 2]),
+  ...['triple', 'ಟ್ರಿಪಲ್', 'ट्रिपल', 'டிரிபிள்'].map((w) => [w, 3]),
+]);
+const ZEROS = [0x0966, 0x0be6, 0x0ce6]; // Devanagari, Tamil and Kannada digit zero
+
+/** Kannada, Hindi and Tamil numerals to 0-9. */
+export const toAsciiDigits = (text) => text.replace(/[\u0966-\u096f\u0be6-\u0bef\u0ce6-\u0cef]/g, (ch) => {
+  const code = ch.codePointAt(0);
+  return String(code - ZEROS.find((zero) => code >= zero && code < zero + 10));
+});
+
+/** Every digit in what was said: "nine double eight", "98765 43210", "ಒಂಬತ್ತು ಎಂಟು". */
+export function spokenDigits(heard) {
+  let out = '';
+  let repeat = 1;
+  toAsciiDigits(heard).normalize('NFC').toLowerCase().split(/[\s,.\-–]+/).forEach((word) => {
+    if (REPEATS.has(word)) {
+      repeat = REPEATS.get(word);
+      return;
+    }
+    const digits = WORD_TO_DIGIT.get(word) ?? word.replace(/\D/g, '');
+    if (digits) out += digits[0].repeat(repeat) + digits.slice(1);
+    repeat = 1;
+  });
+  return out;
+}
+
+/** A 10-digit Indian mobile number, or null. */
+export function toMobile(digits) {
+  let d = digits;
+  if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  return /^[6-9]\d{9}$/.test(d) ? d : null;
+}
+
+const REFUSALS = /^(?:no|nope|skip|later|not now)\b|don'?t want|won'?t|ಬೇಡ|ಕೊಡಲ್ಲ|ಹೇಳಲ್ಲ|नहीं|மாட்டேன்|வேண்டாம்|இல்லை/i;
+export const isRefusal = (heard) => REFUSALS.test(heard.trim());
+
+// A question of the visitor's own, in the middle of ours
+const QUESTIONS = /\?|^(?:what|how|why|when|where|which|who|can (?:you|i|we)|do you|does|is (?:it|there|this)|are you|will|tell me|explain)\b|\b(?:price|pricing|cost|how much)\b|ಬೆಲೆ|ಎಷ್ಟು|ಹೇಗೆ|ಏನು|ಯಾಕೆ|कीमत|कितन|कैसे|क्या|क्यों|விலை|எவ்வளவு|எப்படி|என்ன|ஏன்/i;
+export const isQuestion = (heard) => QUESTIONS.test(heard.trim());
+
+const NAME_FILLER = [
+  /^(?:(?:hi|hello|yes|yeah|okay|ok|sir|madam)[\s,.]+)*(?:my name is|my name's|the name is|this is|myself|i am|i'm|it's|it is)\s+/i,
+  /^(?:ನಾನು\s+|ನನ್ನ\s+)?ಹೆಸರು\s+/, /^ನಾನು\s+/,
+  /^(?:मेरा\s+)?नाम\s+/, /^मैं\s+/, /\s+(?:है|हूँ|हूं)[।.]?$/,
+  /^(?:என்\s+|என்னுடைய\s+)?பெயர்\s+/, /^நான்\s+/,
+];
+
+/** "My name is Ravi" to "Ravi". */
+export function cleanName(heard) {
+  const name = NAME_FILLER.reduce((text, filler) => text.replace(filler, ''), heard.trim()).replace(/[.।]+$/, '').trim();
+  return name || heard.trim();
+}

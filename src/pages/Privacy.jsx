@@ -62,7 +62,7 @@ const Privacy = () => {
                 Your browser turns your speech into text, and the company that makes your browser may process your voice to do this. We receive the text, not a recording of your voice. The text is processed by Google to prepare the replies. The spoken replies are made by Google or, as a backup, Microsoft. The conversation is kept for a short time so the assistant can follow the conversation.
               </p>
               <p>
-                The assistant may ask for your name, role, school, number of students, what you are looking for and your phone number. You can choose not to share any of these. If you agree to be contacted, these details are emailed to our team so we can reply to your enquiry. If you do not agree, they are not emailed to our team.
+                The assistant may ask for your name, role, school, number of students, what you are looking for and your phone number. You can choose not to share any of these. It asks for your phone number so our team can contact you. If you give it, these details are emailed to our team so we can reply to your enquiry. If you do not give it, they are not emailed to our team.
               </p>
               <p>
                 You can change your mind at any time by contacting us and asking us to stop contacting you or to delete your details. Please do not share passwords, OTPs, payment details or information about individual children with the assistant.

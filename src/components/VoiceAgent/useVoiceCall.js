@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { sendChatMessage, fetchChatTTS } from '../../services/chatApi';
+import { sendChatMessage, fetchChatTTS, wakeServer } from '../../services/chatApi';
+import {
+  cleanName, isQuestion, isRefusal, nextStep, parseRole, spokenDigits, toAsciiDigits, toMobile,
+} from './intake';
 import { canSendLead, mergeLead, sendLead } from './lead';
 import { splitForSpeech, toPlainSpeech } from './speechText';
 
@@ -9,10 +12,16 @@ const getRecognition = () =>
 export const isVoiceSupported = () => Boolean(getRecognition());
 
 const MAX_MESSAGE = 480; // the server accepts 500 characters
+const ANSWER_TIMEOUT = 22000;
+
+// How long a pause means "finished". Numbers and wishes are spoken with gaps.
+const PAUSE_MS = { phone: 2200, needs: 1700, chat: 1300, default: 900 };
+
+const lineUrl = (languageId, lineId) => `/assets/voice/${languageId}/${lineId}.mp3`;
 
 /**
- * Hands-free conversation: greet → listen → answer aloud → listen again.
- * If the visitor stays silent, the agent speaks up with the next `nudges` line.
+ * Hands-free conversation. First the opening questions (intake.js), one at a time, then
+ * open talk with the AI. The details are emailed to the team after the last question.
  *
  * status: idle | connecting | listening | thinking | speaking | paused
  * Every async step checks `callRef`, so anything still in flight after the
@@ -24,14 +33,17 @@ export default function useVoiceCall(language) {
   const [error, setError] = useState('');
   const [leadStatus, setLeadStatus] = useState(''); // '' | sent | failed
   const [lead, setLead] = useState({});
+  const [step, setStep] = useState(null);
 
   const callRef = useRef(0);
   const audioRef = useRef(null);
   const recognitionRef = useRef(null);
   const stopPlaybackRef = useRef(null);
   const silentTurnsRef = useRef(0);
-  const hasSpokenRef = useRef(false);
-  const agentLineRef = useRef(null); // scripted line the visitor is replying to
+  const stepRef = useRef(null); // opening question being asked; null in open talk
+  const partialPhoneRef = useRef('');
+  const triesRef = useRef(0);
+  const clipsRef = useRef({}); // recorded lines, downloaded ahead: { [url]: blob URL }
   const listenRef = useRef(null);
   const leadRef = useRef({});
   const sentLeadRef = useRef(''); // the details as last sent, so nothing is emailed twice
@@ -112,6 +124,18 @@ export default function useVoiceCall(language) {
     clips.forEach((clip) => clip.then((url) => url && URL.revokeObjectURL(url)));
   }, [playUrl, speakOnDevice]);
 
+  /** Say one of the recorded lines. */
+  const say = useCallback(async (lineId, call) => {
+    const url = lineUrl(language.id, lineId);
+    setCaption({ who: 'agent', text: language.lines[lineId] });
+    setStatus('speaking');
+    try {
+      await playUrl(clipsRef.current[url] || url);
+    } catch {
+      if (callRef.current === call) await speakOnDevice(language.lines[lineId]);
+    }
+  }, [language, playUrl, speakOnDevice]);
+
   /** Email the details once the visitor has agreed, if they changed since last time. */
   const submitLead = useCallback(async () => {
     const details = leadRef.current;
@@ -124,42 +148,108 @@ export default function useVoiceCall(language) {
     setLeadStatus(sent ? 'sent' : 'failed');
   }, [language]);
 
-  const answer = useCallback(async (question, call) => {
+  /** Ask the AI and speak its reply. */
+  const askAI = useCallback(async (question, call) => {
     setStatus('thinking');
     setCaption({ who: 'you', text: question });
-    const agentLine = agentLineRef.current;
-    agentLineRef.current = null;
+    const { name, role, school, place, students, needs, phone } = leadRef.current;
     const result = await sendChatMessage({
       message: question.slice(0, MAX_MESSAGE),
       inputMode: 'voice',
       language: language.id,
-      agentLine,
+      caller: { name, role, school, place, students, needs, has_phone: Boolean(phone), asking: Boolean(stepRef.current) },
+      timeoutMs: ANSWER_TIMEOUT,
     });
-    if (result.success) leadRef.current = mergeLead(leadRef.current, result.data.lead);
-    // First send as soon as they agree; later changes go out when the call ends
-    if (!sentLeadRef.current) submitLead();
     if (callRef.current !== call) return;
-    const text = result.success ? toPlainSpeech(result.data.answer) : language.trouble;
+    if (!result.success) {
+      await say('trouble', call);
+      return;
+    }
+    // While our questions are running, their own answers are the ones to trust
+    if (!stepRef.current) leadRef.current = mergeLead(leadRef.current, result.data.lead);
+    const text = toPlainSpeech(result.data.answer);
     setCaption({ who: 'agent', text });
     await speak(text, call);
-    if (callRef.current === call) listenRef.current?.(call);
-  }, [language, speak, submitLead]);
+  }, [language, say, speak]);
 
-  /** The visitor said nothing: speak up, then listen again (or wait, after the last line). */
+  /** Move to an opening question, or into open talk when `next` is null. */
+  const goTo = useCallback(async (next, call) => {
+    stepRef.current = next;
+    setStep(next);
+    triesRef.current = 0;
+    silentTurnsRef.current = 0;
+    if (!next) submitLead();
+    await say(next || (leadRef.current.phone ? 'thanks' : 'thanksNoPhone'), call);
+    if (callRef.current === call) listenRef.current?.(call);
+  }, [say, submitLead]);
+
+  /** Save the answer to the current question and ask the next one. */
+  const save = useCallback((details, call) => {
+    leadRef.current = { ...leadRef.current, ...details };
+    return goTo(nextStep(stepRef.current, leadRef.current.role), call);
+  }, [goTo]);
+
+  /** Say a line again and keep listening for the same question. */
+  const retry = useCallback(async (lineId, call) => {
+    await say(lineId, call);
+    if (callRef.current === call) listenRef.current?.(call);
+  }, [say]);
+
+  const hearAnswer = useCallback(async (heard, call) => {
+    const current = stepRef.current;
+    if (!current) {
+      await askAI(heard, call);
+      if (callRef.current === call) listenRef.current?.(call);
+      return;
+    }
+
+    triesRef.current += 1;
+    const lastTry = triesRef.current >= 3;
+
+    if (current === 'phone') {
+      const digits = spokenDigits(heard);
+      // People often say five digits, pause, then the other five
+      const phone = toMobile(digits) || toMobile(partialPhoneRef.current + digits);
+      if (phone) {
+        save({ phone, consent: true }, call);
+        return;
+      }
+      if (digits || !isQuestion(heard)) {
+        partialPhoneRef.current = digits.length < 10 ? digits : '';
+        if (isRefusal(heard) || lastTry) save({}, call);
+        else retry('phoneAgain', call);
+        return;
+      }
+    } else if (current === 'role') {
+      const role = parseRole(heard);
+      if (role || lastTry) {
+        save({ role: role || '' }, call);
+        return;
+      }
+      if (!isQuestion(heard)) {
+        retry('role', call);
+        return;
+      }
+    } else if (current === 'needs' || !isQuestion(heard)) {
+      const text = toAsciiDigits(heard);
+      save({ [current]: isRefusal(heard) ? '' : (current === 'name' ? cleanName(text) : text) }, call);
+      return;
+    }
+
+    // They asked something of their own: answer it, then return to our question
+    await askAI(heard, call);
+    if (callRef.current === call) retry(current, call);
+  }, [askAI, retry, save]);
+
+  /** The visitor said nothing: ask once more, then wait for the microphone button. */
   const nudge = useCallback(async (call) => {
-    // Once they are talking, don't repeat the opening questions
-    const lines = hasSpokenRef.current ? [{ text: language.stillThere }] : language.nudges;
-    const line = lines[silentTurnsRef.current];
     silentTurnsRef.current += 1;
-    if (line?.id) agentLineRef.current = line.id;
-    const text = line ? line.text : language.waiting;
-    setStatus('thinking');
-    setCaption({ who: 'agent', text });
-    await speak(text, call);
+    const again = silentTurnsRef.current === 1;
+    await say(again ? stepRef.current || 'stillThere' : 'waiting', call);
     if (callRef.current !== call) return;
-    if (line) listenRef.current?.(call);
+    if (again) listenRef.current?.(call);
     else setStatus('paused');
-  }, [language, speak]);
+  }, [say]);
 
   const listen = useCallback((call) => {
     stopListening();
@@ -172,9 +262,19 @@ export default function useVoiceCall(language) {
 
     let heard = '';
     let blocked = '';
+    let pause = null;
+    const pauseMs = PAUSE_MS[stepRef.current || 'chat'] || PAUSE_MS.default;
     rec.onresult = (e) => {
       heard = Array.from(e.results).map((r) => r[0].transcript).join(' ').trim();
-      if (heard) setCaption({ who: 'you', text: heard });
+      if (!heard) return;
+      setCaption({ who: 'you', text: heard });
+      // Don't wait for the browser to decide they have finished: it can take seconds
+      const hasNumber = stepRef.current === 'phone'
+        && toMobile(partialPhoneRef.current + spokenDigits(heard));
+      clearTimeout(pause);
+      pause = setTimeout(() => {
+        try { rec.stop(); } catch { /* already stopped */ }
+      }, hasNumber ? 600 : pauseMs);
     };
     rec.onerror = (e) => {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') blocked = 'mic';
@@ -182,12 +282,12 @@ export default function useVoiceCall(language) {
       else if (e.error === 'network' || e.error === 'language-not-supported') blocked = 'speech';
     };
     rec.onend = () => {
+      clearTimeout(pause);
       recognitionRef.current = null;
       if (callRef.current !== call) return;
       if (heard) {
         silentTurnsRef.current = 0;
-        hasSpokenRef.current = true;
-        answer(heard, call);
+        hearAnswer(heard, call);
         return;
       }
       if (blocked) {
@@ -207,38 +307,53 @@ export default function useVoiceCall(language) {
       recognitionRef.current = null;
       setStatus('paused');
     }
-  }, [answer, language, nudge, stopListening]);
+  }, [hearAnswer, language, nudge, stopListening]);
 
   useEffect(() => {
     listenRef.current = listen;
   }, [listen]);
 
+  /** Download this language's lines, so each question can play the moment it is needed. */
+  const preload = useCallback(() => {
+    wakeServer();
+    Object.keys(language.lines).forEach(async (lineId) => {
+      const url = lineUrl(language.id, lineId);
+      if (clipsRef.current[url]) return;
+      try {
+        const res = await fetch(url);
+        if (res.ok) clipsRef.current[url] = URL.createObjectURL(await res.blob());
+      } catch { /* it will be loaded when needed */ }
+    });
+  }, [language]);
+
   /** Must run inside a tap: phones only allow audio that starts from one. */
-  const start = useCallback(async () => {
+  const start = useCallback(() => {
     if (!audioRef.current) audioRef.current = new Audio();
     callRef.current += 1;
-    const call = callRef.current;
-    silentTurnsRef.current = 0;
-    hasSpokenRef.current = false;
-    agentLineRef.current = 'greeting';
+    leadRef.current = {};
+    sentLeadRef.current = '';
+    partialPhoneRef.current = '';
+    setLeadStatus('');
     setError('');
-    setStatus('connecting');
-    setCaption({ who: 'agent', text: language.greeting });
-    try {
-      const playing = playUrl(`/assets/voice/greeting-${language.id}.wav`);
-      setStatus('speaking');
-      await playing;
-    } catch {
-      if (callRef.current === call) await speakOnDevice(language.greeting);
-    }
-    if (callRef.current === call) listenRef.current?.(call);
-  }, [language, playUrl, speakOnDevice]);
+    preload();
+    goTo('role', callRef.current);
+  }, [goTo, preload]);
+
+  /** Answer the current question by tapping or typing instead of speaking. */
+  const answerByHand = useCallback((details) => {
+    callRef.current += 1;
+    stopListening();
+    stopPlayback();
+    setError('');
+    save(details, callRef.current);
+  }, [save, stopListening, stopPlayback]);
 
   const end = useCallback(() => {
     callRef.current += 1;
     stopListening();
     stopPlayback();
     setStatus('idle');
+    setStep(null);
     setError('');
     submitLead();
   }, [stopListening, stopPlayback, submitLead]);
@@ -249,8 +364,15 @@ export default function useVoiceCall(language) {
     callRef.current += 1;
     silentTurnsRef.current = 0;
     stopPlayback();
+    if (status === 'paused' && stepRef.current) setCaption({ who: 'agent', text: language.lines[stepRef.current] });
     listenRef.current?.(callRef.current);
-  }, [status, stopPlayback]);
+  }, [language, status, stopPlayback]);
+
+  // Don't lose the details of someone who closes the page before the last question
+  useEffect(() => {
+    window.addEventListener('pagehide', submitLead);
+    return () => window.removeEventListener('pagehide', submitLead);
+  }, [submitLead]);
 
   // Hang up if the widget goes away
   useEffect(() => () => {
@@ -259,5 +381,5 @@ export default function useVoiceCall(language) {
     stopPlayback();
   }, [stopListening, stopPlayback]);
 
-  return { status, caption, error, lead, leadStatus, start, end, tapMic };
+  return { status, caption, error, lead, leadStatus, step, start, answerByHand, end, tapMic };
 }
