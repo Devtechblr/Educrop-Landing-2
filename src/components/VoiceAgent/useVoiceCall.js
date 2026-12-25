@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { sendChatMessage, fetchChatTTS, wakeServer } from '../../services/chatApi';
 import {
   cleanName, cleanSchool, commonAnswer, isEcho, isPlainRefusal, isQuestion, isRefusal, isUnlikelyCount, joinTranscripts,
-  nextStep, parseRole, spokenDigits, studentCount, toAsciiDigits, toMobile,
+  nextStep, parseRole, pickStudents, spokenDigits, studentCount, toAsciiDigits, toMobile,
 } from './intake';
 import { canSendLead, mergeLead, sendLead } from './lead';
 import { splitForSpeech, toPlainSpeech } from './speechText';
@@ -318,7 +318,8 @@ export default function useVoiceCall(language) {
     rec.lang = language.speech;
     rec.interimResults = true;
     rec.continuous = true; // we decide when they have finished, so short answers aren't cut off
-    rec.maxAlternatives = 1;
+    const isCount = stepRef.current === 'students';
+    rec.maxAlternatives = isCount ? 5 : 1;
 
     let heard = '';
     let problem = '';
@@ -362,7 +363,9 @@ export default function useVoiceCall(language) {
 
     const pauseMs = PAUSE_MS[stepRef.current || 'chat'] || PAUSE_MS.default;
     rec.onresult = (e) => {
-      const text = joinTranscripts(Array.from(e.results, (r) => r[0].transcript));
+      const text = joinTranscripts(Array.from(e.results, (r) => (
+        isCount ? pickStudents(Array.from(r, (guess) => guess.transcript)) : r[0].transcript
+      )));
       if (!text || finished) return; // some browsers finish with an empty result: keep what we have
       const changed = text !== heard;
       heard = text;

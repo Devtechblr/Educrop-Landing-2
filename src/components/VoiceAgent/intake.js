@@ -92,6 +92,12 @@ export const studentCount = (heard) => Number(toAsciiDigits(heard || '').replace
 /** No school is this small: the browser probably heard "4" for "400". */
 export const isUnlikelyCount = (count) => count > 0 && count < 20;
 
+/** The browser's guesses, best first: skip a "4 students" when "400 students" is also there. */
+export function pickStudents(guesses) {
+  if (!isUnlikelyCount(studentCount(guesses[0]))) return guesses[0];
+  return guesses.find((guess) => studentCount(guess) && !isUnlikelyCount(studentCount(guess))) || guesses[0];
+}
+
 /** The recorded line that answers this question, or null if the AI should. */
 export function commonAnswer(heard, students) {
   if (PRICE.test(heard)) {
