@@ -246,6 +246,7 @@ async def chat_endpoint(
             settings,
             input_mode=request.input_mode,
             visitor_role=request.visitor_role,
+            language=request.language,
         )
         history = await history_store.get_history(request.session_id)
 

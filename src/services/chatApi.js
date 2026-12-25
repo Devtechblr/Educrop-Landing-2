@@ -1,5 +1,5 @@
 /**
- * Chat API service module for communicating with the chatbot backend.
+ * API for the voice agent: answers (/api/chat) and speech (/api/tts).
  */
 
 let memorySessionId = null;
@@ -39,14 +39,14 @@ const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
  * @param {Object} params
  * @param {string} params.message - Message text
  * @param {string} [params.inputMode='text'] - Input mode ('text' or 'voice')
- * @param {string|null} [params.visitorRole] - Who the visitor is (parent, teacher, ...), if they said
+ * @param {string|null} [params.language] - Language to reply in (en, hi, kn or ta)
  * @returns {Promise<{
  *   success: boolean,
  *   data?: { answer: string, answer_type: string, page: object|null, actions: Array, suggestions: Array },
  *   error?: { code: string, message: string }
  * }>}
  */
-export async function sendChatMessage({ message, inputMode = 'text', visitorRole = null }) {
+export async function sendChatMessage({ message, inputMode = 'text', language = null }) {
   const sessionId = getSessionId();
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 45000);
@@ -61,7 +61,7 @@ export async function sendChatMessage({ message, inputMode = 'text', visitorRole
         session_id: sessionId,
         message: message,
         input_mode: inputMode,
-        ...(visitorRole ? { visitor_role: visitorRole } : {}),
+        ...(language ? { language } : {}),
       }),
       signal: controller.signal,
     });
@@ -106,7 +106,7 @@ export async function sendChatMessage({ message, inputMode = 'text', visitorRole
       success: false,
       error: {
         code: 'network_error',
-        message: 'Unable to connect to the chatbot server. Please check your connection and try again.',
+        message: 'Unable to connect to the server. Please check your connection and try again.',
       },
     };
   }
@@ -116,7 +116,7 @@ export async function sendChatMessage({ message, inputMode = 'text', visitorRole
 const inFlightTTSRequests = new Map();
 
 /**
- * Request speech audio (WAV blob URL) for chatbot response text using the Kore voice.
+ * Request speech audio (WAV blob URL) for the voice agent.
  * Deduplicates in-flight requests so background prefetching and manual clicks share the same request.
  *
  * @param {string} text - Clean message text to speak

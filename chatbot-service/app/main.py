@@ -1,6 +1,5 @@
 """Main FastAPI application factory and entry point."""
 
-import asyncio
 import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -15,7 +14,7 @@ from app.api.health import router as health_router
 from app.config import get_settings
 from app.knowledge import load_knowledge
 from app.logging_config import logger, request_id_ctx
-from app.tts import clear_tts_cache_if_config_changed, prewarm_tts_cache
+from app.tts import clear_tts_cache_if_config_changed
 
 SERVICE_DIR = Path(__file__).resolve().parent.parent
 KNOWLEDGE_DIR = SERVICE_DIR / "knowledge"
@@ -34,10 +33,9 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         logger.error(f"Failed to load knowledge base at startup: {err}")
         raise err
 
-    # Check TTS cache configuration and pre-warm in background without blocking server startup
+    # Check TTS cache configuration
     try:
         clear_tts_cache_if_config_changed(settings)
-        asyncio.create_task(asyncio.to_thread(prewarm_tts_cache, settings))
     except Exception as err:
         logger.warning(f"Error checking TTS cache at startup: {err}")
 

@@ -66,6 +66,36 @@ VOICE_INPUT_INSTRUCTION = (
 )
 
 
+# Voice agent: the answer is spoken aloud, so it must sound like a phone call.
+SPOKEN_ANSWER_INSTRUCTION = (
+    "\nSPOKEN CALL (these rules override the answer length and style rules above):\n"
+    "Your answer is read aloud to the caller by a voice agent.\n"
+    "- Say it in 1 to 3 short sentences, the way a friendly person talks on the phone.\n"
+    "- No lists, headings, markdown, emojis, links or symbols.\n"
+    "- For a long set of steps, give the first two or three, then ask if they want to continue.\n"
+    "- Say prices naturally, for example '250 rupees per student per year'.\n"
+    "- Never mention buttons, options below or typing. If the caller wants a person, a demo or a quote, "
+    "tell them they can ask for a call back and the {school_name} team will phone them.\n"
+    "- Never claim to be a human. If asked, say you are {school_name}'s AI voice assistant.\n"
+)
+
+LANGUAGE_NAMES = {"en": "Indian English", "hi": "Hindi", "kn": "Kannada", "ta": "Tamil"}
+
+LANGUAGE_INSTRUCTION = (
+    "\nREPLY LANGUAGE:\n"
+    "Write the \"answer\" field in {language}, in its own script, using simple everyday words. "
+    "Common English school words (fees, app, attendance, demo) are fine. "
+    "If the caller clearly speaks another of these languages, answer in that one: "
+    "English, Hindi, Kannada, Tamil. All other JSON fields stay in English.\n"
+)
+
+
+def build_language_instruction(language: Optional[str]) -> str:
+    """Return the reply-language paragraph, or "" if the language is unknown."""
+    name = LANGUAGE_NAMES.get((language or "").strip().lower().split("-")[0])
+    return LANGUAGE_INSTRUCTION.format(language=name) if name else ""
+
+
 def build_role_instruction(visitor_role: Optional[str], school_name: str) -> str:
     """Return the prompt paragraph for the visitor's role, or "" if unknown."""
     template = ROLE_INSTRUCTIONS.get((visitor_role or "").strip().lower())
@@ -78,6 +108,7 @@ def build_system_prompt(
     settings: Settings = None,
     input_mode: str = "text",
     visitor_role: Optional[str] = None,
+    language: Optional[str] = None,
 ) -> str:
     """Construct the full system prompt using settings and knowledge base content.
 
@@ -85,6 +116,7 @@ def build_system_prompt(
         settings: Application settings instance.
         input_mode: Input mode string ('text' or 'voice').
         visitor_role: Optional role the visitor picked on the website.
+        language: Optional reply language for the voice agent (en, hi, kn, ta).
 
     Returns:
         Formatted system prompt string.
@@ -102,6 +134,12 @@ def build_system_prompt(
     )
 
     if input_mode == "voice":
-        prompt = VOICE_INPUT_INSTRUCTION + prompt
+        prompt = (
+            VOICE_INPUT_INSTRUCTION
+            + prompt
+            + SPOKEN_ANSWER_INSTRUCTION.format(school_name=settings.SCHOOL_NAME)
+        )
+
+    prompt += build_language_instruction(language)
 
     return prompt

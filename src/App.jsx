@@ -9,7 +9,7 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Accessibility from './pages/Accessibility';
 import Docs from './pages/Docs';
-import ChatBot from './components/ChatBot/ChatBot';
+import VoiceAgent from './components/VoiceAgent/VoiceAgent';
 import './styles/global.css';
 import './styles/site-polish.css';
 
@@ -32,11 +32,6 @@ const ScrollToTopAndRouteProgress = () => {
   }, [pathname]);
 
   return navigating ? <div className="route-progress-bar" key={pathname} /> : null;
-};
-
-// Renders the floating widget on all pages
-const FloatingChatWidget = () => {
-  return <ChatBot />;
 };
 
 function AppContent() {
@@ -69,8 +64,8 @@ function AppContent() {
         </Routes>
       </div>
 
-      {/* Floating EduBot widget */}
-      <FloatingChatWidget />
+      {/* Floating "Talk to us" voice agent, on every page */}
+      <VoiceAgent />
     </>
   );
 }

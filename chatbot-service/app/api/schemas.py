@@ -31,6 +31,15 @@ class ChatRequest(BaseModel):
         ),
         json_schema_extra={"example": "parent"},
     )
+    language: Optional[str] = Field(
+        default=None,
+        max_length=16,
+        description=(
+            "Language the voice agent should reply in: en, hi, kn or ta "
+            "(region suffixes such as kn-IN are fine). Unknown values are ignored."
+        ),
+        json_schema_extra={"example": "kn"},
+    )
 
 
 class PageResponse(BaseModel):
