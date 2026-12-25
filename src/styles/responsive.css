@@ -1,7 +1,7 @@
 /* ============================================================
    EDUCROP — GLOBAL RESPONSIVE STYLESHEET
    Covers: Homepage, About, Benefits, Contact, Product, Docs,
-           LandingFooter, ChatBot FAB
+           LandingFooter
    Breakpoints:
      XS  ≤ 360px  (very small phones)
      SM  ≤ 480px  (phones)
@@ -296,8 +296,6 @@ img {
     top: 0 !important;
   }
 
-  /* CHATBOT — handled in ChatBot.css */
-
   /* LANDING FOOTER */
 
   .footer-container {
@@ -459,8 +457,6 @@ img {
     font-size: 0.75rem !important;
     text-align: center !important;
   }
-
-  /* CHATBOT — handled in ChatBot.css */
 }
 
 /* ---------------------------------------------------------
@@ -523,11 +519,6 @@ img {
     min-height: 0 !important;
     padding-top: 48px !important;
     padding-bottom: 40px !important;
-  }
-
-  .chatbot-window {
-    height: 95svh !important;
-    max-height: 95svh !important;
   }
 
 }

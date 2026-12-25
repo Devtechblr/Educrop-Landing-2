@@ -1000,12 +1000,6 @@ body:has(.landing-header) {
   }
 }
 
-/* Keep the floating chat button from sitting on top of the open menu */
-body:has(.mobile-drawer.open) .chatbot-fab {
-  opacity: 0;
-  pointer-events: none;
-}
-
 /* ── Tactile Pearl-Glass "Get price" Button ── */
 .btn-get-price {
   position: relative;

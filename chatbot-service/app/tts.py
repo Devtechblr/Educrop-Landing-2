@@ -82,21 +82,6 @@ def clear_tts_cache(settings: Optional[Settings] = None) -> int:
     return cleared_count
 
 
-def prewarm_tts_cache(settings: Optional[Settings] = None) -> None:
-    """Pre-warm cache with standard welcome greeting so it plays instantly."""
-    if settings is None:
-        settings = get_settings()
-    welcome_text = (
-        "Hello! I'm EduBot - your EduCrop AI assistant. I can help you with "
-        "product info, features, and more. What would you like to know today?"
-    )
-    try:
-        synthesize_speech(welcome_text, settings=settings)
-        logger.info("Pre-warmed TTS cache for welcome message greeting.")
-    except Exception as err:
-        logger.warning(f"Could not pre-warm welcome message TTS: {err}")
-
-
 def clear_tts_cache_if_config_changed(settings: Optional[Settings] = None) -> bool:
     """Clear TTS audio cache if configured provider, model, voice, or style changed.
 
@@ -202,6 +187,31 @@ TTS_MODELS = [
 ]
 
 _exhausted_tts_models: set[str] = set()
+
+# Backup voices by language. The backup voice must match the script of the text:
+# an English voice cannot read Hindi, Kannada or Tamil.
+EDGE_VOICES = {
+    "en": "en-IN-NeerjaExpressiveNeural",
+    "hi": "hi-IN-SwaraNeural",
+    "kn": "kn-IN-SapnaNeural",
+    "ta": "ta-IN-PallaviNeural",
+}
+
+_SCRIPT_RANGES = {
+    "hi": (0x0900, 0x097F),  # Devanagari
+    "ta": (0x0B80, 0x0BFF),
+    "kn": (0x0C80, 0x0CFF),
+}
+
+
+def detect_language(text: str) -> str:
+    """Return hi, kn or ta if the text uses that script, otherwise en."""
+    counts = {
+        lang: sum(1 for ch in text if low <= ord(ch) <= high)
+        for lang, (low, high) in _SCRIPT_RANGES.items()
+    }
+    best = max(counts, key=counts.get)
+    return best if counts[best] > 0 else "en"
 
 
 def clean_text_for_tts(raw_text: str) -> str:
@@ -387,13 +397,14 @@ def synthesize_speech(
         import asyncio
         import edge_tts
 
+        edge_voice = EDGE_VOICES[detect_language(clean_text)]
         logger.warning(
-            f"TTS provider fallback triggered: using fallback provider 'edge-tts' with voice 'en-IN-NeerjaExpressiveNeural' instead of provider '{provider}'. "
+            f"TTS provider fallback triggered: using fallback provider 'edge-tts' with voice '{edge_voice}' instead of provider '{provider}'. "
             f"Reason: Configured provider '{provider}' models were exhausted (Google Free Tier 10 requests/day limit reached) or experienced an error: {last_error}"
         )
 
         async def _synthesize_edge() -> bytes:
-            communicate = edge_tts.Communicate(clean_text, "en-IN-NeerjaExpressiveNeural")
+            communicate = edge_tts.Communicate(clean_text, edge_voice)
             chunks = []
             async for chunk in communicate.stream():
                 if chunk["type"] == "audio":
