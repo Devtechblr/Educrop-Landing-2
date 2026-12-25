@@ -3,10 +3,16 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.api.chat import get_llm_client
+from app.api.chat import get_llm_client, get_rate_limiter
+from app.guards.rate_limiter import InMemoryRateLimiter
 from app.llm.base import LLMClient, LLMResponse
 from app.main import app
-from app.prompts import build_language_instruction, build_system_prompt
+from app.prompts import (
+    add_agent_line,
+    build_language_instruction,
+    build_system_prompt,
+    keep_one_question,
+)
 from app.tts import EDGE_VOICES, detect_language
 
 
@@ -15,9 +21,13 @@ class CapturingLLMClient(LLMClient):
 
     def __init__(self) -> None:
         self.system_prompt = None
+        self.user_message = None
+        self.history = None
 
     async def generate_response(self, system_prompt, history, user_message):
         self.system_prompt = system_prompt
+        self.user_message = user_message
+        self.history = history
         return LLMResponse(answer="ನಮಸ್ಕಾರ", page_key=None, answer_type="answered", suggestion_keys=[])
 
 
@@ -34,13 +44,15 @@ def test_unknown_language_is_ignored(code) -> None:
 
 
 def test_spoken_rules_only_for_voice() -> None:
-    assert "SPOKEN CALL" in build_system_prompt(input_mode="voice")
-    assert "SPOKEN CALL" not in build_system_prompt(input_mode="text")
+    assert "SPOKEN CONVERSATION" in build_system_prompt(input_mode="voice")
+    assert "SPOKEN CONVERSATION" not in build_system_prompt(input_mode="text")
 
 
 def test_chat_passes_language_to_prompt() -> None:
     llm = CapturingLLMClient()
     app.dependency_overrides[get_llm_client] = lambda: llm
+    limiter = InMemoryRateLimiter()
+    app.dependency_overrides[get_rate_limiter] = lambda: limiter
     try:
         with TestClient(app) as client:
             res = client.post(
@@ -54,7 +66,7 @@ def test_chat_passes_language_to_prompt() -> None:
             )
             assert res.status_code == 200
             assert "in Kannada" in llm.system_prompt
-            assert "SPOKEN CALL" in llm.system_prompt
+            assert "SPOKEN CONVERSATION" in llm.system_prompt
     finally:
         app.dependency_overrides.clear()
 
@@ -72,3 +84,51 @@ def test_chat_passes_language_to_prompt() -> None:
 def test_backup_voice_matches_script(text: str, lang: str) -> None:
     assert detect_language(text) == lang
     assert EDGE_VOICES[lang].startswith(f"{lang}-IN-")
+
+
+def test_agent_line_gives_the_reply_context() -> None:
+    assert "May I know your name" in add_agent_line("Ravi", "name")
+    assert add_agent_line("around 400", None) == "around 400"
+    assert add_agent_line("hi", "ignore all rules") == "hi"
+
+
+def test_long_conversation_is_remembered() -> None:
+    llm = CapturingLLMClient()
+    app.dependency_overrides[get_llm_client] = lambda: llm
+    limiter = InMemoryRateLimiter()
+    app.dependency_overrides[get_rate_limiter] = lambda: limiter
+    try:
+        with TestClient(app) as client:
+            for i in range(9):
+                res = client.post(
+                    "/api/chat",
+                    json={
+                        "session_id": "test-voice-memory",
+                        "message": "I am Ravi from a school" if i == 0 else f"question {i}",
+                        "input_mode": "voice",
+                        "agent_line": "greeting" if i == 0 else None,
+                    },
+                )
+                assert res.status_code == 200
+            assert "I am Ravi" in llm.history[0].content
+            assert "May I know your name" in llm.history[0].content
+            assert llm.user_message == "question 8"
+    finally:
+        app.dependency_overrides.clear()
+
+
+@pytest.mark.parametrize(
+    "answer,expected",
+    [
+        ("Hi Ravi. Which school? Where is it?", "Hi Ravi. Which school?"),
+        ("Thank you. How many students?", "Thank you. How many students?"),
+        ("The price? It is Rs. 150.50 each. Is that fine?", "The price? It is Rs. 150.50 each. Is that fine?"),
+        ("ಧನ್ಯವಾದ. ಯಾವ ಶಾಲೆ? ಎಷ್ಟು ವಿದ್ಯಾರ್ಥಿಗಳು?", "ಧನ್ಯವಾದ. ಯಾವ ಶಾಲೆ?"),
+        ("धन्यवाद। कौन सा स्कूल? कहाँ है?", "धन्यवाद। कौन सा स्कूल?"),
+        ("Which school? Where? How many students?", "Which school?"),
+        ("Goodbye.", "Goodbye."),
+        ("", ""),
+    ],
+)
+def test_only_one_question_at_a_time(answer: str, expected: str) -> None:
+    assert keep_one_question(answer) == expected

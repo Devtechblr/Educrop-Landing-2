@@ -26,7 +26,7 @@ const Privacy = () => {
       <main className="privacy-main">
         <div className="privacy-container">
           <h1 className="privacy-title">Privacy Policy</h1>
-          <p className="privacy-date">Last Updated: July 6, 2026</p>
+          <p className="privacy-date">Last Updated: December 25, 2026</p>
           
           <div className="privacy-body">
             <section className="privacy-section">
@@ -54,14 +54,30 @@ const Privacy = () => {
             </section>
 
             <section className="privacy-section">
-              <h2>4. Data Security and Preservation</h2>
+              <h2>4. AI Voice Assistant</h2>
+              <p>
+                The "Talk to us" button on our website lets you speak with an AI voice assistant. You are talking to a computer, not a person, and its answers and price estimates can contain mistakes.
+              </p>
+              <p>
+                Your browser turns your speech into text, and the company that makes your browser may process your voice to do this. We receive the text, not a recording of your voice. The text is processed by Google to prepare the replies. The spoken replies are made by Google or, as a backup, Microsoft. The conversation is kept for a short time so the assistant can follow the conversation.
+              </p>
+              <p>
+                The assistant may ask for your name, role, school, number of students, what you are looking for and your phone number. You can choose not to share any of these. If you agree to be contacted, these details are emailed to our team so we can reply to your enquiry. If you do not agree, they are not emailed to our team.
+              </p>
+              <p>
+                You can change your mind at any time by contacting us and asking us to stop contacting you or to delete your details. Please do not share passwords, OTPs, payment details or information about individual children with the assistant.
+              </p>
+            </section>
+
+            <section className="privacy-section">
+              <h2>5. Data Security and Preservation</h2>
               <p>
                 We aim to protect your personal information through a system of organizational and technical security measures. We have implemented appropriate technical and organizational security measures designed to protect the security of any personal information we process.
               </p>
             </section>
 
             <section className="privacy-section">
-              <h2>5. Contact Us</h2>
+              <h2>6. Contact Us</h2>
               <p>
                 If you have questions or comments about this policy, you may contact us at support@educrop.com or by mail to Dev Creations and Solutions.
               </p>

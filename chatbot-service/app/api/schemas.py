@@ -40,6 +40,15 @@ class ChatRequest(BaseModel):
         ),
         json_schema_extra={"example": "kn"},
     )
+    agent_line: Optional[str] = Field(
+        default=None,
+        max_length=16,
+        description=(
+            "Scripted line the voice agent said just before this message: "
+            "greeting or name. Unknown values are ignored."
+        ),
+        json_schema_extra={"example": "greeting"},
+    )
 
 
 class PageResponse(BaseModel):
@@ -60,6 +69,18 @@ class ActionItem(BaseModel):
     url: Optional[str] = Field(default=None, description="Route URL for navigate action")
     value: Optional[str] = Field(default=None, description="Email address for email action")
     subject: Optional[str] = Field(default=None, description="Subject line for email action")
+
+
+class LeadResponse(BaseModel):
+    """What the caller has told the voice agent about themselves so far."""
+
+    name: str = ""
+    phone: str = Field(default="", description="10-digit Indian mobile number, or empty")
+    role: str = ""
+    school: str = ""
+    students: str = ""
+    needs: str = ""
+    consent: bool = Field(default=False, description="The caller agreed to be contacted on this number")
 
 
 class ChatResponse(BaseModel):
@@ -87,6 +108,10 @@ class ChatResponse(BaseModel):
     suggestions: List[str] = Field(
         default_factory=list,
         description="List of follow-up prompt suggestion strings",
+    )
+    lead: Optional[LeadResponse] = Field(
+        default=None,
+        description="Customer details collected so far (voice conversations only)",
     )
 
 

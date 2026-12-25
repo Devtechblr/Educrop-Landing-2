@@ -1,16 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Mic, Phone, PhoneCall, PhoneOff, X } from 'lucide-react';
+import { CheckCircle, MessageCircle, Mic, Phone, PhoneOff, X } from 'lucide-react';
 import useVoiceCall, { isVoiceSupported } from './useVoiceCall';
-import CallbackForm from './CallbackForm';
-import { LANGUAGES, PHONE, getLanguage } from './voiceCopy';
+import { leadMessage } from './lead';
+import { LANGUAGES, getLanguage, whatsappLink } from './voiceCopy';
 import './VoiceAgent.css';
 
 const LANG_KEY = 'educrop_voice_language';
 
+const WHATSAPP_HREF = whatsappLink('Hello EduCrop, I would like to talk to your team.');
+
 const ERRORS = {
   mic: 'The microphone is blocked. Allow it in your browser settings, then tap the microphone.',
   'no-mic': 'No microphone was found on this device.',
-  speech: 'Voice isn’t working in this browser right now. You can call us or ask for a call back.',
+  speech: 'Voice isn’t working in this browser right now. You can reach us on WhatsApp instead.',
 };
 
 function savedLanguage() {
@@ -21,13 +23,12 @@ function savedLanguage() {
   }
 }
 
-/** Floating "Talk to us" button: speak to the AI voice agent, call, or ask for a call back. */
+/** Floating "Talk to us" button: speak to the AI voice agent, or reach the team on WhatsApp. */
 export default function VoiceAgent() {
   const [open, setOpen] = useState(false);
-  const [view, setView] = useState('home'); // home | callback
   const [langId, setLangId] = useState(savedLanguage);
   const language = getLanguage(langId);
-  const { status, caption, error, start, end, tapMic } = useVoiceCall(language);
+  const { status, caption, error, lead, leadStatus, start, end, tapMic } = useVoiceCall(language);
   const supported = isVoiceSupported();
   const inCall = status !== 'idle';
 
@@ -37,7 +38,6 @@ export default function VoiceAgent() {
   const close = () => {
     end();
     setOpen(false);
-    setView('home');
     launcherRef.current?.focus();
   };
 
@@ -50,11 +50,6 @@ export default function VoiceAgent() {
     try {
       window.localStorage.setItem(LANG_KEY, id);
     } catch { /* private mode: just don't remember it */ }
-  };
-
-  const askCallback = () => {
-    end();
-    setView('callback');
   };
 
   const canTapMic = status === 'speaking' || status === 'paused';
@@ -72,17 +67,27 @@ export default function VoiceAgent() {
         >
           <header className="va-head">
             <div>
-              <h2>{view === 'callback' ? 'Ask for a call back' : 'Talk to EduCrop'}</h2>
-              <p>{view === 'callback' ? 'Leave your number and we’ll phone you.' : 'AI voice assistant'}</p>
+              <h2>Talk to EduCrop</h2>
+              <p>AI voice assistant</p>
             </div>
             <button type="button" className="va-close" onClick={close} aria-label="Close">
               <X size={18} />
             </button>
           </header>
 
-          {view === 'callback' && <CallbackForm language={language} onBack={() => setView('home')} />}
+          {leadStatus === 'sent' && (
+            <p className="va-lead" role="status">
+              <CheckCircle size={18} aria-hidden="true" /> Your details were sent to our team.
+            </p>
+          )}
+          {leadStatus === 'failed' && (
+            <div className="va-lead va-lead--failed" role="alert">
+              <span>We couldn’t send your details.</span>
+              <a href={whatsappLink(leadMessage(lead))} target="_blank" rel="noopener noreferrer">Send them on WhatsApp</a>
+            </div>
+          )}
 
-          {view === 'home' && !inCall && (
+          {!inCall && (
             <div className="va-home">
               {supported ? (
                 <>
@@ -99,26 +104,16 @@ export default function VoiceAgent() {
                 </>
               ) : (
                 <p className="va-note">
-                  Talking here needs Chrome, Edge or Safari. You can still call us or ask for a call back.
+                  Talking here needs Chrome, Edge or Safari. You can still reach us on WhatsApp.
                 </p>
               )}
-              <div className="va-other">
-                <a className="va-secondary" href={PHONE.href}>
-                  <Phone size={16} aria-hidden="true" /> Call {PHONE.display}
-                </a>
-                <button type="button" className="va-secondary" onClick={askCallback}>
-                  <PhoneCall size={16} aria-hidden="true" /> Ask for a call back
-                </button>
-              </div>
-              {supported && (
-                <p className="va-privacy">
-                  Your browser turns your speech into text, which our AI answers. EduCrop doesn’t record your voice, but your browser’s maker may process it.
-                </p>
-              )}
+              <a className="va-secondary va-whatsapp" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+                <MessageCircle size={16} aria-hidden="true" /> Call or chat on WhatsApp
+              </a>
             </div>
           )}
 
-          {view === 'home' && inCall && (
+          {inCall && (
             <div className="va-call">
               <button
                 type="button"
@@ -135,9 +130,9 @@ export default function VoiceAgent() {
               {status === 'speaking' && <p className="va-hint" lang={language.id}>{language.interrupt}</p>}
               {error && <p className="va-form-error" role="alert">{ERRORS[error]}</p>}
               <div className="va-call-actions">
-                <button type="button" className="va-secondary" onClick={askCallback}>
-                  <PhoneCall size={16} aria-hidden="true" /> Call me back
-                </button>
+                <a className="va-secondary va-whatsapp" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" onClick={end}>
+                  <MessageCircle size={16} aria-hidden="true" /> WhatsApp
+                </a>
                 <button type="button" className="va-end" onClick={end}>
                   <PhoneOff size={16} aria-hidden="true" /> <span lang={language.id}>{language.end}</span>
                 </button>

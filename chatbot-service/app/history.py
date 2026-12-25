@@ -38,7 +38,7 @@ class InMemoryHistoryStore(HistoryStore):
     """In-memory session history store with sliding window and TTL expiration."""
 
     def __init__(
-        self, max_messages: int = 6, ttl_minutes: int = 30
+        self, max_messages: int = 24, ttl_minutes: int = 30
     ) -> None:
         """Initialize in-memory store with max messages and TTL in minutes."""
         self._store: Dict[str, SessionData] = {}
