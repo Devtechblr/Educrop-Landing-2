@@ -188,9 +188,9 @@ body:has(.mobile-drawer.open) .va-root { visibility: hidden; }
 
 .va-roles { width: 100%; margin-top: 12px; }
 
-.va-phone { display: flex; gap: 8px; width: 100%; margin-top: 12px; }
+.va-type { display: flex; gap: 8px; width: 100%; margin-top: 12px; }
 
-.va-phone input {
+.va-type input {
   flex: 1;
   min-width: 0;
   height: 46px;
@@ -203,7 +203,7 @@ body:has(.mobile-drawer.open) .va-root { visibility: hidden; }
   font-size: 16px; /* below 16px, iPhones zoom the page on focus */
 }
 
-.va-phone button {
+.va-type button {
   display: grid;
   place-items: center;
   width: 46px;
@@ -214,7 +214,7 @@ body:has(.mobile-drawer.open) .va-root { visibility: hidden; }
   color: #fff;
 }
 
-.va-phone button:disabled { background: #c3d3f0; cursor: default; }
+.va-type button:disabled { background: #c3d3f0; cursor: default; }
 
 .va-status { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
 

@@ -74,8 +74,11 @@ export function toMobile(digits) {
 const REFUSALS = /^(?:no|nope|skip|later|not now)\b|don'?t want|won'?t|ಬೇಡ|ಕೊಡಲ್ಲ|ಹೇಳಲ್ಲ|नहीं|மாட்டேன்|வேண்டாம்|இல்லை/i;
 export const isRefusal = (heard) => REFUSALS.test(heard.trim());
 
+/** Only "no" or "skip" by itself. "No, it is City College" is an answer. */
+export const isPlainRefusal = (heard) => isRefusal(heard) && heard.trim().split(/\s+/).length <= 2;
+
 // A question of the visitor's own, in the middle of ours
-const QUESTIONS = /\?|^(?:what|how|why|when|where|which|who|can (?:you|i|we)|do you|does|is (?:it|there|this)|are you|will|tell me|explain)\b|\b(?:price|pricing|cost|how much)\b|ಬೆಲೆ|ಎಷ್ಟು|ಹೇಗೆ|ಏನು|ಯಾಕೆ|कीमत|कितन|कैसे|क्या|क्यों|விலை|எவ்வளவு|எப்படி|என்ன|ஏன்/i;
+const QUESTIONS = /\?|^(?:what|how|why|when|where|which|who|can (?:you|i|we)|do you|does|is (?:it|there|this)|are you|will|tell me|explain)\b|\b(?:price|pricing|cost|how much)\b|ಬೆಲೆ|ಎಷ್ಟು|ಹೇಗೆ|ಏನು|ಯಾಕೆ|कीमत|कितन|कैसे|क्या|क्यों|விலை|எவ்வளவு|எப்படி|(?:^|\s)(?:என்ன|ஏன்)(?=\s|$)/i;
 export const isQuestion = (heard) => QUESTIONS.test(heard.trim());
 
 const NAME_FILLER = [
@@ -84,6 +87,43 @@ const NAME_FILLER = [
   /^(?:मेरा\s+)?नाम\s+/, /^मैं\s+/, /\s+(?:है|हूँ|हूं)[।.]?$/,
   /^(?:என்\s+|என்னுடைய\s+)?பெயர்\s+/, /^நான்\s+/,
 ];
+
+const PLACE_FILLER = [
+  /^(?:(?:hi|hello|yes|yeah|okay|ok|no|sir|madam)[\s,.]+)+/i,
+  /^(?:it is|it's|its|this is|that is|we are|i am|i'm)\s+/i,
+  /^(?:(?:the|my|our|your)\s+)?name\s+of\s+(?:the|my|our|your)\s+(?:school|college|institution)(?:\s+is\b)?\s*/i,
+  /^(?:the|my|our)\s+(?:school|college|institution)(?:'s)?(?:\s+name)?(?:\s+is\b)?\s*/i,
+  /^(?:(?:school|college)\s+)?name\s+is\s+/i,
+  /^(?:located\s+)?(?:in|at|from)\s+/i,
+  /^(?:ನನ್ನ|ನಮ್ಮ)\s+(?:ಶಾಲೆ|ಕಾಲೇಜ|ಸ್ಕೂಲ)\S*\s*(?:ಹೆಸರು\s*)?/,
+  /^(?:मेरे|मेरा|हमारे|हमारा)\s+(?:स्कूल|कॉलेज|विद्यालय)\s*(?:का\s+नाम\s*)?/,
+  /(?:\s+में)?\s+(?:है|हैं)[।.]?$/,
+  /^(?:என்\S*|எங்கள்|எங்க)\s+(?:பள்ளி|கல்லூரி|ஸ்கூல்|காலேஜ்)\S*\s*(?:பெயர்\s*|பேர்\s*)?/,
+];
+
+/** "Our college name is City College" to "City College"; "" if they only got that far. */
+export const cleanPlace = (heard) => PLACE_FILLER.reduce((text, filler) => text.replace(filler, ''), heard.trim())
+  .replace(/[.।]+$/, '').trim();
+
+const words = (text) => text.toLowerCase().normalize('NFC').split(/[\s,.?!।]+/).filter(Boolean);
+
+/** True if the microphone only caught the agent's own question (or the visitor repeated it). */
+export function isEcho(heard, question) {
+  const asked = new Set(words(question));
+  return words(heard).every((word) => asked.has(word));
+}
+
+/**
+ * Join what the browser heard. Some phones repeat the whole phrase in every result,
+ * so a result that continues the text so far replaces it instead of being added.
+ */
+export function joinTranscripts(parts) {
+  return parts.reduce((text, part) => {
+    const next = part.trim();
+    if (!next) return text;
+    return next.toLowerCase().startsWith(text.toLowerCase()) ? next : `${text} ${next}`;
+  }, '').trim();
+}
 
 /** "My name is Ravi" to "Ravi". */
 export function cleanName(heard) {
