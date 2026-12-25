@@ -10,7 +10,7 @@
 }
 
 .va-root button { font-family: inherit; cursor: pointer; }
-.va-root :is(button, a):focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.va-root :is(button, a, input):focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 
 .va-launcher {
   position: fixed;
@@ -185,6 +185,36 @@ body:has(.mobile-drawer.open) .va-root { visibility: hidden; }
 .va-orb--speaking .va-bars { display: flex; }
 .va-orb--speaking svg { display: none; }
 @keyframes va-bar { to { transform: scaleY(1); } }
+
+.va-roles { width: 100%; margin-top: 12px; }
+
+.va-phone { display: flex; gap: 8px; width: 100%; margin-top: 12px; }
+
+.va-phone input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid #c3d3f0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--va-ink);
+  font-family: inherit;
+  font-size: 16px; /* below 16px, iPhones zoom the page on focus */
+}
+
+.va-phone button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--va-blue);
+  color: #fff;
+}
+
+.va-phone button:disabled { background: #c3d3f0; cursor: default; }
 
 .va-status { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
 

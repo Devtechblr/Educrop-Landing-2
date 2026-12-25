@@ -1,14 +1,18 @@
 /** Customer details the agent collected: kept in memory only, and sent only with their agreement. */
 
-const FIELDS = ['name', 'phone', 'role', 'school', 'students', 'needs'];
+const FIELDS = ['name', 'phone', 'role', 'school', 'place', 'students', 'needs'];
 
-/** Add what the server heard this turn. An empty value never wipes one already given. */
+/** Add details the AI heard later. It never replaces the number the visitor gave us. */
 export function mergeLead(current, incoming) {
   if (!incoming) return current;
-  const next = { ...current, consent: Boolean(incoming.consent) };
-  FIELDS.forEach((key) => {
+  const next = { ...current };
+  FIELDS.filter((key) => key !== 'phone').forEach((key) => {
     if (incoming[key]) next[key] = incoming[key];
   });
+  if (!current.phone && incoming.phone && incoming.consent) {
+    next.phone = incoming.phone;
+    next.consent = true;
+  }
   return next;
 }
 
@@ -37,6 +41,7 @@ export function leadMessage(lead) {
     lead.name && `Name: ${lead.name}`,
     `Phone: +91 ${lead.phone}`,
     lead.school && `School: ${lead.school}`,
+    lead.place && `Place: ${lead.place}`,
     lead.students && `Students: ${lead.students}`,
     lead.needs && `Looking for: ${lead.needs}`,
   ].filter(Boolean).join('\n');

@@ -4,6 +4,19 @@ from typing import List, Literal, Optional
 from pydantic import BaseModel, Field
 
 
+class CallerDetails(BaseModel):
+    """Answers to the voice agent's opening questions."""
+
+    name: Optional[str] = Field(default=None, max_length=500)
+    role: Optional[str] = Field(default=None, max_length=60)
+    school: Optional[str] = Field(default=None, max_length=500)
+    place: Optional[str] = Field(default=None, max_length=500)
+    students: Optional[str] = Field(default=None, max_length=500)
+    needs: Optional[str] = Field(default=None, max_length=2000)
+    has_phone: bool = Field(default=False, description="They gave a number to be contacted on")
+    asking: bool = Field(default=False, description="The opening questions are still running")
+
+
 class ChatRequest(BaseModel):
     """Chat endpoint request schema."""
 
@@ -40,14 +53,9 @@ class ChatRequest(BaseModel):
         ),
         json_schema_extra={"example": "kn"},
     )
-    agent_line: Optional[str] = Field(
+    caller: Optional[CallerDetails] = Field(
         default=None,
-        max_length=16,
-        description=(
-            "Scripted line the voice agent said just before this message: "
-            "greeting or name. Unknown values are ignored."
-        ),
-        json_schema_extra={"example": "greeting"},
+        description="What the caller already told the voice agent on the website",
     )
 
 

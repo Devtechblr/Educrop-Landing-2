@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle, MessageCircle, Mic, Phone, PhoneOff, X } from 'lucide-react';
 import useVoiceCall, { isVoiceSupported } from './useVoiceCall';
+import PhoneInput from './PhoneInput';
+import { ROLES } from './intake';
 import { leadMessage } from './lead';
 import { LANGUAGES, getLanguage, whatsappLink } from './voiceCopy';
 import './VoiceAgent.css';
@@ -28,7 +30,7 @@ export default function VoiceAgent() {
   const [open, setOpen] = useState(false);
   const [langId, setLangId] = useState(savedLanguage);
   const language = getLanguage(langId);
-  const { status, caption, error, lead, leadStatus, start, end, tapMic } = useVoiceCall(language);
+  const { status, caption, error, lead, leadStatus, step, start, answerByHand, end, tapMic } = useVoiceCall(language);
   const supported = isVoiceSupported();
   const inCall = status !== 'idle';
 
@@ -127,7 +129,17 @@ export default function VoiceAgent() {
               </button>
               <p className="va-status" role="status" lang={language.id}>{language.status[status]}</p>
               <p className={`va-caption va-caption--${caption.who}`} lang={language.id}>{caption.text}</p>
-              {status === 'speaking' && <p className="va-hint" lang={language.id}>{language.interrupt}</p>}
+              {step === 'role' && (
+                <div className="va-langs va-roles" role="group" lang={language.id}>
+                  {ROLES.map((role) => (
+                    <button key={role} type="button" onClick={() => answerByHand({ role })}>{language.roles[role]}</button>
+                  ))}
+                </div>
+              )}
+              {step === 'phone' && (
+                <PhoneInput label={language.typePhone} lang={language.id} onSubmit={(phone) => answerByHand({ phone, consent: true })} />
+              )}
+              {status === 'speaking' && !step && <p className="va-hint" lang={language.id}>{language.interrupt}</p>}
               {error && <p className="va-form-error" role="alert">{ERRORS[error]}</p>}
               <div className="va-call-actions">
                 <a className="va-secondary va-whatsapp" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" onClick={end}>

@@ -43,6 +43,7 @@ function buildVoiceLeadMail(data) {
     ['Phone', `+91 ${phone}`],
     ['Role', field('role', 60) || missing],
     ['School', field('school', 200) || missing],
+    ['Place', field('place', 120) || missing],
     ['Students', field('students', 30) || missing],
     ['Looking for', field('needs', 1000) || missing],
     ['Language', LANGUAGES[data.language] || 'English'],

@@ -40,17 +40,18 @@ const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
  * @param {string} params.message - Message text
  * @param {string} [params.inputMode='text'] - Input mode ('text' or 'voice')
  * @param {string|null} [params.language] - Language to reply in (en, hi, kn or ta)
- * @param {string|null} [params.agentLine] - Scripted line the visitor is answering (greeting or name)
+ * @param {Object|null} [params.caller] - What the visitor already told the voice agent
+ * @param {number} [params.timeoutMs=45000] - Give up after this long
  * @returns {Promise<{
  *   success: boolean,
  *   data?: { answer: string, answer_type: string, page: object|null, actions: Array, suggestions: Array },
  *   error?: { code: string, message: string }
  * }>}
  */
-export async function sendChatMessage({ message, inputMode = 'text', language = null, agentLine = null }) {
+export async function sendChatMessage({ message, inputMode = 'text', language = null, caller = null, timeoutMs = 45000 }) {
   const sessionId = getSessionId();
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 45000);
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const response = await fetch(`${API_BASE}/api/chat`, {
@@ -63,7 +64,7 @@ export async function sendChatMessage({ message, inputMode = 'text', language = 
         message: message,
         input_mode: inputMode,
         ...(language ? { language } : {}),
-        ...(agentLine ? { agent_line: agentLine } : {}),
+        ...(caller ? { caller } : {}),
       }),
       signal: controller.signal,
     });
@@ -113,6 +114,11 @@ export async function sendChatMessage({ message, inputMode = 'text', language = 
       },
     };
   }
+}
+
+/** Wake the AI server, which sleeps when unused, before the visitor needs it. */
+export function wakeServer() {
+  fetch(`${API_BASE}/api/health`).catch(() => {});
 }
 
 // In-flight request tracker to prevent duplicate concurrent network calls for the same text
