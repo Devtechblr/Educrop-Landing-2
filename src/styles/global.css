@@ -27,20 +27,17 @@
   width: 100%;
   min-height: 100vh;
   position: relative;
-  animation: pageTransitionIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: opacity, transform, filter;
+  animation: pageTransitionIn 0.34s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes pageTransitionIn {
   0% {
     opacity: 0;
-    transform: translateY(12px);
-    filter: blur(2px);
+    transform: translateY(10px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -91,7 +88,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 html,
@@ -127,7 +124,7 @@ body {
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   width: 100%;
 }
 
@@ -144,7 +141,7 @@ body {
   min-height: 100%;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 

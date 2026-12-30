@@ -8,6 +8,7 @@ import HeroBanner from '../components/HeroBanner';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import PrincipalDashboard from '../components/PrincipalDashboard';
 import GoLiveTimeline from '../components/GoLiveTimeline';
+import VoiceBuddySection from '../components/VoiceBuddySection';
 import floatingGradcapImg from '../assets/images/floating-gradcap.png';
 import floatingBookImg from '../assets/images/floating-book.png';
 import floatingBackpackImg from '../assets/images/floating-backpack.png';
@@ -423,7 +424,7 @@ const Homepage = () => {
                 <span className="ecosystem-card-code code-vms">VMS</span>
                 <h3 className="ecosystem-card-title">Visitor Management</h3>
                 <p className="ecosystem-card-desc">
-                  Visitor ID scanning, QR check-in, digital watchlists &amp; entry/exit records
+                  Contactless face + GPS staff check-in, Face Gate Kiosk, Today&apos;s Cover, visitor QR &amp; Digital Event Passes
                 </p>
               </div>
               <div className="ecosystem-card-link">
@@ -442,7 +443,7 @@ const Homepage = () => {
                 <span className="ecosystem-card-code code-rms">RMS</span>
                 <h3 className="ecosystem-card-title">Receipt Management</h3>
                 <p className="ecosystem-card-desc">
-                  Fee receipts and payments, staff payroll &amp; financial reports
+                  Online fee payment gateway, class-wise fee plans, discount approvals, instant receipts &amp; staff salary reports
                 </p>
               </div>
               <div className="ecosystem-card-link">
@@ -461,7 +462,7 @@ const Homepage = () => {
                 <span className="ecosystem-card-code code-ams">AMS</span>
                 <h3 className="ecosystem-card-title">Academic Management</h3>
                 <p className="ecosystem-card-desc">
-                  Attendance, leave, results &amp; gradebooks, curriculum and exams
+                  Attendance, leave, results, curriculum, school events &amp; Voice Buddy reminders
                 </p>
               </div>
               <div className="ecosystem-card-link">
@@ -493,6 +494,9 @@ const Homepage = () => {
 
         </div>
       </section>
+
+      {/* Voice Buddy: Interactive Mascot Soundstage */}
+      <VoiceBuddySection />
 
       {/* For principals & management: one-screen dashboard */}
       <PrincipalDashboard />

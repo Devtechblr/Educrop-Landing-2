@@ -34,20 +34,21 @@ A comprehensive solution for managing attendance, academic results, assignments,
 - Attendance & Leave Tracking: Streamline student presence monitoring and digital leave request processing.
 - Results & Performance Analytics: Leverage automated grading and deep analytics to drive academic excellence.
 - Curriculum & Examinations: Automate exam scheduling, gradebook computation, and coursework tracking.
+- Voice Buddy (AI Voice Reminders): 6 friendly AI voice helpers (Eddy, Kitty, Buddy, Bunny, Teddy, Pandu) with time-of-day greetings, Google Cloud and free voices, parent language options, and an on/off toggle in Notifications. Speaks parent reminders (absent alerts as soon as attendance is saved, fee dues, announcements, homework Not Done / Re-work) and teacher reminders (mark attendance and check-in on time).
+- School Events & Digital Event Passes: Manage school events, share photo and video highlights, and issue instant QR/digital Event Group Passes branded with the school's logo.
 
 ### RMS: Receipt Management System
 A specialized system for financial documentation and management, streamlining the generation and tracking of fee receipts and salary slips for the entire institution.
 
-- Fee Management: Automated generation of student fee receipts and payment tracking.
-- Payroll Processing: Seamless generation of staff salary slips and compensation records.
+- Online Fee Payments & Fee Discounts: Built-in payment gateway collection, class-wise fee plans, discount approval workflows, and instant parent due and receipt tracking.
+- Payroll Processing: Seamless generation of staff salary slips and automated monthly attendance and salary reports.
 - Financial Reporting: Comprehensive audit logs and transaction history for all financial documents.
 
 ### VMS: Visitor Management System
-Secure and efficient tracking of campus visitors. Ensure the safety of your faculty and students with real-time logging, background checks, and automated badge printing.
+Secure and efficient tracking of campus visitors and staff. Ensure the safety of your faculty and students with real-time logging, background checks, and contactless check-ins.
 
-- Instant ID Scanning: Rapid check-in via government ID recognition.
-- Digital Watchlist: Automated alerts for restricted access individuals.
-- QR Code Access: Contactless entry for pre-invited VIP guests.
+- Staff Attendance & Face Gate Kiosk: Contactless face + GPS staff check-in (replacing biometric hardware), dedicated Gate Kiosk mode, automated leave cover (Today's Cover), and monthly attendance and salary reports.
+- Instant ID Scanning & QR Code Access: Rapid visitor check-in via government ID recognition, digital watchlists, and contactless QR entry for pre-invited guests.
 - Audit Trails: Comprehensive logs for compliance and safety.
 
 ### TMS: Transport Management System

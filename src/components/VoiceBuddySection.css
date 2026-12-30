@@ -1,0 +1,595 @@
+/* ── Voice Buddy: Pixel-Close Recreation of Reference ── */
+.vbm-section {
+  position: relative;
+  background: radial-gradient(circle at 68% 46%, #f0efff 0%, #f7f7ff 45%, #fafaff 100%);
+  padding: 88px 40px 96px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.vbm-bg-wave {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vbm-bg-wave-left {
+  left: 0;
+  bottom: 0;
+  width: 390px;
+}
+
+.vbm-bg-wave-right {
+  right: 0;
+  top: 38%;
+  width: 330px;
+}
+
+.vbm-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.vbm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 64px;
+  align-items: center;
+}
+
+/* ── Left Column ── */
+.vbm-left {
+  padding-left: 16px;
+}
+
+/* ── Left Column ── */
+.vbm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #3e47b8;
+  margin-bottom: 14px;
+}
+
+.vbm-eyebrow-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.vbm-eyebrow-bars i {
+  display: block;
+  width: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1261f5, #6366f1);
+  transform-origin: center;
+  animation: vbmBarWave 1.4s ease-in-out infinite alternate;
+}
+
+.vbm-eyebrow-bars i:nth-child(1) {
+  height: 7px;
+  animation-delay: 0s;
+}
+
+.vbm-eyebrow-bars i:nth-child(2) {
+  height: 14px;
+  animation-delay: 0.2s;
+}
+
+.vbm-eyebrow-bars i:nth-child(3) {
+  height: 10px;
+  animation-delay: 0.4s;
+}
+
+.vbm-eyebrow-bars i:nth-child(4) {
+  height: 13px;
+  animation-delay: 0.6s;
+}
+
+.vbm-eyebrow-bars i:nth-child(5) {
+  height: 6px;
+  animation-delay: 0.8s;
+}
+
+@keyframes vbmBarWave {
+  0% {
+    transform: scaleY(0.6);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: scaleY(1.25);
+    opacity: 1;
+  }
+}
+
+.vbm-title {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: #101a3a;
+  margin: 0 0 18px 0;
+}
+
+.vbm-title-grad {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(95deg, #1261f5 0%, #5b52f5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vbm-desc {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.72;
+  letter-spacing: -0.008em;
+  color: #475569;
+  max-width: 410px;
+  margin: 0;
+  text-indent: 1.5em;
+  text-wrap: pretty;
+}
+
+.vbm-desc strong {
+  color: #101a3a;
+  font-weight: 600;
+}
+
+.vbm-desc-secondary {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #52607a;
+}
+
+/* ── Right Column: 3D Cylindrical Podium Stage ── */
+.vbm-stage {
+  position: relative;
+  height: 550px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Glowing Microphone Hub */
+.vbm-mic-hub {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.vbm-mic-ring {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid rgba(91, 82, 245, 0.48);
+  box-shadow: 0 0 10px rgba(91, 82, 245, 0.12);
+  animation: vbmMicRipple 3.6s linear infinite;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.vbm-mic-ring-1 {
+  animation-delay: 0s;
+}
+
+.vbm-mic-ring-2 {
+  animation-delay: -0.9s;
+}
+
+.vbm-mic-ring-3 {
+  animation-delay: -1.8s;
+}
+
+.vbm-mic-ring-4 {
+  animation-delay: -2.7s;
+}
+
+@keyframes vbmMicRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+
+  70% {
+    opacity: 0.32;
+  }
+
+  100% {
+    transform: scale(3.3);
+    opacity: 0;
+  }
+}
+
+.vbm-mic-orb {
+  position: relative;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b52f5 0%, #7c74ff 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px -4px rgba(91, 82, 245, 0.5);
+  animation: vbmOrbBreath 3s ease-in-out infinite;
+}
+
+@keyframes vbmOrbBreath {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 12px 28px -4px rgba(91, 82, 245, 0.5);
+  }
+
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 16px 36px -2px rgba(91, 82, 245, 0.7);
+  }
+}
+
+/* 3D Cylindrical Pedestals — bottom fades seamlessly into background */
+.vbm-podiums {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 96%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 96%);
+}
+
+.vbm-cylinder {
+  position: absolute;
+  border-radius: 0;
+  background: linear-gradient(90deg,
+      rgba(208, 206, 242, 0.92) 0%,
+      rgba(235, 234, 252, 0.98) 28%,
+      #f8f8ff 54%,
+      rgba(214, 212, 245, 0.94) 100%);
+  box-shadow: 0 -4px 26px rgba(91, 82, 245, 0.1);
+}
+
+.vbm-cyl-top {
+  position: absolute;
+  top: -19px;
+  left: 0;
+  width: 100%;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, #efeeff 74%, #dcdaf9 100%);
+  border: 1px solid rgba(203, 201, 242, 0.75);
+  box-shadow: 0 5px 14px rgba(91, 82, 245, 0.14);
+}
+
+/* Back-center tall cylinder (Eddy & Kitty) */
+.vbm-cyl-back {
+  left: 24%;
+  top: 44%;
+  width: 52%;
+  height: 220px;
+  z-index: 1;
+}
+
+/* Left mid cylinder (Buddy) */
+.vbm-cyl-left {
+  left: 7%;
+  top: 56%;
+  width: 29%;
+  height: 210px;
+  z-index: 2;
+}
+
+/* Right mid cylinder (Pandu) */
+.vbm-cyl-right {
+  right: 6%;
+  top: 56%;
+  width: 29%;
+  height: 210px;
+  z-index: 2;
+}
+
+/* Front center wide cylinder (Bunny & Teddy) */
+.vbm-cyl-front {
+  left: 21%;
+  top: 68%;
+  width: 58%;
+  height: 175px;
+  z-index: 3;
+}
+
+/* Positioned Mascot Slots — feet grounded precisely on top ellipse */
+.vbm-buddy-slot {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Back row: Eddy & Kitty grounded on .vbm-cyl-back (top: 44%) */
+.vbm-slot-eddy {
+  left: 29%;
+  top: 22.8%;
+  z-index: 4;
+}
+
+.vbm-slot-kitty {
+  left: 56%;
+  top: 23.2%;
+  z-index: 4;
+}
+
+/* Side mid row: Buddy & Pandu grounded on .vbm-cyl-left / .vbm-cyl-right (top: 56%) */
+.vbm-slot-buddy {
+  left: 11.5%;
+  top: 35.2%;
+  z-index: 5;
+}
+
+.vbm-slot-pandu {
+  left: 72.5%;
+  top: 35.2%;
+  z-index: 5;
+}
+
+/* Front row: Bunny & Teddy grounded on .vbm-cyl-front (top: 68%) */
+.vbm-slot-bunny {
+  left: 29%;
+  top: 47.2%;
+  z-index: 6;
+}
+
+.vbm-slot-teddy {
+  left: 53.5%;
+  top: 47.2%;
+  z-index: 6;
+}
+
+.vbm-buddy-hit {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: default;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vbm-buddy-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+}
+
+.vbm-contact-shadow {
+  position: absolute;
+  bottom: 5px;
+  width: 56px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(16, 26, 58, 0.2) 0%, transparent 72%);
+  z-index: 1;
+}
+
+/* Floating Labels + Curved Arrows */
+.vbm-callout-wrap {
+  position: absolute;
+  z-index: 7;
+  pointer-events: auto;
+}
+
+.vbm-callout {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.vbm-callout-name {
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  color: #101a3a;
+}
+
+.vbm-callout-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e9e8ff;
+  box-shadow: 0 8px 20px -6px rgba(16, 26, 58, 0.14);
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #101a3a;
+}
+
+.vbm-callout-icon {
+  color: #1261f5;
+}
+
+.vbm-arrow {
+  position: absolute;
+  width: 48px;
+  height: 36px;
+  pointer-events: none;
+}
+
+/* Exact Callout + Arrow Placements */
+.vbm-slot-eddy .vbm-callout-wrap {
+  left: -136px;
+  top: -22px;
+}
+
+.vbm-slot-eddy .vbm-arrow {
+  right: -22px;
+  bottom: -26px;
+  width: 44px;
+  height: 34px;
+}
+
+.vbm-slot-kitty .vbm-callout-wrap {
+  right: -158px;
+  top: -14px;
+}
+
+.vbm-slot-kitty .vbm-arrow {
+  left: -24px;
+  bottom: -24px;
+  width: 44px;
+  height: 34px;
+}
+
+.vbm-slot-buddy .vbm-callout-wrap {
+  left: -178px;
+  top: 38px;
+}
+
+.vbm-slot-buddy .vbm-arrow {
+  right: -34px;
+  top: 10px;
+  width: 32px;
+  height: 24px;
+}
+
+.vbm-slot-pandu .vbm-callout-wrap {
+  right: -188px;
+  top: 38px;
+}
+
+.vbm-slot-pandu .vbm-arrow {
+  left: -34px;
+  top: 10px;
+  width: 32px;
+  height: 24px;
+}
+
+.vbm-slot-bunny .vbm-callout-wrap {
+  left: -24px;
+  bottom: -82px;
+}
+
+.vbm-slot-bunny .vbm-arrow {
+  right: 48px;
+  top: -30px;
+  width: 34px;
+  height: 30px;
+}
+
+.vbm-slot-teddy .vbm-callout-wrap {
+  right: -28px;
+  bottom: -82px;
+}
+
+.vbm-slot-teddy .vbm-arrow {
+  left: 60px;
+  top: -30px;
+  width: 34px;
+  height: 30px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vbm-eyebrow-bars i,
+  .vbm-mic-ring,
+  .vbm-mic-orb {
+    animation: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .vbm-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .vbm-left {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .vbm-desc {
+    margin: 0 auto;
+    text-indent: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .vbm-section {
+    padding: 56px 16px 72px;
+  }
+
+  .vbm-title {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+
+  .vbm-desc {
+    display: none;
+  }
+
+  .vbm-stage {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 12px;
+  }
+
+  .vbm-mic-hub,
+  .vbm-podiums,
+  .vbm-arrow {
+    display: none;
+  }
+
+  .vbm-buddy-slot {
+    position: static;
+    gap: 8px;
+  }
+
+  .vbm-buddy-hit {
+    width: 96px;
+    height: 96px;
+  }
+
+  .vbm-callout-wrap {
+    position: static;
+  }
+}
