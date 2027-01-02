@@ -1,7 +1,8 @@
 """Record the voice agent's fixed lines for the website.
 
 Run after changing src/components/VoiceAgent/voiceLines.json:
-    python record_voice_lines.py
+    python record_voice_lines.py                  (every line)
+    python record_voice_lines.py price price180   (only these lines)
 
 Needs ffmpeg, to trim the silence that would delay the conversation.
 """
@@ -10,6 +11,7 @@ import asyncio
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -52,14 +54,15 @@ async def record(limit: asyncio.Semaphore, work: Path, language: str, line_id: s
     await asyncio.to_thread(replace_file, trimmed, target)
 
 
-async def main() -> None:
+async def main(only: list[str]) -> None:
     lines = json.loads(LINES.read_text(encoding="utf-8"))
     limit = asyncio.Semaphore(6)
     with tempfile.TemporaryDirectory() as work:
         await asyncio.gather(
-            *(record(limit, Path(work), lang, key, text) for lang, items in lines.items() for key, text in items.items())
+            *(record(limit, Path(work), lang, key, text) for lang, items in lines.items() for key, text in items.items()
+              if not only or key in only)
         )
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main(sys.argv[1:]))

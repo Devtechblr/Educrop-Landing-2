@@ -98,14 +98,16 @@ export function pickStudents(guesses) {
   return guesses.find((guess) => studentCount(guess) && !isUnlikelyCount(studentCount(guess))) || guesses[0];
 }
 
+// Rupees per student per year for all four modules, by school size. Each rate has a
+// recorded line, "price<rate>". Keep in step with TIERS in PriceQuoteModal.jsx.
+const PRICE_TIERS = [[500, 180], [1000, 150], [1500, 110], [2000, 100], [2500, 90], [3000, 85], [Infinity, 80]];
+
 /** The recorded line that answers this question, or null if the AI should. */
 export function commonAnswer(heard, students) {
   if (PRICE.test(heard)) {
     const count = studentCount(students);
     if (!count || isUnlikelyCount(count)) return 'price';
-    if (count <= 200) return 'price250';
-    if (count <= 500) return 'price220';
-    return count <= 1000 ? 'price150' : 'price130';
+    return `price${PRICE_TIERS.find(([max]) => count <= max)[1]}`;
   }
   if (DEMO.test(heard)) return 'demo';
   // A longer question is about one module in particular

@@ -35,7 +35,7 @@ def test_system_prompt_mentions_role_and_tutorials() -> None:
     prompt = build_system_prompt(visitor_role="school_leader")
     assert "SCHOOL OWNER or PRINCIPAL" in prompt
     assert '"tutorials"' in prompt
-    assert "Rs 250 per student per year" in prompt
+    assert "Rs 180 per student per year" in prompt
     assert "PARENT using" not in prompt
 
 

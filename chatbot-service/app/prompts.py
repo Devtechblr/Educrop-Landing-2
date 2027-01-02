@@ -79,7 +79,7 @@ SPOKEN_ANSWER_INSTRUCTION = (
     "- First respond to what the caller just said, then move forward. Use their name now and then if they gave it.\n"
     "- Remember everything said earlier. Never ask for something they already told you.\n"
     "- No lists, headings, markdown, emojis, links or symbols. Say prices naturally, "
-    "for example '250 rupees per student per year'.\n"
+    "for example '150 rupees per student per year'.\n"
     "- End every reply with a question, except when the caller says goodbye, asks you to stop, "
     "or clearly wants no more questions. Then close politely.\n"
     "\nWHO YOU ARE TALKING TO: The main customers are SCHOOL OWNERS deciding whether to use {school_name}. "

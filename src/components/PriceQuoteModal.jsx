@@ -10,14 +10,14 @@ const WHATSAPP_NUMBER = '917337840612';
 /*
  * Price source
  * ────────────
- * The EduCrop pricing API (src/services/pricingApi.js) supplies the 1-year
- * price: size tier, per-student rate and the full / 2 / 3 instalment plans
- * with due dates. Rules the API does not handle yet are applied on top:
- *   • minimum annual fee ₹15,000
- *   • contract length: 2 years −5%, 3 years −10% (prepaid)
+ * The EduCrop pricing API (src/services/pricingApi.js) supplies the size tier,
+ * per-student rate, minimum annual fee, multi-year discounts and the full / 2 / 3
+ * instalment plans with due dates. Only GST is added on top:
  *   • GST 18% (the API's own tax is used whenever it is enabled)
- * If the API cannot be reached, the built-in pricing below is used instead:
- *   tiers up to 200 → ₹250 · 201–500 → ₹220 · 501–1,000 → ₹150 · 1,000+ → ₹130
+ * If the API cannot be reached, the built-in pricing below is used instead.
+ * It is a copy of the API's rules, so update it when the API's prices change
+ * (also VoiceAgent/intake.js, voiceLines.json and chatbot-service/knowledge):
+ *   tiers: see TIERS · minimum ₹15,000 · 2 years −10%, 3 years −15% (prepaid)
  *   module shares AMS 35% · RMS 30% · TMS 25% · VMS 10%, +15% for fewer than 4
  *   instalments +₹5 / +₹10 per student
  */
@@ -29,10 +29,13 @@ const MODULES = [
 ];
 
 const TIERS = [
-  { max: 200, rate: 250, label: 'Up to 200' },
-  { max: 500, rate: 220, label: '201 – 500' },
+  { max: 500, rate: 180, label: 'Up to 500' },
   { max: 1000, rate: 150, label: '501 – 1,000' },
-  { max: Infinity, rate: 130, label: '1,000+' },
+  { max: 1500, rate: 110, label: '1,001 – 1,500' },
+  { max: 2000, rate: 100, label: '1,501 – 2,000' },
+  { max: 2500, rate: 90, label: '2,001 – 2,500' },
+  { max: 3000, rate: 85, label: '2,501 – 3,000' },
+  { max: Infinity, rate: 80, label: '3,000+' },
 ];
 
 const A_LA_CARTE_PREMIUM = 0.15;
@@ -42,8 +45,8 @@ const API_DEBOUNCE_MS = 400;
 
 const TERMS = [
   { years: 1, label: '1 year', discount: 0 },
-  { years: 2, label: '2 years', discount: 0.05 },
-  { years: 3, label: '3 years', discount: 0.1 },
+  { years: 2, label: '2 years', discount: 0.1 },
+  { years: 3, label: '3 years', discount: 0.15 },
 ];
 
 const PLANS = [
@@ -125,11 +128,16 @@ const PriceQuoteModal = ({ open, onClose }) => {
   };
 
   // ── Calculation ──
-  const term = TERMS.find((t) => t.years === years);
   const plan = PLANS.find((p) => p.n === planN);
   const effectivePlanN = years === 1 ? planN : 1;
   const allFour = selected.length === MODULES.length;
   const live = valid && api.status === 'ok' && api.key === requestKey ? api.data : null;
+  // Contract discounts come from the API when it has answered
+  const terms = TERMS.map((t) => {
+    const pct = live?.terms?.find((x) => x.years === t.years)?.discountPct;
+    return typeof pct === 'number' ? { ...t, discount: pct / 100 } : t;
+  });
+  const term = terms.find((t) => t.years === years);
   // Still waiting for an answer for the current inputs
   const updating = valid && api.key !== requestKey;
 
@@ -145,28 +153,30 @@ const PriceQuoteModal = ({ open, onClose }) => {
   let yearlyRaw = (baseRate + instalmentFee) * count;
   let schedule = null; // [{ n, amount, dueDate }]
   let taxRate = GST_RATE;
+  let minFee = MIN_ANNUAL_FEE;
 
   if (live) {
     const opt = live.options.find((o) => o.installmentCount === effectivePlanN) || live.options[0];
     tierLabel = live.tier;
     baseRate = live.perStudentPerYear;
     instalmentFee = count ? (opt.surcharge || 0) / count : 0;
-    yearlyRaw = opt.subtotal ?? (opt.gross + (opt.surcharge || 0));
+    yearlyRaw = opt.gross + (opt.surcharge || 0); // before the minimum fee
+    if (typeof live.minimumAnnualFee === 'number') minFee = live.minimumAnnualFee;
     schedule = opt.installments;
     if (live.tax?.enabled && typeof live.tax.percent === 'number') taxRate = live.tax.percent / 100;
   }
 
   const perStudent = baseRate + instalmentFee;
-  const minApplied = valid && yearlyRaw < MIN_ANNUAL_FEE;
-  const yearly = valid ? Math.max(yearlyRaw, MIN_ANNUAL_FEE) : 0;
+  const minApplied = valid && yearlyRaw < minFee;
+  const yearly = valid ? Math.max(yearlyRaw, minFee) : 0;
   const contractTotal = yearly * years * (1 - term.discount);
   const saving = yearly * years * term.discount;
   const gst = contractTotal * taxRate;
 
-  // Instalment amounts: API schedule when it applies as-is, otherwise an even split
+  // Instalment amounts: the API's schedule when there is one, otherwise an even split
   const instalments = years > 1
     ? [{ n: 1, amount: contractTotal }]
-    : schedule && !minApplied
+    : schedule
       ? schedule
       : Array.from({ length: plan.n }, (_, i) => ({ n: i + 1, amount: contractTotal / plan.n }));
 
@@ -178,7 +188,7 @@ const PriceQuoteModal = ({ open, onClose }) => {
   const summary = [
     `Students: ${count || '-'}`,
     `Modules: ${moduleList || '-'}`,
-    `Contract: ${term.label}${term.discount ? ` (${term.discount * 100}% off, prepaid)` : ''}`,
+    `Contract: ${term.label}${term.discount ? ` (${Math.round(term.discount * 100)}% off, prepaid)` : ''}`,
     years === 1 ? `Payment: ${plan.label}` : null,
     valid ? `Estimate: ${inr(contractTotal)} + GST${years > 1 ? ` for ${years} years` : ' per year'}` : null,
   ].filter(Boolean).join('\n');
@@ -287,7 +297,7 @@ const PriceQuoteModal = ({ open, onClose }) => {
         {/* Contract length */}
         <span className="pq-label">Contract length</span>
         <div className="pq-plans">
-          {TERMS.map((t) => (
+          {terms.map((t) => (
             <button
               key={t.years}
               type="button"
@@ -296,7 +306,7 @@ const PriceQuoteModal = ({ open, onClose }) => {
               onClick={() => chooseYears(t.years)}
             >
               <b>{t.label}</b>
-              <small>{t.discount ? `Save ${t.discount * 100}%` : 'Standard'}</small>
+              <small>{t.discount ? `Save ${Math.round(t.discount * 100)}%` : 'Standard'}</small>
             </button>
           ))}
         </div>
@@ -350,7 +360,7 @@ const PriceQuoteModal = ({ open, onClose }) => {
               {minApplied && (
                 <div className="pq-est-row">
                   <span>Minimum annual fee applies</span>
-                  <b>{inr(MIN_ANNUAL_FEE)}/yr</b>
+                  <b>{inr(minFee)}/yr</b>
                 </div>
               )}
               {saving > 0 && (

@@ -63,14 +63,18 @@ Simplify transport operations with live tracking, route planning, and fleet moni
 
 ### Pricing
 EduCrop is priced per student, per year. Bigger schools pay less per student. Prices for all 4 modules (AMS, RMS, TMS and VMS) together:
-- Up to 200 students: Rs 250 per student per year
-- 201 to 500 students: Rs 220 per student per year
+- Up to 500 students: Rs 180 per student per year
 - 501 to 1,000 students: Rs 150 per student per year
-- More than 1,000 students: Rs 130 per student per year
+- 1,001 to 1,500 students: Rs 110 per student per year
+- 1,501 to 2,000 students: Rs 100 per student per year
+- 2,001 to 2,500 students: Rs 90 per student per year
+- 2,501 to 3,000 students: Rs 85 per student per year
+- More than 3,000 students: Rs 80 per student per year
 - Minimum fee: Rs 15,000 per year.
 - GST (18%) is extra.
 - Schools can choose fewer modules; the price is then worked out for the modules chosen.
 - Paying in instalments adds a small amount per student.
+- Paying upfront for 2 years saves 10%, and for 3 years saves 15%.
 - The "Get price" button on the website opens a price calculator that gives an instant estimate for your number of students and modules.
 - Website prices are estimates. The price in the school's written quotation is final.
 
