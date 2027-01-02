@@ -33,6 +33,11 @@ import tms3dPin from '../assets/images/tms-3d-pin.png';
 import floatingGlobe from '../assets/images/floating-globe.png';
 import tileTrain from '../assets/images/tile-train.png';
 
+// SMS (Staff Management Suite)
+import icon3dSms from '../assets/images/icon-3d-sms.png';
+import sms3dClock from '../assets/images/sms-3d-clock.png';
+import sms3dStaff from '../assets/images/sms-3d-staff.png';
+
 import './NetworkEcosystem.css';
 
 /**
@@ -42,7 +47,7 @@ import './NetworkEcosystem.css';
  * - LEFT SIDE (Unorganized): Traditional manual chaos (Paper Registers, Cash Queues, Logbooks, Bus Call Delays)
  *   flows horizontally toward badges, shrinking in scale (1.18 -> 0.14) and sliding INSIDE the tube opening.
  * - CENTER HUB: EduCrop Enterprise Platform unifies, digitizes, and organizes campus operations.
- * - RIGHT SIDE (Organized): The 4 flagship digital systems (AMS, VMS, RMS, TMS)
+ * - RIGHT SIDE (Organized): The 5 flagship digital systems (AMS, RMS, VMS, TMS, SMS)
  *   emerge from inside the tube badges as tiny dots (0.14) and expand (0.14 -> 1.18) with rich 3D product renders!
  */
 const NetworkEcosystem = () => {
@@ -80,11 +85,12 @@ const NetworkEcosystem = () => {
   const fullLeftMid = "M 0 350 L 729.5 350";
   const fullLeftBot = "M 0 497 L 520 497 C 625 497 665 365 729.5 365";
 
-  // Right 4 Organized Outputs (AMS, RMS, VMS, TMS)
-  const fullRightAms = "M 999.5 330 C 1065 330 1105 150 1205 150 L 1729 150";
-  const fullRightRms = "M 999.5 342 C 1065 342 1105 285 1205 285 L 1729 285";
-  const fullRightVms = "M 999.5 358 C 1065 358 1105 415 1205 415 L 1729 415";
-  const fullRightTms = "M 999.5 370 C 1065 370 1105 550 1205 550 L 1729 550";
+  // Right 5 Organized Outputs (AMS, RMS, VMS, TMS, SMS)
+  const fullRightAms = "M 999.5 326 C 1065 326 1105 110 1205 110 L 1729 110";
+  const fullRightRms = "M 999.5 338 C 1065 338 1105 230 1205 230 L 1729 230";
+  const fullRightVms = "M 999.5 350 L 1729 350";
+  const fullRightTms = "M 999.5 362 C 1065 362 1105 470 1205 470 L 1729 470";
+  const fullRightSms = "M 999.5 374 C 1065 374 1105 590 1205 590 L 1729 590";
 
   // ── 2. Bubble Runways (Strictly horizontal outside the badges) ──
   // Left: Starts offscreen (-70), moves into badge (450) where it shrinks and vanishes inside the tube
@@ -93,10 +99,11 @@ const NetworkEcosystem = () => {
   const runwayLeftBot = "M -70 497 L 450 497";
 
   // Right: Emerges from badge (1260), expands and glides to offscreen right (1790)
-  const runwayRightAms = "M 1260 150 L 1790 150";
-  const runwayRightRms = "M 1260 285 L 1790 285";
-  const runwayRightVms = "M 1260 415 L 1790 415";
-  const runwayRightTms = "M 1260 550 L 1790 550";
+  const runwayRightAms = "M 1260 110 L 1790 110";
+  const runwayRightRms = "M 1260 230 L 1790 230";
+  const runwayRightVms = "M 1260 350 L 1790 350";
+  const runwayRightTms = "M 1260 470 L 1790 470";
+  const runwayRightSms = "M 1260 590 L 1790 590";
 
   const dur = "8s";
 
@@ -108,7 +115,7 @@ const NetworkEcosystem = () => {
         <div className="network-header-wrap">
           <h2 className="network-eyebrow-text">From scattered tools to one connected system</h2>
           <div className="network-main-title">
-            <span className="network-title-text">Paper registers, separate apps and endless follow-up calls go in — four connected modules come out.</span>
+            <span className="network-title-text">Paper registers, separate apps and endless follow-up calls go in — five connected modules come out.</span>
           </div>
         </div>
 
@@ -185,6 +192,13 @@ const NetworkEcosystem = () => {
                 <stop offset="50%" stopColor="#cffafe" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#ecfeff" stopOpacity="0.25" />
               </linearGradient>
+
+              {/* SMS (Soft Indigo) */}
+              <linearGradient id="gradTrackSms" x1="1000" y1="0" x2="1729" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#c7d2fe" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#e0e7ff" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#eef2ff" stopOpacity="0.25" />
+              </linearGradient>
             </defs>
 
             {/* ══════════════════════════════════════════════════════
@@ -195,11 +209,12 @@ const NetworkEcosystem = () => {
             <path d={fullLeftMid} fill="none" stroke="url(#gradTrackLeftMid)" strokeWidth="24" strokeLinecap="round" />
             <path d={fullLeftBot} fill="none" stroke="url(#gradTrackLeftBot)" strokeWidth="24" strokeLinecap="round" />
 
-            {/* Right 4 Organized Tracks: AMS, RMS, VMS, TMS */}
+            {/* Right 5 Organized Tracks: AMS, RMS, VMS, TMS, SMS */}
             <path d={fullRightAms} fill="none" stroke="url(#gradTrackAms)" strokeWidth="22" strokeLinecap="round" />
             <path d={fullRightRms} fill="none" stroke="url(#gradTrackRms)" strokeWidth="22" strokeLinecap="round" />
             <path d={fullRightVms} fill="none" stroke="url(#gradTrackVms)" strokeWidth="22" strokeLinecap="round" />
             <path d={fullRightTms} fill="none" stroke="url(#gradTrackTms)" strokeWidth="22" strokeLinecap="round" />
+            <path d={fullRightSms} fill="none" stroke="url(#gradTrackSms)" strokeWidth="22" strokeLinecap="round" />
 
             {/* ══════════════════════════════════════════════════════
                 2. ANIMATED DASHED CONVEYOR BELT STREAMS
@@ -209,11 +224,12 @@ const NetworkEcosystem = () => {
             <path d={fullLeftMid} fill="none" stroke="#64748b" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
             <path d={fullLeftBot} fill="none" stroke="#64748b" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-left" />
 
-            {/* Right 4 Tracks (Dashes flow OUTWARD away from center hub) */}
+            {/* Right 5 Tracks (Dashes flow OUTWARD away from center hub) */}
             <path d={fullRightAms} fill="none" stroke="#0061ec" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
             <path d={fullRightRms} fill="none" stroke="#0284c7" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
             <path d={fullRightVms} fill="none" stroke="#1d4ed8" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
             <path d={fullRightTms} fill="none" stroke="#0891b2" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
+            <path d={fullRightSms} fill="none" stroke="#4f46e5" strokeWidth="2.8" strokeDasharray="6 9" className="track-dash-flow-right" />
 
             {/* ══════════════════════════════════════════════════════
                 3. GLIDING BUBBLES (Rendered BEFORE badges so they enter/exit behind)
@@ -597,11 +613,65 @@ const NetworkEcosystem = () => {
               </g>
             </g>
 
+            {/* ── RIGHT TRACK 5: SMS (Staff Management Suite - 100% 3D Assets) ── */}
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightSms} dur={dur} repeatCount="indefinite" begin="-0.8s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-0.8s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-0.8s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#c7d2fe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={icon3dSms} alt="SMS 3D Suite" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightSms} dur={dur} repeatCount="indefinite" begin="-2.8s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-2.8s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-2.8s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#c7d2fe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={sms3dClock} alt="Staff Attendance" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightSms} dur={dur} repeatCount="indefinite" begin="-4.8s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-4.8s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-4.8s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#c7d2fe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={tileCalendar} alt="Leave Calendar" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+            <g className="moving-bubble-group">
+              <animateMotion path={runwayRightSms} dur={dur} repeatCount="indefinite" begin="-6.8s" keyPoints="0;1" keyTimes="0;1" />
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="0.14;0.40;0.68;0.95;1.18" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-6.8s" />
+                <animate attributeName="opacity" values="0;0.55;0.92;1;1" keyTimes="0;0.12;0.35;0.65;1" dur={dur} repeatCount="indefinite" begin="-6.8s" />
+                <circle cx="0" cy="0" r="36" fill="#ffffff" stroke="#c7d2fe" strokeWidth="1.5" filter="url(#bubbleShadow)" />
+                <foreignObject x="-26" y="-26" width="52" height="52">
+                  <div className="svg-bubble-circle-content">
+                    <img src={sms3dStaff} alt="Staff Profiles" className="bubble-3d-img" />
+                  </div>
+                </foreignObject>
+              </g>
+            </g>
+
             {/* ══════════════════════════════════════════════════════
                 4. TRACK PILL BADGES
                 Rendered AFTER bubbles so bubbles slide INSIDE behind them
                 Left: UNORGANIZED, FRAGMENTED, MANUAL OPS
-                Right: AMS, VMS, RMS, TMS
+                Right: AMS, RMS, VMS, TMS, SMS
                ══════════════════════════════════════════════════════ */}
             {/* Top Left: Paper records */}
             <g transform="translate(355, 181)" filter="url(#badgeShadow)" className="network-track-badge unorganized-badge">
@@ -629,7 +699,7 @@ const NetworkEcosystem = () => {
 
             {/* Right Badge 1: AMS */}
             <g
-              transform="translate(1210, 128)"
+              transform="translate(1210, 88)"
               filter="url(#badgeShadow)"
               className="network-track-badge system-badge badge-ams"
               {...getBadgeInteractionProps('ams', 'AMS')}
@@ -642,7 +712,7 @@ const NetworkEcosystem = () => {
 
             {/* Right Badge 2: RMS */}
             <g
-              transform="translate(1210, 263)"
+              transform="translate(1210, 208)"
               filter="url(#badgeShadow)"
               className="network-track-badge system-badge badge-rms"
               {...getBadgeInteractionProps('rms', 'RMS')}
@@ -655,7 +725,7 @@ const NetworkEcosystem = () => {
 
             {/* Right Badge 3: VMS */}
             <g
-              transform="translate(1210, 393)"
+              transform="translate(1210, 328)"
               filter="url(#badgeShadow)"
               className="network-track-badge system-badge badge-vms"
               {...getBadgeInteractionProps('vms', 'VMS')}
@@ -668,7 +738,7 @@ const NetworkEcosystem = () => {
 
             {/* Right Badge 4: TMS */}
             <g
-              transform="translate(1210, 528)"
+              transform="translate(1210, 448)"
               filter="url(#badgeShadow)"
               className="network-track-badge system-badge badge-tms"
               {...getBadgeInteractionProps('tms', 'TMS')}
@@ -676,6 +746,19 @@ const NetworkEcosystem = () => {
               <rect width="144" height="44" rx="22" fill="#ecfeff" stroke="#a5f3fc" strokeWidth="1.5" />
               <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#155e75" letterSpacing="0.1em">
                 TMS
+              </text>
+            </g>
+
+            {/* Right Badge 5: SMS */}
+            <g
+              transform="translate(1210, 568)"
+              filter="url(#badgeShadow)"
+              className="network-track-badge system-badge badge-sms"
+              {...getBadgeInteractionProps('sms', 'SMS')}
+            >
+              <rect width="144" height="44" rx="22" fill="#eef2ff" stroke="#c7d2fe" strokeWidth="1.5" />
+              <text x="72" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill="#3730a3" letterSpacing="0.1em">
+                SMS
               </text>
             </g>
 
@@ -800,6 +883,12 @@ const NetworkEcosystem = () => {
                 <stop offset="50%" stopColor="#cffafe" stopOpacity="0.75" />
                 <stop offset="100%" stopColor="#ecfeff" stopOpacity="0.25" />
               </linearGradient>
+
+              <linearGradient id="gradVertSms" x1="0" y1="462" x2="0" y2="845" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#c7d2fe" stopOpacity="0.9" />
+                <stop offset="50%" stopColor="#e0e7ff" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#eef2ff" stopOpacity="0.25" />
+              </linearGradient>
             </defs>
 
             {/* 1. VERTICAL CONVEYOR TRACKS */}
@@ -815,10 +904,11 @@ const NetworkEcosystem = () => {
             ))}
 
             {[
-              { d: 'M 218 462 C 218 525 63 515 63 582 L 63 845', grad: 'url(#gradVertAms)', dash: '#0061ec', cls: 'track-dash-flow-right' },
-              { d: 'M 233 462 C 233 525 181 515 181 582 L 181 845', grad: 'url(#gradVertRms)', dash: '#0284c7', cls: 'track-dash-flow-right' },
-              { d: 'M 247 462 C 247 525 299 515 299 582 L 299 845', grad: 'url(#gradVertVms)', dash: '#1d4ed8', cls: 'track-dash-flow-right' },
-              { d: 'M 262 462 C 262 525 417 515 417 582 L 417 845', grad: 'url(#gradVertTms)', dash: '#0891b2', cls: 'track-dash-flow-right' },
+              { d: 'M 214 462 C 214 525 50 515 50 582 L 50 845', grad: 'url(#gradVertAms)', dash: '#0061ec', cls: 'track-dash-flow-right' },
+              { d: 'M 227 462 C 227 525 145 515 145 582 L 145 845', grad: 'url(#gradVertRms)', dash: '#0284c7', cls: 'track-dash-flow-right' },
+              { d: 'M 240 462 L 240 845', grad: 'url(#gradVertVms)', dash: '#1d4ed8', cls: 'track-dash-flow-right' },
+              { d: 'M 253 462 C 253 525 335 515 335 582 L 335 845', grad: 'url(#gradVertTms)', dash: '#0891b2', cls: 'track-dash-flow-right' },
+              { d: 'M 266 462 C 266 525 430 515 430 582 L 430 845', grad: 'url(#gradVertSms)', dash: '#4f46e5', cls: 'track-dash-flow-right' },
             ].map((t, i) => (
               <g key={`v-out-${i}`}>
                 <path d={t.d} fill="none" stroke={t.grad} strokeWidth="18" strokeLinecap="round" />
@@ -852,14 +942,16 @@ const NetworkEcosystem = () => {
 
             {/* 3. BOTTOM GLIDING MODULE BUBBLES */}
             {[
-              { path: 'M 63 610 L 63 885', begin: '0s', stroke: '#bfdbfe', img: icon3dAms, alt: 'AMS 3D Suite' },
-              { path: 'M 63 610 L 63 885', begin: '-3.5s', stroke: '#bfdbfe', img: floatingDiploma, alt: 'Digital Certificates' },
-              { path: 'M 181 610 L 181 885', begin: '-0.9s', stroke: '#bae6fd', img: icon3dRms, alt: 'RMS 3D Suite' },
-              { path: 'M 181 610 L 181 885', begin: '-4.4s', stroke: '#bae6fd', img: tileCards, alt: 'Fee Management' },
-              { path: 'M 299 610 L 299 885', begin: '-1.8s', stroke: '#c7d7fe', img: icon3dVms, alt: 'VMS 3D Shield' },
-              { path: 'M 299 610 L 299 885', begin: '-5.3s', stroke: '#c7d7fe', img: vms3dBadge, alt: 'Instant ID Scanning' },
-              { path: 'M 417 610 L 417 885', begin: '-2.6s', stroke: '#a5f3fc', img: icon3dTms, alt: 'TMS 3D Bus' },
-              { path: 'M 417 610 L 417 885', begin: '-6.1s', stroke: '#a5f3fc', img: tms3dPin, alt: 'Live GPS Pin' },
+              { path: 'M 50 610 L 50 885', begin: '0s', stroke: '#bfdbfe', img: icon3dAms, alt: 'AMS 3D Suite' },
+              { path: 'M 50 610 L 50 885', begin: '-3.5s', stroke: '#bfdbfe', img: floatingDiploma, alt: 'Digital Certificates' },
+              { path: 'M 145 610 L 145 885', begin: '-0.9s', stroke: '#bae6fd', img: icon3dRms, alt: 'RMS 3D Suite' },
+              { path: 'M 145 610 L 145 885', begin: '-4.4s', stroke: '#bae6fd', img: tileCards, alt: 'Fee Management' },
+              { path: 'M 240 610 L 240 885', begin: '-1.8s', stroke: '#c7d7fe', img: icon3dVms, alt: 'VMS 3D Shield' },
+              { path: 'M 240 610 L 240 885', begin: '-5.3s', stroke: '#c7d7fe', img: vms3dBadge, alt: 'Instant ID Scanning' },
+              { path: 'M 335 610 L 335 885', begin: '-2.6s', stroke: '#a5f3fc', img: icon3dTms, alt: 'TMS 3D Bus' },
+              { path: 'M 335 610 L 335 885', begin: '-6.1s', stroke: '#a5f3fc', img: tms3dPin, alt: 'Live GPS Pin' },
+              { path: 'M 430 610 L 430 885', begin: '-1.3s', stroke: '#c7d2fe', img: icon3dSms, alt: 'SMS 3D Suite' },
+              { path: 'M 430 610 L 430 885', begin: '-4.8s', stroke: '#c7d2fe', img: sms3dClock, alt: 'Staff Attendance' },
             ].map((b, i) => (
               <g key={`vb-out-${i}`} className="moving-bubble-group">
                 <animateMotion path={b.path} dur="7s" repeatCount="indefinite" begin={b.begin} keyPoints="0;1" keyTimes="0;1" />
@@ -893,10 +985,11 @@ const NetworkEcosystem = () => {
 
             {/* 5. BOTTOM MODULE PILL BADGES */}
             {[
-              { id: 'ams', x: 11, label: 'AMS', fill: '#eff6ff', stroke: '#bfdbfe', color: '#1e40af', cls: 'badge-ams' },
-              { id: 'rms', x: 129, label: 'RMS', fill: '#f0f9ff', stroke: '#bae6fd', color: '#075985', cls: 'badge-rms' },
-              { id: 'vms', x: 247, label: 'VMS', fill: '#eef4ff', stroke: '#c7d7fe', color: '#1e3a8a', cls: 'badge-vms' },
-              { id: 'tms', x: 365, label: 'TMS', fill: '#ecfeff', stroke: '#a5f3fc', color: '#155e75', cls: 'badge-tms' },
+              { id: 'ams', x: 7, label: 'AMS', fill: '#eff6ff', stroke: '#bfdbfe', color: '#1e40af', cls: 'badge-ams' },
+              { id: 'rms', x: 102, label: 'RMS', fill: '#f0f9ff', stroke: '#bae6fd', color: '#075985', cls: 'badge-rms' },
+              { id: 'vms', x: 197, label: 'VMS', fill: '#eef4ff', stroke: '#c7d7fe', color: '#1e3a8a', cls: 'badge-vms' },
+              { id: 'tms', x: 292, label: 'TMS', fill: '#ecfeff', stroke: '#a5f3fc', color: '#155e75', cls: 'badge-tms' },
+              { id: 'sms', x: 387, label: 'SMS', fill: '#eef2ff', stroke: '#c7d2fe', color: '#3730a3', cls: 'badge-sms' },
             ].map((mod) => (
               <g
                 key={mod.id}
@@ -905,8 +998,8 @@ const NetworkEcosystem = () => {
                 className={`network-track-badge system-badge ${mod.cls}`}
                 {...getBadgeInteractionProps(mod.id, mod.label)}
               >
-                <rect width="104" height="44" rx="22" fill={mod.fill} stroke={mod.stroke} strokeWidth="1.5" />
-                <text x="52" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill={mod.color} letterSpacing="0.1em">
+                <rect width="86" height="44" rx="22" fill={mod.fill} stroke={mod.stroke} strokeWidth="1.5" />
+                <text x="43" y="28" textAnchor="middle" fontFamily="Lexend, sans-serif" fontSize="16" fontWeight="800" fill={mod.color} letterSpacing="0.1em">
                   {mod.label}
                 </text>
               </g>

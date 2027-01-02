@@ -4049,7 +4049,7 @@
 }
 
 .zomato-ecosystem-container {
-  max-width: 1220px;
+  max-width: 1360px;
   margin: 0 auto;
 }
 
@@ -4081,11 +4081,11 @@
   text-transform: uppercase;
 }
 
-/* 4-Card Equal Grid */
+/* 5-Card Equal Grid */
 .zomato-ecosystem-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
   perspective: 1200px;
   align-items: stretch;
 }
@@ -4093,7 +4093,7 @@
 /* Individual Card - Symmetrical Monolith */
 .ecosystem-card {
   border-radius: 26px;
-  padding: 30px 24px 24px;
+  padding: 30px 20px 24px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -4138,6 +4138,10 @@
 
 .zomato-ecosystem-grid.is-visible .ecosystem-card:nth-child(4) {
   transition-delay: 0.32s;
+}
+
+.zomato-ecosystem-grid.is-visible .ecosystem-card:nth-child(5) {
+  transition-delay: 0.41s;
 }
 
 /* Dedicated 3D Asset Canvas (Absolute height symmetry) */
@@ -4189,6 +4193,12 @@
   max-width: 150px;
 }
 
+/* Staff clipboard & clock */
+.img-sms {
+  height: 142px;
+  max-width: 150px;
+}
+
 /* Card Hover Micro-Lift on 3D Assets */
 .ecosystem-card:hover .img-vms {
   transform: translateY(-6px) scale(1.06);
@@ -4210,7 +4220,12 @@
   filter: drop-shadow(0 14px 22px rgba(234, 88, 12, 0.25));
 }
 
-/* Ground Shadow Pedestal (Identical horizontal ground contact across all 4 cards) */
+.ecosystem-card:hover .img-sms {
+  transform: translateY(-6px) scale(1.06);
+  filter: drop-shadow(0 14px 22px rgba(8, 145, 178, 0.25));
+}
+
+/* Ground Shadow Pedestal (Identical horizontal ground contact across all cards) */
 .ecosystem-ground-shadow {
   width: 110px;
   height: 14px;
@@ -4262,9 +4277,13 @@
   color: #ea580c;
 }
 
+.code-sms {
+  color: #0891b2;
+}
+
 .ecosystem-card-title {
   font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(17.5px, 1.38vw, 21px);
+  font-size: clamp(16px, 1.25vw, 18.5px);
   font-weight: 800;
   color: #0f172a;
   margin: 0 0 10px 0;
@@ -4355,7 +4374,57 @@
   color: #ea580c;
 }
 
+.card-sms:hover {
+  border-color: rgba(8, 145, 178, 0.35);
+  box-shadow:
+    0 20px 42px -10px rgba(8, 145, 178, 0.16),
+    0 4px 12px -2px rgba(15, 23, 42, 0.04);
+}
+
+.card-sms:hover .ecosystem-arrow {
+  color: #0891b2;
+}
+
 /* Responsive */
+/* Small laptops & tablets: three cards, then two centered below */
+@media (min-width: 769px) and (max-width: 1239px) {
+  .zomato-ecosystem-grid .ecosystem-card {
+    grid-column: span 2;
+    min-height: 0;
+  }
+
+  .zomato-ecosystem-grid .ecosystem-card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .zomato-ecosystem-grid .ecosystem-card-desc {
+    margin-bottom: 18px;
+  }
+
+  .zomato-ecosystem-section .zomato-ecosystem-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Two columns: the fifth card fills the last row, icon beside the text */
+@media (max-width: 768px) {
+  .zomato-ecosystem-grid .card-sms {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 16px;
+    align-items: center;
+  }
+
+  .card-sms .ecosystem-visual-canvas {
+    grid-row: 1 / span 2;
+  }
+
+  .card-sms .ecosystem-card-info {
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 1024px) {
   .zomato-ecosystem-section {
     padding: 105px 20px 50px;
@@ -4453,7 +4522,8 @@
 
   .img-vms,
   .img-rms,
-  .img-tms {
+  .img-tms,
+  .img-sms {
     height: clamp(56px, 15.5vw, 78px);
     max-width: 100%;
   }

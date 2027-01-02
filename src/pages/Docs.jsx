@@ -317,13 +317,80 @@ const TAMIL_YOUTUBE_VIDEOS = [
   }
 ];
 
+// Official @Educropblr Malayalam YouTube tutorials for Parents (Playlist: PLHxUz04dmzIQ)
+const MALAYALAM_YOUTUBE_VIDEOS = [
+  {
+    id: 'm0zXBcxrTvs',
+    step: 'Step 1/7',
+    title: "Parent's Login Portal",
+    meta: 'Malayalam · Setup & Onboarding',
+    keywords: ['register', 'registration', 'login', 'log in', 'parent', 'portal', 'app', 'setup', 'onboarding', 'malayalam'],
+    thumbnail: 'https://img.youtube.com/vi/m0zXBcxrTvs/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=m0zXBcxrTvs&list=PLHxUz04dmzIQ'
+  },
+  {
+    id: 'OfZQLptonJ0',
+    step: 'Step 2/7',
+    title: "Parent's Dashboard",
+    meta: 'Malayalam · Daily Dashboard',
+    keywords: ['child', 'school', 'day', 'dashboard', 'timetable', 'overview', 'home', 'malayalam'],
+    thumbnail: 'https://img.youtube.com/vi/OfZQLptonJ0/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=OfZQLptonJ0&list=PLHxUz04dmzIQ'
+  },
+  {
+    id: 'b26BlyRX9LE',
+    step: 'Step 3/7',
+    title: "Parent's Results",
+    meta: 'Malayalam · Academics & Results',
+    keywords: ['results', 'result', 'marks', 'grade', 'exam', 'academics', 'malayalam'],
+    thumbnail: 'https://img.youtube.com/vi/b26BlyRX9LE/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=b26BlyRX9LE&list=PLHxUz04dmzIQ'
+  },
+  {
+    id: 'CFOyO0BVdUQ',
+    step: 'Step 4/7',
+    title: "Parent's Assignments",
+    meta: 'Malayalam · Homework & Tasks',
+    keywords: ['assignments', 'assignment', 'homework', 'tasks', 'malayalam'],
+    thumbnail: 'https://img.youtube.com/vi/CFOyO0BVdUQ/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=CFOyO0BVdUQ&list=PLHxUz04dmzIQ'
+  },
+  {
+    id: 'T9R_IqclNfM',
+    step: 'Step 5/7',
+    title: "Parent's Profile",
+    meta: 'Malayalam · Family Profiles',
+    keywords: ['student', 'profile', 'sibling', 'account', 'malayalam'],
+    thumbnail: 'https://img.youtube.com/vi/T9R_IqclNfM/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=T9R_IqclNfM&list=PLHxUz04dmzIQ'
+  },
+  {
+    id: 'TkowWNy2vNI',
+    step: 'Step 6/7',
+    title: "Parent's Queries",
+    meta: 'Malayalam · Teacher Communication',
+    keywords: ['message', 'chat', 'teachers', 'queries', 'query', 'replies', 'communication', 'malayalam'],
+    thumbnail: 'https://img.youtube.com/vi/TkowWNy2vNI/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=TkowWNy2vNI&list=PLHxUz04dmzIQ'
+  },
+  {
+    id: 'ShU0WTka4r8',
+    step: 'Step 7/7',
+    title: "Parent's Gate Pass",
+    meta: 'Malayalam · Gate Security',
+    keywords: ['gate pass', 'gatepass', 'visitor', 'security', 'malayalam'],
+    thumbnail: 'https://img.youtube.com/vi/ShU0WTka4r8/hqdefault.jpg',
+    url: 'https://www.youtube.com/watch?v=ShU0WTka4r8&list=PLHxUz04dmzIQ'
+  }
+];
+
 // Language-specific parent tutorial video lists; add regional YouTube entries under each key
 const TUTORIAL_VIDEOS_BY_LANGUAGE = {
   english: YOUTUBE_VIDEOS,
   tamil: TAMIL_YOUTUBE_VIDEOS,
   kannada: KANNADA_YOUTUBE_VIDEOS,
   hindi: HINDI_YOUTUBE_VIDEOS,
-  malayalam: [],
+  malayalam: MALAYALAM_YOUTUBE_VIDEOS,
 };
 
 const Docs = () => {

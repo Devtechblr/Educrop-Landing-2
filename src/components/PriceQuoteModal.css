@@ -2,7 +2,7 @@
 .pq-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 2000;
+  z-index: 10050; /* above the "Talk to us" button */
   display: grid;
   place-items: center;
   padding: 20px;
@@ -11,6 +11,7 @@
   -webkit-backdrop-filter: blur(6px);
   animation: pq-fade 0.2s ease-out;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .pq-card {
@@ -597,4 +598,91 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pq-dot.is-live { animation: none; }
+}
+
+/* SMS and Pro sit side by side; the staff question opens full width below them */
+.pq-staff {
+  grid-column: 1 / -1;
+  order: 1;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid #0061ec;
+  background: #f2f7ff;
+  animation: pq-fade 0.2s ease-out;
+}
+
+.pq-staff .pq-input {
+  background: #ffffff;
+}
+
+.pq-staff .pq-presets {
+  margin-bottom: 0;
+}
+
+.pq-est-row .pq-est-note {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Pro: locked until every module is picked, then free */
+.pq-pro {
+  gap: 8px;
+  border-style: dashed;
+  border-color: #c7d7f5;
+  background: #f8fbff;
+}
+
+.pq-pro:hover {
+  border-color: #93c5fd;
+}
+
+.pq-pro.is-on {
+  border-style: solid;
+  border-color: #0061ec;
+  cursor: default;
+}
+
+.pq-pro .pq-module-text small {
+  font-size: 10.5px;
+  letter-spacing: -0.02em;
+}
+
+.pq-pro-hint {
+  grid-column: 1 / -1;
+  order: 2;
+  margin: 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: #0061ec;
+}
+
+.pq-pro-lock {
+  flex-shrink: 0;
+  color: #94a3b8;
+}
+
+.pq-pro-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #0061ec;
+  color: #ffffff;
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.pq-est-row .pq-est-free {
+  color: #7dd3fc;
+}
+
+/* One column: keep the staff question right under SMS */
+@media (max-width: 420px) {
+  .pq-staff { order: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-staff { animation: none; }
 }

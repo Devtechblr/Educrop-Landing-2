@@ -25,6 +25,7 @@ import icon3dVms from '../assets/images/icon-3d-vms.png';
 import icon3dRms from '../assets/images/icon-3d-rms.png';
 import icon3dAms from '../assets/images/icon-3d-ams.png';
 import icon3dTms from '../assets/images/icon-3d-tms.png';
+import icon3dSms from '../assets/images/icon-3d-sms.png';
 import './Homepage.css';
 
 const Homepage = () => {
@@ -399,19 +400,19 @@ const Homepage = () => {
         </div>
       </section>
 
-      {/* Ecosystem Section (Zomato Eternal 4-App Suite Architecture for EduCrop) */}
+      {/* Ecosystem Section (Zomato Eternal App Suite Architecture for EduCrop) */}
       <section className="zomato-ecosystem-section" id="ecosystem" ref={ecosystemRef}>
         <div className="zomato-ecosystem-container">
 
           {/* Header */}
           <div className="zomato-ecosystem-header">
-            <h2 className="zomato-ecosystem-title">Four modules. One campus.</h2>
+            <h2 className="zomato-ecosystem-title">Five modules. One campus.</h2>
             <div className="zomato-ecosystem-subtitle">
               <span>One login · every department connected</span>
             </div>
           </div>
 
-          {/* 4-Card Symmetrical Grid */}
+          {/* 5-Card Grid */}
           <div className={`zomato-ecosystem-grid ${isEcosystemVisible ? 'is-visible' : ''}`}>
 
             {/* VMS Card */}
@@ -424,7 +425,7 @@ const Homepage = () => {
                 <span className="ecosystem-card-code code-vms">VMS</span>
                 <h3 className="ecosystem-card-title">Visitor Management</h3>
                 <p className="ecosystem-card-desc">
-                  Contactless face + GPS staff check-in, Face Gate Kiosk, Today&apos;s Cover, visitor QR &amp; Digital Event Passes
+                  Visitor ID scanning, QR entry for invited guests, visitor logs &amp; Digital Event Passes
                 </p>
               </div>
               <div className="ecosystem-card-link">
@@ -443,7 +444,7 @@ const Homepage = () => {
                 <span className="ecosystem-card-code code-rms">RMS</span>
                 <h3 className="ecosystem-card-title">Receipt Management</h3>
                 <p className="ecosystem-card-desc">
-                  Online fee payment gateway, class-wise fee plans, discount approvals, instant receipts &amp; staff salary reports
+                  Online fee payment gateway, class-wise fee plans, discount approvals &amp; instant receipts
                 </p>
               </div>
               <div className="ecosystem-card-link">
@@ -482,6 +483,25 @@ const Homepage = () => {
                 <h3 className="ecosystem-card-title">Transport Management</h3>
                 <p className="ecosystem-card-desc">
                   Live bus tracking, route planning, transport attendance &amp; parent alerts
+                </p>
+              </div>
+              <div className="ecosystem-card-link">
+                <span>Explore module</span>
+                <span className="ecosystem-arrow">▸</span>
+              </div>
+            </TiltCard>
+
+            {/* SMS Card */}
+            <TiltCard className="ecosystem-card card-sms" onClick={() => navigate('/product?module=sms')}>
+              <div className="ecosystem-visual-canvas">
+                <img src={icon3dSms} alt="SMS 3D Icon" className="ecosystem-3d-img img-sms" />
+                <div className="ecosystem-ground-shadow" />
+              </div>
+              <div className="ecosystem-card-info">
+                <span className="ecosystem-card-code code-sms">SMS</span>
+                <h3 className="ecosystem-card-title">Staff Management</h3>
+                <p className="ecosystem-card-desc">
+                  Face + GPS check-in, Face Gate Kiosk, Today&apos;s Cover, leave approvals, live tracking &amp; salary slips
                 </p>
               </div>
               <div className="ecosystem-card-link">

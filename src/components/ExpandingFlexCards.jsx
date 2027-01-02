@@ -16,7 +16,7 @@ const MODULE_ITEMS = [
     code: 'RMS',
     image: '/assets/images/rms-card.png',
     label: 'Receipt Management System',
-    description: 'Online fee payment gateway, class-wise fee plans, discount approvals, instant parent receipts, and staff salary reports.',
+    description: 'Online fee payment gateway, class-wise fee plans, discount approvals, and instant parent receipts.',
     subtitle: 'RMS · VOLUMES 05 – 07',
     targetBook: 4,
     link: null,
@@ -26,7 +26,7 @@ const MODULE_ITEMS = [
     code: 'VMS',
     image: '/assets/images/vms-card.png',
     label: 'Visitor Management System',
-    description: 'Contactless staff face + GPS check-in, Face Gate Kiosk mode, visitor QR, and branded Digital Event Passes.',
+    description: 'Visitor ID scanning, QR entry for invited guests, visitor logs, and branded Digital Event Passes.',
     subtitle: 'VMS · VOLUMES 08 – 10',
     targetBook: 7,
     link: null,
@@ -41,6 +41,14 @@ const MODULE_ITEMS = [
     targetBook: 10,
     link: null,
     alt: 'Transport Management System'
+  },
+  {
+    code: 'SMS',
+    image: '/assets/images/sms-card.jpg',
+    label: 'Staff Management System',
+    description: 'Face + GPS check-in, Face Gate Kiosk, Today\'s Cover, leave approvals, live tracking, and salary slips.',
+    link: null,
+    alt: 'Staff Management System'
   }
 ];
 

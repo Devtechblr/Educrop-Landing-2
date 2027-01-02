@@ -35,7 +35,7 @@ A comprehensive solution for managing attendance, academic results, assignments,
 - Results & Performance Analytics: Leverage automated grading and deep analytics to drive academic excellence.
 - Curriculum & Examinations: Automate exam scheduling, gradebook computation, and coursework tracking.
 - Voice Buddy (AI Voice Reminders): 6 friendly AI voice helpers (Eddy, Kitty, Buddy, Bunny, Teddy, Pandu) with time-of-day greetings, Google Cloud and free voices, parent language options, and an on/off toggle in Notifications. Speaks parent reminders (absent alerts as soon as attendance is saved, fee dues, announcements, homework Not Done / Re-work) and teacher reminders (mark attendance and check-in on time).
-- School Events & Digital Event Passes: Manage school events, share photo and video highlights, and issue instant QR/digital Event Group Passes branded with the school's logo.
+- School Events & Digital Event Passes: Schools create one-day events (such as Annual Day or Sports Meet) with class-wise invites and a 1–10 pass limit per child. Parents add guests and get one shared branded QR pass (`EVG-…`) with the school's logo to download or share. Gate guards verify the QR once on event day (auto-blocking reuse and auto-expiring after the event). Includes a standalone YouTube Live & Videos tab so parents can watch private Live streams and recorded event videos inside the Parent App.
 
 ### RMS: Receipt Management System
 A specialized system for financial documentation and management, streamlining the generation and tracking of fee receipts and salary slips for the entire institution.

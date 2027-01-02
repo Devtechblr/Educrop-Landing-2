@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { X, Calculator, BookOpen, Receipt, Bus, ShieldCheck, Check, MessageCircle, ArrowRight, Sparkles } from 'lucide-react';
+import { X, Calculator, BookOpen, Receipt, Bus, ShieldCheck, Users, Check, MessageCircle, ArrowRight, Sparkles, Crown, Lock } from 'lucide-react';
 import { fetchPricing } from '../services/pricingApi';
 import './PriceQuoteModal.css';
 
@@ -27,6 +27,19 @@ const MODULES = [
   { code: 'TMS', name: 'Transport', icon: Bus, share: 0.25 },
   { code: 'VMS', name: 'Visitor safety', icon: ShieldCheck, share: 0.1 },
 ];
+
+/*
+ * SMS (Staff Management) is billed per staff member, not per student. The pricing
+ * API does not offer it yet, so it is kept out of MODULES: the staff count is
+ * collected and sent with the quote request, but it is never sent to the API and
+ * never changes the total. Once the API has a rate, pass `staff` to fetchPricing.
+ */
+const SMS_MODULE = { code: 'SMS', name: 'Staff management' };
+const STAFF_PRESETS = [20, 50, 100, 200];
+
+// Pro cannot be bought on its own here: it is free once every module, SMS included, is picked
+const PRO_MODULE = { code: 'PRO', name: 'Events + Voice Buddy' };
+const ALL_MODULES_COUNT = MODULES.length + 1; // + SMS
 
 const TIERS = [
   { max: 500, rate: 180, label: 'Up to 500' },
@@ -74,6 +87,9 @@ const PriceQuoteModal = ({ open, onClose }) => {
   const navigate = useNavigate();
   const [students, setStudents] = useState('');
   const [selected, setSelected] = useState(() => MODULES.map((m) => m.code));
+  const [smsOn, setSmsOn] = useState(false);
+  const [staff, setStaff] = useState('');
+  const staffInputRef = useRef(null);
   const [years, setYears] = useState(1);
   const [planN, setPlanN] = useState(1);
   const [api, setApi] = useState({ status: 'idle', key: '', data: null });
@@ -83,8 +99,19 @@ const PriceQuoteModal = ({ open, onClose }) => {
     onCloseRef.current = onClose;
   }, [onClose]);
 
+  // Ask for the staff count as soon as SMS is picked
+  useEffect(() => {
+    if (smsOn) staffInputRef.current?.focus();
+  }, [smsOn]);
+
   const count = parseInt(students, 10) || 0;
+  const staffCount = parseInt(staff, 10) || 0;
   const valid = count > 0 && selected.length > 0;
+  const smsReady = smsOn && staffCount > 0;
+  const smsOnly = smsReady && selected.length === 0;
+  const pickedCount = selected.length + (smsOn ? 1 : 0);
+  const proFree = pickedCount === ALL_MODULES_COUNT;
+  const canSend = smsOn ? smsReady && (valid || smsOnly) : valid;
   const requestKey = `${count}|${[...selected].sort().join(',')}`;
 
   useEffect(() => {
@@ -121,6 +148,11 @@ const PriceQuoteModal = ({ open, onClose }) => {
 
   const toggle = (code) =>
     setSelected((s) => (s.includes(code) ? s.filter((c) => c !== code) : [...s, code]));
+
+  const selectEverything = () => {
+    setSelected(MODULES.map((m) => m.code));
+    setSmsOn(true);
+  };
 
   const chooseYears = (y) => {
     setYears(y);
@@ -182,15 +214,18 @@ const PriceQuoteModal = ({ open, onClose }) => {
 
   const upgradeGap = tier && !allFour ? tier.rate - localModulesRate : 0;
 
-  const moduleList = MODULES.filter((m) => selected.includes(m.code))
+  const moduleList = [...MODULES.filter((m) => selected.includes(m.code)), ...(smsOn ? [SMS_MODULE] : [])]
     .map((m) => `${m.code} (${m.name})`)
     .join(', ');
   const summary = [
-    `Students: ${count || '-'}`,
+    smsOnly && !count ? null : `Students: ${count || '-'}`,
+    smsOn ? `Staff: ${staffCount || '-'}` : null,
     `Modules: ${moduleList || '-'}`,
+    proFree ? `Pro (${PRO_MODULE.name}): Free with all modules` : null,
     `Contract: ${term.label}${term.discount ? ` (${Math.round(term.discount * 100)}% off, prepaid)` : ''}`,
     years === 1 ? `Payment: ${plan.label}` : null,
-    valid ? `Estimate: ${inr(contractTotal)} + GST${years > 1 ? ` for ${years} years` : ' per year'}` : null,
+    valid ? `Estimate: ${inr(contractTotal)} + GST${years > 1 ? ` for ${years} years` : ' per year'}${smsOn ? ' (SMS not included)' : ''}` : null,
+    smsOn ? 'SMS price: to be confirmed' : null,
   ].filter(Boolean).join('\n');
 
   const sendWhatsApp = () => {
@@ -203,10 +238,10 @@ const PriceQuoteModal = ({ open, onClose }) => {
     const prefillState = {
       quoteId: Date.now(),
       studentCount: count > 0 ? String(count) : '',
-      message: valid
+      message: valid || smsReady
         ? `Price quote request\n${summary}`
-        : selected.length > 0
-          ? `Price quote request\nModules: ${moduleList}\nContract: ${term.label}`
+        : selected.length > 0 || smsOn
+          ? `Price quote request\nModules: ${moduleList}${proFree ? `\nPro (${PRO_MODULE.name}): Free with all modules` : ''}\nContract: ${term.label}`
           : '',
     };
     onClose();
@@ -214,7 +249,7 @@ const PriceQuoteModal = ({ open, onClose }) => {
   };
 
   return createPortal(
-    <div className="pq-backdrop" onClick={onClose} role="presentation">
+    <div className="pq-backdrop" onClick={onClose} role="presentation" data-lenis-prevent>
       <div
         className="pq-card"
         role="dialog"
@@ -282,13 +317,83 @@ const PriceQuoteModal = ({ open, onClose }) => {
               </button>
             );
           })}
+
+          {/* SMS: priced per staff member, so it asks for a staff count */}
+          <button
+            type="button"
+            className={`pq-module ${smsOn ? 'is-on' : ''}`}
+            aria-pressed={smsOn}
+            aria-expanded={smsOn}
+            aria-controls="pq-staff-panel"
+            onClick={() => setSmsOn((v) => !v)}
+          >
+            <span className="pq-module-icon"><Users size={16} /></span>
+            <span className="pq-module-text">
+              <b>{SMS_MODULE.code}</b>
+              <small>{SMS_MODULE.name}</small>
+            </span>
+            <span className="pq-check">{smsOn && <Check size={12} strokeWidth={3} />}</span>
+          </button>
+
+          {smsOn && (
+            <div className="pq-staff" id="pq-staff-panel">
+              <label className="pq-label" htmlFor="pq-staff">How many teachers &amp; staff?</label>
+              <input
+                id="pq-staff"
+                ref={staffInputRef}
+                className="pq-input"
+                type="number"
+                inputMode="numeric"
+                min="1"
+                placeholder="e.g. 50"
+                value={staff}
+                onChange={(e) => setStaff(e.target.value.replace(/[^0-9]/g, '').slice(0, 5))}
+              />
+              <div className="pq-presets">
+                {STAFF_PRESETS.map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    className={`pq-chip ${staffCount === n ? 'is-on' : ''}`}
+                    onClick={() => setStaff(String(n))}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Pro: unlocks by itself, free, when every module is picked */}
+          <button
+            type="button"
+            className={`pq-module pq-pro ${proFree ? 'is-on' : ''}`}
+            aria-disabled={proFree}
+            aria-describedby="pq-pro-hint"
+            onClick={proFree ? undefined : selectEverything}
+          >
+            <span className="pq-module-icon"><Crown size={16} /></span>
+            <span className="pq-module-text">
+              <b>{PRO_MODULE.code}{proFree && <em className="pq-pro-tag">FREE</em>}</b>
+              <small>{PRO_MODULE.name}</small>
+            </span>
+            {proFree
+              ? <span className="pq-check"><Check size={12} strokeWidth={3} /></span>
+              : <Lock size={15} className="pq-pro-lock" aria-hidden="true" />}
+          </button>
+
+          <p className="pq-pro-hint" id="pq-pro-hint">
+            {proFree
+              ? 'Pro is included free with all modules'
+              : `Select all ${ALL_MODULES_COUNT} modules to get Pro free · ${pickedCount} of ${ALL_MODULES_COUNT}`}
+          </p>
         </div>
 
         {tier && !allFour && selected.length > 0 && (
           <button type="button" className="pq-upsell" onClick={() => setSelected(MODULES.map((m) => m.code))}>
             <Sparkles size={14} aria-hidden="true" />
             <span>
-              Get <b>all 4 modules</b> for the best per-student price
+              Get <b>all 4 student modules</b> for the best per-student price
               {!live && upgradeGap > 0 && <> — just {inrRate(upgradeGap)} more</>}
             </span>
           </button>
@@ -336,7 +441,7 @@ const PriceQuoteModal = ({ open, onClose }) => {
         </div>
 
         {/* Live estimate */}
-        <div className={`pq-estimate ${valid ? 'is-ready' : ''} ${updating ? 'is-updating' : ''}`} aria-live="polite">
+        <div className={`pq-estimate ${valid || smsOnly ? 'is-ready' : ''} ${updating ? 'is-updating' : ''}`} aria-live="polite">
           {valid ? (
             <>
               <div className="pq-est-source">
@@ -344,7 +449,7 @@ const PriceQuoteModal = ({ open, onClose }) => {
                 {updating ? 'Updating price…' : live ? 'Live price' : 'Estimated price'}
               </div>
               <div className="pq-est-row">
-                <span>Modules ({selected.length} of 4){!allFour && !live && ' · à la carte'}</span>
+                <span>{smsOn ? 'Student modules' : 'Modules'} ({selected.length} of 4){!allFour && !live && ' · à la carte'}</span>
                 <b>{inrRate(baseRate)}</b>
               </div>
               {instalmentFee > 0 && (
@@ -367,6 +472,18 @@ const PriceQuoteModal = ({ open, onClose }) => {
                 <div className="pq-est-row pq-est-row--save">
                   <span>{term.label} prepaid discount</span>
                   <b>−{inr(saving)}</b>
+                </div>
+              )}
+              {smsOn && (
+                <div className="pq-est-row">
+                  <span>SMS{smsReady ? ` · ${staffCount.toLocaleString('en-IN')} staff` : ''}</span>
+                  <b className="pq-est-note">{smsReady ? 'Price on request' : 'Enter staff count'}</b>
+                </div>
+              )}
+              {proFree && (
+                <div className="pq-est-row">
+                  <span>Pro · {PRO_MODULE.name}</span>
+                  <b className="pq-est-note pq-est-free">FREE</b>
                 </div>
               )}
               <div className="pq-est-row pq-est-row--total">
@@ -394,8 +511,14 @@ const PriceQuoteModal = ({ open, onClose }) => {
               )}
               <p className="pq-est-tier">
                 + {Math.round(taxRate * 100)}% GST ({inr(gst)}) · {inr(contractTotal + gst)} incl. GST · {tierLabel}
+                {smsOn && ' · SMS not included'}
               </p>
             </>
+          ) : smsOnly ? (
+            <div className="pq-est-row pq-est-row--strong">
+              <span>SMS · {staffCount.toLocaleString('en-IN')} staff</span>
+              <b className="pq-est-note">Price on request</b>
+            </div>
           ) : (
             <p className="pq-est-empty">Your price will appear here.</p>
           )}
@@ -411,12 +534,12 @@ const PriceQuoteModal = ({ open, onClose }) => {
                 </li>
               ))}
             </ul>
-            <p className="pq-fine">All 4 modules, per student / year, GST extra · Minimum {inr(MIN_ANNUAL_FEE)} per year</p>
+            <p className="pq-fine">AMS, RMS, TMS &amp; VMS together, per student / year, GST extra · Minimum {inr(MIN_ANNUAL_FEE)} per year</p>
           </>
         )}
 
         <div className="pq-actions">
-          <button type="button" className="pq-btn pq-btn--wa" disabled={!valid} onClick={sendWhatsApp}>
+          <button type="button" className="pq-btn pq-btn--wa" disabled={!canSend} onClick={sendWhatsApp}>
             <MessageCircle size={17} /> Confirm on WhatsApp
           </button>
           <button type="button" className="pq-btn pq-btn--ghost" onClick={sendForm}>
@@ -424,7 +547,13 @@ const PriceQuoteModal = ({ open, onClose }) => {
           </button>
         </div>
         <p className="pq-note">
-          {valid ? 'This is an estimate — our team will confirm your final quote.' : 'Enter your student count and pick at least one module.'}
+          {smsOn && !smsReady
+            ? 'Enter your staff count to include SMS.'
+            : smsOnly
+              ? 'Our team will confirm your SMS price.'
+              : valid
+                ? 'This is an estimate — our team will confirm your final quote.'
+                : 'Enter your student count and pick at least one module.'}
         </p>
       </div>
     </div>,
